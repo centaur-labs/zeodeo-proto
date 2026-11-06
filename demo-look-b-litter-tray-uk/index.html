@@ -1778,6 +1778,7 @@ h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--ink);}
 }
 @media (max-width:680px){
   .anat3__pin{left:var(--px) !important;top:var(--py) !important;transform:translate(-15px,-50%) !important;}
+  .calcMood__result .calcMood__stat-label{white-space:nowrap;font-size:8.5px;letter-spacing:.02em;}
   .anat3__pin[data-key="rim2"]{left:72% !important;}
   .zk-dot,.zk-lines{display:none;}
   .hero__gallery .hero__colors{margin:16px 0 22px;}
@@ -3256,7 +3257,7 @@ h1,h2,h3{font-family:'Poppins',sans-serif;color:var(--ink);}
       svg.appendChild(ln);
     });
   }
-  var CN={White:'Oyster white (RAL 1013)',Grey:'Stone grey (RAL 7030)',Black:'Anthracite grey (RAL 7016)'};
+  var CN={White:'Oyster white',Grey:'Stone grey',Black:'Anthracite grey'};
   var lab=document.getElementById('colorSelectedLabel');
   if(lab){
     var rename=function(){var t=lab.textContent.trim();if(CN[t]){lab.textContent=CN[t];}};
