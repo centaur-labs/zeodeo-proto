@@ -1,0 +1,139 @@
+<header class="lab__hero">
+  <h1 class="lab__title">ZeoDeo: дизайн-варианты блоков карточки</h1>
+  <p class="lab__lead">Черновик. Здесь много вариантов одного и того же, чтобы было из чего выбирать.
+  Основа - интерактивные блоки из черновика Нади: что-то доведено, что-то пересобрано иначе, что-то
+  добавлено. Тексты её, менять их сейчас не задача.</p>
+  <p class="lab__lead">Каждый вариант можно посмотреть в трёх языках оформления: переключатель
+  <b>Тема / Минерал / Чертёж</b> в шапке варианта меняет палитру, шрифты и форму, а вёрстка остаётся
+  та же. Цвета берутся из переменных, поэтому любой блок переезжает в тему сайта без переписывания.</p>
+  <p class="lab__meta">Токены сняты с живого zeodeo.co.uk. Контраст пересчитан: белый на голубом
+  #31ACD8 даёт 2.62:1, на зелёном #93C240 - 2.09:1, поэтому здесь такие пары не встречаются.
+  Цены и размеры - с карточек co.uk.</p>
+  <ul class="lab__toc">
+    <li><a href="#g-dirs">Три языка</a></li>
+    <li><a href="#g-hero">Верх карточки</a></li>
+    <li><a href="#g-anatomy">Как устроен лоток</a></li>
+    <li><a href="#g-choose">Сколько нужно и сколько стоит</a></li>
+    <li><a href="#g-week">Что происходит за неделю</a></li>
+    <li><a href="#g-compare">Сравнение</a></li>
+    <li><a href="#g-faq">Вопросы</a></li>
+    <li><a href="#g-size">Габариты и цвет</a></li>
+    <li><a href="#g-buy">Панель покупки</a></li>
+    <li><a href="#g-pore">Пора</a></li>
+  </ul>
+</header>
+
+<section class="group" id="g-dirs">
+  <div class="group__head">
+    <h2 class="group__title">Три языка оформления</h2>
+  </div>
+  <p class="group__note">Один и тот же кусок карточки в трёх языках. Выбирать лучше отсюда: язык
+  задаёт палитру, шрифты и форму для всех блоков ниже. «Тема» встаёт в WooCommerce без сюрпризов,
+  «Минерал» и «Чертёж» это заявка на отдельный визуальный ход внутри карточки.</p>
+
+  <div class="dirs">
+    <article class="dirs__item">
+      <div class="stage d-theme dirs__demo">
+        <div class="dirs__inner">
+          <h3 class="t-display">Classic Cat Litter Tray</h3>
+          <p class="t-body">Two layers. The liquid goes down, the pellets stay dry.</p>
+          <div class="dirs__row">
+            <span class="dirs__price t-num">£69.00</span>
+            <button class="btn" type="button">Add to basket</button>
+          </div>
+          <ul class="dirs__facts">
+            <li><span class="pellet" aria-hidden="true"></span>Pellets last 30 days</li>
+            <li><span class="pellet" aria-hidden="true"></span>Pad lasts 7 days</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dirs__caption">
+        <h3 class="dirs__name">Тема, доведённая</h3>
+        <p class="dirs__desc">Живой сайт как он есть: Fredoka на заголовке и цене, Montserrat на
+        подзаголовках, Open Sans в тексте, коралловая кнопка, плоские карточки с рамкой 1px.
+        Правки только там, где тема не проходит по контрасту. Самый безопасный перенос.</p>
+        <div class="dirs__sw"><i style="background:#F1F7FB"></i><i style="background:#FFFFFF"></i><i style="background:#404E65"></i><i style="background:#31ACD8"></i><i style="background:#FF5B4B"></i></div>
+      </div>
+    </article>
+
+    <article class="dirs__item">
+      <div class="stage d-mineral dirs__demo dirs__demo--mineral">
+        <img class="dirs__band" src="../assets/product/pellets-macro-1.webp" width="4032" height="3024"
+             alt="" loading="lazy" decoding="async">
+        <div class="dirs__inner">
+          <h3 class="t-display">Classic Cat Litter Tray</h3>
+          <p class="t-body">Two layers. The liquid goes down, the pellets stay dry.</p>
+          <div class="dirs__row">
+            <span class="dirs__price t-num">£69.00</span>
+            <button class="btn" type="button">Add to basket</button>
+          </div>
+          <ul class="dirs__facts">
+            <li><span class="pellet" aria-hidden="true"></span>Pellets last 30 days</li>
+            <li><span class="pellet" aria-hidden="true"></span>Pad lasts 7 days</li>
+          </ul>
+        </div>
+      </div>
+      <div class="dirs__caption">
+        <h3 class="dirs__name">Минерал</h3>
+        <p class="dirs__desc">Материал вместо пластика: базальтовые и устричные тона, крупная тесная
+        типографика, ведёт фотография. Цифры набраны фирменной Fredoka - единственная playful-нота
+        внутри строгой сетки. Это осознанный риск: язык не сайта, а продукта.</p>
+        <div class="dirs__sw"><i style="background:#2E332F"></i><i style="background:#FBF9F5"></i><i style="background:#EDE7DC"></i><i style="background:#7C8A6F"></i><i style="background:#FF5B4B"></i></div>
+      </div>
+    </article>
+
+    <article class="dirs__item">
+      <div class="stage d-blue dirs__demo dirs__demo--blue">
+        <div class="dirs__inner">
+          <h3 class="t-display">Classic Cat Litter Tray</h3>
+          <p class="t-body">Two layers. The liquid goes down, the pellets stay dry.</p>
+          <div class="dirs__row">
+            <span class="dirs__price t-num">£69.00</span>
+            <button class="btn" type="button">Add to basket</button>
+          </div>
+          <ul class="dirs__facts">
+            <li><span class="pellet" aria-hidden="true"></span>Pellets last 30 days</li>
+            <li><span class="pellet" aria-hidden="true"></span>Pad lasts 7 days</li>
+          </ul>
+          <div class="dirs__dim"><b class="t-num">54 cm</b></div>
+        </div>
+      </div>
+      <div class="dirs__caption">
+        <h3 class="dirs__name">Чертёж</h3>
+        <p class="dirs__desc">Товар продаётся размерами, поэтому размеры и становятся оформлением:
+        выносные линии, засечки, спецификация, табличные цифры. Голубой сайта работает как цвет
+        разметки. Держится темы по форме, отличается по подаче.</p>
+        <div class="dirs__sw"><i style="background:#EEF4F8"></i><i style="background:#FFFFFF"></i><i style="background:#404E65"></i><i style="background:#1B7FA6"></i><i style="background:#FF5B4B"></i></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px;margin-top:26px}
+.dirs__item{border:1px solid #232B36;border-radius:14px;overflow:hidden;background:#131A23;
+  display:grid;grid-template-rows:344px auto}
+.dirs__demo{padding:30px 26px 32px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.dirs__inner{display:flex;flex-direction:column;gap:13px}
+.dirs__demo .t-display{font-size:27px;line-height:1.1}
+.dirs__demo .t-body{font-size:15px;line-height:1.5}
+.dirs__row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:2px}
+.dirs__price{font-family:var(--f-display);font-size:32px;font-weight:600;color:var(--cta-deep);line-height:1}
+.d-mineral .dirs__price{font-family:var(--f-num)}
+.dirs__facts{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;
+  font-size:14px;color:var(--ink-soft)}
+.dirs__facts li{display:flex;align-items:center;gap:9px}
+.dirs__demo--mineral{padding-top:0;position:relative}
+.dirs__demo .dirs__band{width:calc(100% + 52px);margin:0 -26px 22px;height:84px;object-fit:cover;display:block}
+.dirs__demo--blue{background-image:linear-gradient(var(--accent-tint) 1px,transparent 1px),
+  linear-gradient(90deg,var(--accent-tint) 1px,transparent 1px);background-size:26px 26px}
+.dirs__dim{display:flex;align-items:center;gap:12px;color:var(--accent);margin-top:6px}
+.dirs__dim::before,.dirs__dim::after{content:"";height:1.5px;background:currentColor;flex:1;
+  box-shadow:0 0 0 0 currentColor}
+.dirs__dim b{color:var(--ink);font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.dirs__caption{padding:20px 22px 24px;border-top:1px solid #232B36;flex:1;display:flex;flex-direction:column}
+.dirs__name{font-family:'Fredoka',sans-serif;font-weight:600;font-size:19px;color:#fff;margin:0 0 8px}
+.dirs__desc{color:#8492A6;font-size:14.5px;line-height:1.6;margin:0 0 16px;flex:1}
+.dirs__sw{display:flex;gap:7px}
+.dirs__sw i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.16);display:block}
+</style>

@@ -1,0 +1,39 @@
+<footer class="lab__foot">
+  <p>Черновик дизайн-вариантов. Собран из <code>src/*.html</code> скриптом <code>build.py</code>.
+  Токены сняты с живого сайта, контраст пересчитан. Тексты взяты из черновика без правок:
+  задача этого файла чисто дизайнерская.</p>
+</footer>
+</main>
+
+<style>
+.lab__foot{margin:80px 0 0;padding:24px 0 0;border-top:1px solid #232B36;color:#6E7C90;font-size:14px;line-height:1.6}
+.lab__foot p{max-width:80ch;margin:0}
+</style>
+
+<script>
+/* Переключатель направления внутри одного варианта */
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.switch button');
+  if(!btn) return;
+  var variant = btn.closest('.variant');
+  var stage = variant && variant.querySelector('.stage');
+  if(!stage) return;
+  variant.querySelectorAll('.switch button').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b === btn));
+  });
+  stage.classList.remove('d-theme','d-mineral','d-blue');
+  stage.classList.add(btn.dataset.dir);
+});
+
+/* Появление блока один раз, без бесконечных циклов */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+}
+</script>
+</body>
+</html>

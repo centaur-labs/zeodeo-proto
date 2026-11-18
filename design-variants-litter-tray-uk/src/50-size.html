@@ -1,0 +1,688 @@
+<!-- ============================================================
+     50-size.html
+     Группа 1: Габариты и цвет   (S1 масштаб / S2 цвет в комнате / S3 360)
+     Группа 2: Панель покупки    (B1 липкая мобильная / B2 полка десктопа)
+     Цвета только из токенов. Единственный хардкод - реальный цвет пластика
+     лотка (--sw) в inline-style свотчей: это физический факт товара, он
+     обязан быть одинаковым во всех трёх направлениях.
+     ============================================================ -->
+
+<style>
+/* ---------- общая «бумага» под варианты этих двух групп ---------- */
+.szs{background:var(--paper);border-radius:var(--r-m);padding:clamp(16px,2.4cqw,30px)}
+.szs__head{display:grid;gap:6px;margin:0 0 20px}
+.szs__rule{height:1px;background:var(--line);border:0;margin:22px 0}
+
+/* ============================================================
+   S1. Масштаб
+   ============================================================ */
+.sz1__frame{position:relative;width:100%;max-width:760px;margin:0 auto}
+.sz1__svg{display:block;width:100%;height:auto;color:var(--ink);
+  fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sz1__svg :where(path,rect,line,circle,ellipse,polyline,polygon){vector-effect:non-scaling-stroke}
+.sz1-ink{stroke:var(--ink)}
+.sz1-guide{stroke:var(--line-strong)}
+.sz1-tray{fill:var(--accent-tint);stroke:var(--ink)}
+.sz1-seed{fill:var(--ink);stroke:none}
+.sz1-obj{opacity:0;transition:opacity .26s cubic-bezier(.2,.7,.3,1)}
+.sz1-obj.is-on{opacity:1}
+
+.sz1__dim{position:absolute;background:var(--paper);color:var(--ink);
+  font-family:var(--f-body);font-size:14px;font-weight:700;line-height:1;
+  padding:3px 6px;white-space:nowrap}
+.sz1__dim--w{left:30.56%;top:91.27%;transform:translate(-50%,-50%)}
+.sz1__dim--h{left:59.26%;top:35.7%;transform:translate(-50%,-50%)}
+
+.sz1__cap{margin:14px auto 0;max-width:60ch;text-align:center;min-height:3em}
+.sz1__ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin:18px 0 0}
+.sz1__lab{font-weight:700;color:var(--ink)}
+.sz1__seg{display:flex;flex-wrap:wrap;gap:8px}
+.sz1__opt{min-height:44px;padding:0 16px;border-radius:var(--r-s);cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-soft);
+  font-family:var(--f-body);font-size:15px;font-weight:600;line-height:1}
+.sz1__opt:hover{border-color:var(--accent);color:var(--ink)}
+.sz1__opt[aria-pressed=true]{background:var(--accent-tint);border-color:var(--accent);
+  color:var(--ink);font-weight:700}
+
+.sz1__facts{display:flex;flex-wrap:wrap;gap:0;list-style:none;margin:0;padding:0}
+.sz1__facts li{display:flex;flex-direction:column;gap:2px;padding:0 20px;
+  border-left:1px solid var(--line);flex:1 1 auto;min-width:118px}
+.sz1__facts li:first-child{border-left:0;padding-left:0}
+.sz1__facts b{font-family:var(--f-head);font-weight:700;font-size:19px;color:var(--ink)}
+@container (max-width:560px){
+  .sz1__frame{width:calc(100% + 32px);max-width:none;margin-inline:-16px}
+  .sz1__dim{font-size:13px;padding:2px 4px}
+  .sz1__facts li{flex:1 1 45%;min-width:0;padding:10px 0 10px 16px}
+  .sz1__facts li:nth-child(odd){border-left:0;padding-left:0}
+}
+
+/* ============================================================
+   S2. Цвет в комнате
+   ============================================================ */
+.sz2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(18px,2.6cqw,34px)}
+.sz2__stack{position:relative;aspect-ratio:1/1;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r-m);background:var(--accent-tint)}
+.sz2__stack .sz2__im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .32s cubic-bezier(.2,.7,.3,1)}
+.sz2__im.is-on{opacity:1}
+.sz2__cap{margin:12px 0 0;color:var(--ink);font-weight:700}
+.sz2__note{margin:4px 0 0}
+.sz2__panel{display:flex;flex-direction:column;gap:20px;align-self:start}
+.sz2__grp{display:grid;gap:10px}
+.sz2__lab{font-weight:700;color:var(--ink);font-size:14px}
+
+.sz2__sw{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;
+  padding:6px 16px 6px 6px;cursor:pointer;text-align:left;
+  border:1px solid transparent;border-radius:999px;background:transparent;
+  font-family:var(--f-body);font-size:15px;font-weight:600;color:var(--ink)}
+.sz2__sw:hover{border-color:var(--line-strong)}
+.sz2__sw[aria-pressed=true]{background:var(--accent-tint);border-color:var(--accent);font-weight:700}
+.sz2__dot{position:relative;flex:none;width:44px;height:44px;border-radius:50%;
+  background:var(--sw);border:1px solid var(--line-strong)}
+.sz2__sw[aria-pressed=true] .sz2__dot{border:3px solid var(--accent-deep)}
+.sz2__tick{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;
+  background:var(--accent-deep);display:grid;place-items:center;
+  opacity:0;transform:scale(.5);transition:opacity .18s,transform .18s cubic-bezier(.2,.7,.3,1)}
+.sz2__sw[aria-pressed=true] .sz2__tick{opacity:1;transform:scale(1)}
+.sz2__tick svg{width:13px;height:13px;fill:none;stroke:var(--paper);stroke-width:3;
+  stroke-linecap:round;stroke-linejoin:round}
+
+.sz2__rooms{display:flex;flex-wrap:wrap;gap:8px}
+.sz2__room{min-height:44px;padding:0 16px;border-radius:var(--r-s);cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--paper);color:var(--ink-soft);
+  font-family:var(--f-body);font-size:15px;font-weight:600;line-height:1}
+.sz2__room:hover{border-color:var(--accent);color:var(--ink)}
+.sz2__room[aria-pressed=true]{background:var(--accent-tint);border-color:var(--accent);
+  color:var(--ink);font-weight:700}
+@container (max-width:700px){
+  .sz2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ============================================================
+   S3. Со всех сторон
+   ============================================================ */
+.sz3{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:clamp(18px,2.6cqw,34px);align-items:start}
+.sz3__frame{position:relative;aspect-ratio:1040/810;overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--r-m);background:var(--accent-tint)}
+.sz3__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sz3__frame .sz3__still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transition:opacity .3s;background:var(--accent-tint)}
+.sz3__frame.is-started .sz3__still{opacity:0}
+.sz3__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:64px;height:64px;border-radius:50%;cursor:pointer;
+  background:var(--paper);border:2px solid var(--ink);color:var(--ink);
+  display:grid;place-items:center;transition:opacity .22s,transform .22s cubic-bezier(.2,.7,.3,1)}
+.sz3__play svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;margin-left:2px}
+.sz3__play:hover{transform:translate(-50%,-50%) scale(1.06)}
+.sz3__frame.is-playing .sz3__play{opacity:.28}
+.sz3__frame.is-playing .sz3__play:hover,
+.sz3__frame.is-playing .sz3__play:focus-visible{opacity:1}
+.sz3__frame.is-playing .sz3__play svg{margin-left:0}
+
+.sz3__range{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:6px 0 0;
+  background:transparent;cursor:pointer;display:block}
+.sz3__range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--line)}
+.sz3__range::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--accent-deep);border:2px solid var(--paper);margin-top:-11px}
+.sz3__range::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}
+.sz3__range::-moz-range-thumb{width:28px;height:28px;border-radius:50%;
+  background:var(--accent-deep);border:2px solid var(--paper)}
+
+.sz3__spec{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);margin:0;
+  border-top:1px solid var(--line)}
+.sz3__spec dt{padding:13px 18px 13px 0;border-bottom:1px solid var(--line);
+  font-size:14px;color:var(--ink-soft)}
+.sz3__spec dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line);
+  font-size:15px;color:var(--ink);font-weight:600;text-align:right}
+.sz3__spec dd.is-price{font-family:var(--f-head);font-size:20px;font-weight:700}
+@container (max-width:700px){
+  .sz3{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:560px){
+  .sz3__spec{grid-template-columns:minmax(0,1fr)}
+  .sz3__spec dt{padding:12px 0 0;border-bottom:0}
+  .sz3__spec dd{padding:2px 0 12px;text-align:left}
+}
+
+/* ============================================================
+   B1. Липкая панель (мобильный)
+   ============================================================ */
+.by1{display:grid;grid-template-columns:390px minmax(0,1fr);gap:clamp(18px,2.6cqw,34px);align-items:start}
+.by1__phone{width:390px;max-width:100%;height:560px;overflow:hidden;
+  border:1px solid var(--line-strong);border-radius:var(--r-l);background:var(--paper);
+  box-shadow:var(--lift-hover)}
+.by1__scroll{height:100%;overflow-y:auto;display:flex;flex-direction:column}
+.by1__body{padding:20px 20px 26px;display:grid;gap:14px}
+.by1__shot{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;
+  border-radius:var(--r-s);border:1px solid var(--line)}
+.by1__bar{position:sticky;bottom:0;margin-top:auto;display:flex;align-items:center;gap:10px;
+  justify-content:space-between;padding:12px;background:var(--paper);
+  border-top:1px solid var(--line-strong);box-shadow:var(--lift-hover)}
+.by1__price{display:grid;gap:1px;min-width:0;flex:0 1 auto;overflow:hidden}
+.by1__price b{font-family:var(--f-head);font-weight:700;font-size:22px;color:var(--ink);line-height:1.1}
+.by1__price span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.by1__bar .btn{flex:none;white-space:nowrap;padding:0 16px}
+.by1__side{display:grid;gap:12px;align-self:start;max-width:56ch}
+.by1__list{margin:0;padding:0;list-style:none;display:grid}
+.by1__list li{padding:11px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink-soft)}
+.by1__list li b{color:var(--ink);font-weight:700}
+@container (max-width:760px){
+  .by1{grid-template-columns:minmax(0,1fr)}
+}
+/* на телефоне макет забирает всю ширину сцены: панель проектируется под 390px,
+   а не под остаток после трёх вложенных паддингов лаборатории */
+@container (max-width:560px){
+  #by1{padding-left:0;padding-right:0}
+  #by1 .by1__phone{width:auto;max-width:none;margin-inline:-20px}
+  #by1 .by1__side{padding-inline:16px}
+}
+
+/* ============================================================
+   B2. Полка выбора (десктоп)
+   ============================================================ */
+.by2__shelf{display:flex;align-items:center;flex-wrap:wrap;gap:18px;
+  padding:14px 18px;background:var(--paper);
+  border:1px solid var(--line);border-top:1px solid var(--line-strong);
+  border-radius:var(--r-m);box-shadow:var(--lift-hover)}
+.by2__thumb{width:64px;height:64px;flex:none;object-fit:cover;
+  border-radius:var(--r-s);border:1px solid var(--line)}
+.by2__id{min-width:0;flex:1 1 210px}
+.by2__title{font-family:var(--f-head);font-weight:700;font-size:16px;color:var(--ink);line-height:1.25}
+.by2__qty{display:flex;align-items:center;gap:4px;flex:none;
+  border:1px solid var(--line-strong);border-radius:var(--r-s);padding:2px}
+.by2__step{width:44px;height:44px;flex:none;display:grid;place-items:center;cursor:pointer;
+  background:transparent;border:0;border-radius:var(--r-s);color:var(--ink)}
+.by2__step:hover{background:var(--accent-tint)}
+.by2__step svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.by2__num{min-width:34px;text-align:center;font-family:var(--f-head);font-weight:700;
+  font-size:17px;color:var(--ink)}
+.by2__price{display:grid;gap:1px;flex:none;text-align:right}
+.by2__price b{font-family:var(--f-head);font-weight:700;font-size:22px;color:var(--ink);line-height:1.1}
+.by2__hint{margin:14px 0 0}
+@container (max-width:620px){
+  .by2__shelf{gap:12px}
+  .by2__id{flex:1 1 100%;order:-1}
+  .by2__shelf .btn{flex:1 1 100%}
+}
+</style>
+
+
+<!-- ============================================================
+     ГРУППА 1
+     ============================================================ -->
+<section class="group" id="g-size">
+  <div class="group__head">
+    <h2 class="group__title">Габариты и цвет</h2>
+  </div>
+  <p class="group__note">Покупатель решает две вещи: влезет ли лоток в его угол и не мал ли он его коту.
+  S1 отвечает масштабом рядом с бытовым предметом, S2 показывает цвет в реальной комнате,
+  S3 даёт обойти товар кругом и свести характеристики в одну таблицу.</p>
+
+  <!-- ---------- S1 ---------- -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">S1. Масштаб
+        <span>Чертёж без фотографий: лоток и понятный предмет в одном масштабе, настоящие размерные линии. Отвечает на «сколько это на самом деле».</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="szs" id="sz1">
+
+          <div class="szs__head">
+            <h3 class="t-h2">How big is it, really?</h3>
+            <p class="t-body">Everything below is drawn to one scale. Swap the object next to the tray
+            for something you own, and the numbers stop being abstract.</p>
+          </div>
+
+          <div class="sz1__frame">
+            <svg class="sz1__svg" viewBox="0 0 108 63" role="img"
+                 aria-label="Scale drawing. The ZeoDeo tray is 54 centimetres wide and 26 centimetres tall, shown next to a reference object at the same scale.">
+
+              <!-- пол -->
+              <line class="sz1-guide" x1="2" y1="52" x2="107" y2="52"/>
+
+              <!-- лоток в профиль: низкий вход слева, высокая спинка справа, выдвижной поддон снизу -->
+              <g>
+                <path class="sz1-tray" d="M6 52L6 39.4C6 36.6 7.9 35 10.8 35L36 35C46 35 52 31 56 26L58.6 26L60 52Z"/>
+                <line class="sz1-ink" x1="6" y1="45" x2="59.6" y2="45"/>
+                <rect class="sz1-ink" x="13" y="47" width="13" height="3.4" rx="1.4"/>
+                <line class="sz1-guide" x1="9.5" y1="40" x2="57" y2="40"/>
+                <ellipse class="sz1-seed" cx="13" cy="39.4" rx="1.2" ry=".65"/>
+                <ellipse class="sz1-seed" cx="19.6" cy="39.4" rx="1.2" ry=".65"/>
+                <ellipse class="sz1-seed" cx="26.2" cy="39.4" rx="1.2" ry=".65"/>
+                <ellipse class="sz1-seed" cx="32.8" cy="39.4" rx="1.2" ry=".65"/>
+                <ellipse class="sz1-seed" cx="39.4" cy="39.4" rx="1.2" ry=".65"/>
+                <ellipse class="sz1-seed" cx="46" cy="39.4" rx="1.2" ry=".65"/>
+                <ellipse class="sz1-seed" cx="52.6" cy="39.4" rx="1.2" ry=".65"/>
+              </g>
+
+              <!-- размерная линия 54 cm -->
+              <g>
+                <line class="sz1-guide" x1="6" y1="53.4" x2="6" y2="59.6"/>
+                <line class="sz1-guide" x1="60" y1="53.4" x2="60" y2="59.6"/>
+                <line class="sz1-ink" x1="6" y1="57.5" x2="60" y2="57.5"/>
+                <polyline class="sz1-ink" points="8.4,55.9 6,57.5 8.4,59.1"/>
+                <polyline class="sz1-ink" points="57.6,55.9 60,57.5 57.6,59.1"/>
+              </g>
+
+              <!-- размерная линия 26 cm -->
+              <g>
+                <line class="sz1-guide" x1="61" y1="26" x2="67" y2="26"/>
+                <line class="sz1-guide" x1="61" y1="52" x2="67" y2="52"/>
+                <line class="sz1-ink" x1="64" y1="26" x2="64" y2="52"/>
+                <polyline class="sz1-ink" points="62.4,28.4 64,26 65.6,28.4"/>
+                <polyline class="sz1-ink" points="62.4,49.6 64,52 65.6,49.6"/>
+              </g>
+
+              <!-- эталон 1: лист A4, 21 x 29.7 -->
+              <g class="sz1-obj is-on" data-obj="a4">
+                <rect class="sz1-ink" x="78.5" y="22.3" width="21" height="29.7" rx=".8"/>
+                <line class="sz1-guide" x1="82" y1="28" x2="96" y2="28"/>
+                <line class="sz1-guide" x1="82" y1="32.4" x2="96" y2="32.4"/>
+                <line class="sz1-guide" x1="82" y1="36.8" x2="96" y2="36.8"/>
+                <line class="sz1-guide" x1="82" y1="41.2" x2="90" y2="41.2"/>
+              </g>
+
+              <!-- эталон 2: кот 8 кг -->
+              <g class="sz1-obj" data-obj="cat">
+                <path class="sz1-ink" d="M76 17.5C75.7 15.6 76.1 13.8 77.1 12.4L77.9 6.2L81.7 11.2C83.1 10.9 84.6 10.9 85.9 11.2L88.9 5.8L89.9 12.6C93.1 15.4 95.9 19.2 97.9 23.8C100.9 30.6 102.3 38.2 101.9 45.4C101.7 49.4 99.5 52 96.1 52L83.1 52C81.3 52 80.1 50.4 79.9 48.4C79.1 40 78.3 31 79.1 22.6C79.3 20.6 78.3 19.2 77.1 18.6Z"/>
+                <path class="sz1-ink" d="M101.6 44C105.2 48.4 103.2 52 98.8 51.9C94.4 51.8 90.2 51.5 88 50"/>
+              </g>
+
+              <!-- эталон 3: обувная коробка, 33 x 13 -->
+              <g class="sz1-obj" data-obj="box">
+                <rect class="sz1-ink" x="72.5" y="39" width="33" height="13" rx=".8"/>
+                <line class="sz1-ink" x1="72.5" y1="43.2" x2="105.5" y2="43.2"/>
+                <line class="sz1-guide" x1="83" y1="46.4" x2="95" y2="46.4"/>
+                <line class="sz1-guide" x1="83" y1="49.2" x2="90" y2="49.2"/>
+              </g>
+            </svg>
+
+            <span class="sz1__dim sz1__dim--w t-num">54 cm</span>
+            <span class="sz1__dim sz1__dim--h t-num">26 cm</span>
+          </div>
+
+          <div class="sz1__ctl">
+            <span class="sz1__lab t-small">Compare with</span>
+            <div class="sz1__seg" role="group" aria-label="Reference object">
+              <button type="button" class="sz1__opt" data-obj="a4" aria-pressed="true">A4 sheet</button>
+              <button type="button" class="sz1__opt" data-obj="cat" aria-pressed="false">8 kg cat</button>
+              <button type="button" class="sz1__opt" data-obj="box" aria-pressed="false">Shoebox</button>
+            </div>
+          </div>
+
+          <p class="sz1__cap t-small" data-cap aria-live="polite">A4 sheet, 21 x 29.7 cm. Print one out and put it on the floor to see the footprint before you buy.</p>
+
+          <hr class="szs__rule">
+
+          <ul class="sz1__facts">
+            <li><span class="t-small">Width</span><b class="t-num">54 cm</b></li>
+            <li><span class="t-small">Depth</span><b class="t-num">42 cm</b></li>
+            <li><span class="t-small">Height</span><b class="t-num">26 cm</b></li>
+            <li><span class="t-small">Suits cats up to</span><b class="t-num">8 kg</b></li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---------- S2 ---------- -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">S2. Цвет в комнате
+        <span>Фото ведёт, управление справа. Цвет и комната - два независимых параметра: меняешь один, второй остаётся. Свотч подписан словом, не только пятном.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="szs" id="sz2">
+          <div class="sz2">
+
+            <div class="sz2__media">
+              <div class="sz2__stack">
+                <img class="sz2__im is-on" data-c="oysterwhite" data-r="grey" src="../new-photos/room-grey-tray-oysterwhite.webp" width="2048" height="2048" loading="eager" decoding="async" alt="ZeoDeo tray in Oyster White standing in a grey concrete room">
+                <img class="sz2__im" data-c="stonegrey" data-r="grey" src="../new-photos/room-grey-tray-stonegrey.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Stone Grey standing in a grey concrete room">
+                <img class="sz2__im" data-c="anthracite" data-r="grey" src="../new-photos/room-grey-tray-anthracite.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Dark Anthracite standing in a grey concrete room">
+                <img class="sz2__im" data-c="oysterwhite" data-r="white" src="../new-photos/room-white-tray-oysterwhite.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Oyster White standing in a white and oak room">
+                <img class="sz2__im" data-c="stonegrey" data-r="white" src="../new-photos/room-white-tray-stonegrey.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Stone Grey standing in a white and oak room">
+                <img class="sz2__im" data-c="anthracite" data-r="white" src="../new-photos/room-white-tray-anthracite.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Dark Anthracite standing in a white and oak room">
+                <img class="sz2__im" data-c="oysterwhite" data-r="wood" src="../new-photos/room-wood-tray-oysterwhite.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Oyster White standing on a walnut floor">
+                <img class="sz2__im" data-c="stonegrey" data-r="wood" src="../new-photos/room-wood-tray-stonegrey.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Stone Grey standing on a walnut floor">
+                <img class="sz2__im" data-c="anthracite" data-r="wood" src="../new-photos/room-wood-tray-anthracite.webp" width="2048" height="2048" loading="lazy" decoding="async" alt="ZeoDeo tray in Dark Anthracite standing on a walnut floor">
+              </div>
+              <p class="sz2__cap t-small" data-cap aria-live="polite">Oyster White - grey concrete room</p>
+              <p class="sz2__note t-small">Product renders, not photographs of your room.</p>
+            </div>
+
+            <div class="sz2__panel">
+              <div class="szs__head" style="margin:0">
+                <h3 class="t-h2">See it in your room</h3>
+                <p class="t-small">Nine ready-made shots: three colours across three floor types. Colour and room change independently.</p>
+              </div>
+
+              <div class="sz2__grp" role="group" aria-label="Tray colour">
+                <span class="sz2__lab">Tray colour</span>
+                <button type="button" class="sz2__sw" data-c="oysterwhite" aria-pressed="true" style="--sw:#EDE9DE">
+                  <span class="sz2__dot" aria-hidden="true"><span class="sz2__tick"><svg viewBox="0 0 24 24"><path d="M5 12.6 9.7 17.3 19 6.9"/></svg></span></span>
+                  <span>Oyster White</span>
+                </button>
+                <button type="button" class="sz2__sw" data-c="stonegrey" aria-pressed="false" style="--sw:#9C9691">
+                  <span class="sz2__dot" aria-hidden="true"><span class="sz2__tick"><svg viewBox="0 0 24 24"><path d="M5 12.6 9.7 17.3 19 6.9"/></svg></span></span>
+                  <span>Stone Grey</span>
+                </button>
+                <button type="button" class="sz2__sw" data-c="anthracite" aria-pressed="false" style="--sw:#2B2C2E">
+                  <span class="sz2__dot" aria-hidden="true"><span class="sz2__tick"><svg viewBox="0 0 24 24"><path d="M5 12.6 9.7 17.3 19 6.9"/></svg></span></span>
+                  <span>Dark Anthracite</span>
+                </button>
+              </div>
+
+              <div class="sz2__grp" role="group" aria-label="Room style">
+                <span class="sz2__lab">Room style</span>
+                <div class="sz2__rooms">
+                  <button type="button" class="sz2__room" data-r="grey" aria-pressed="true">Grey concrete</button>
+                  <button type="button" class="sz2__room" data-r="white" aria-pressed="false">White &amp; oak</button>
+                  <button type="button" class="sz2__room" data-r="wood" aria-pressed="false">Walnut floor</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---------- S3 ---------- -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">S3. Со всех сторон
+        <span>360-обзор под ручным управлением: ничего не крутится само, ползунок перематывает ролик. Рядом спецификация в две колонки.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="szs" id="sz3">
+          <div class="sz3">
+
+            <div class="sz3__media">
+              <div class="sz3__frame" id="sz3-frame">
+                <video class="sz3__vid" id="sz3-vid" muted playsinline preload="metadata" width="1040" height="810"
+                       aria-label="360 degree view of the ZeoDeo tray in Oyster White">
+                  <source src="../assets/product/zeodeo-tray-oysterwhite-360-preview.mp4" type="video/mp4">
+                </video>
+                <img class="sz3__still" id="sz3-still" src="../assets/product/render-tray-oysterwhite-closed.png"
+                     width="1080" height="1080" loading="lazy" decoding="async"
+                     alt="ZeoDeo tray in Oyster White with the drawer closed">
+                <button type="button" class="sz3__play" id="sz3-play" aria-label="Play the 360 degree view">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="sz3__i-play" d="M8.6 5.4 19 12 8.6 18.6Z"/></svg>
+                </button>
+              </div>
+              <input class="sz3__range" id="sz3-range" type="range" min="0" max="1000" value="0" step="1"
+                     aria-label="Turn the tray">
+              <p class="t-small">Drag the slider to turn the tray, or press play to run the full turn once. Nothing starts on its own.</p>
+            </div>
+
+            <dl class="sz3__spec">
+              <dt>Dimensions</dt><dd class="t-num">54 x 42 x 26 cm</dd>
+              <dt>For cats up to</dt><dd class="t-num">8 kg</dd>
+              <dt>In the box</dt><dd>Tray, scoop, <span class="t-num">1.81 kg</span> pellets, pads</dd>
+              <dt>Price</dt><dd class="is-price t-num">&pound;69.00</dd>
+            </dl>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+
+<!-- ============================================================
+     ГРУППА 2
+     ============================================================ -->
+<section class="group" id="g-buy">
+  <div class="group__head">
+    <h2 class="group__title">Панель покупки</h2>
+  </div>
+  <p class="group__note">Цена и кнопка не должны уезжать из поля зрения, пока покупатель читает про
+  ритм обслуживания. B1 - мобильный сценарий, панель прижата к низу экрана. B2 - десктопный, узкая
+  полка сверху с выбранным цветом и количеством.</p>
+
+  <!-- ---------- B1 ---------- -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">B1. Липкая панель (мобильный)
+        <span>Показана внутри рамки телефона: контент прокручивается, панель с ценой и кнопкой остаётся у нижнего края. В лаборатории это sticky внутри рамки, не fixed по окну.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="szs" id="by1">
+          <div class="by1">
+
+            <div class="by1__phone">
+              <div class="by1__scroll">
+                <div class="by1__body">
+                  <h3 class="t-h3">Classic Cat Litter Tray: Starter Kit</h3>
+                  <img class="by1__shot" src="../new-photos/oysterwhite.webp" width="2048" height="2048"
+                       loading="lazy" decoding="async" alt="ZeoDeo Classic litter tray in Oyster White">
+                  <p class="t-small">Two levels. The top layer is a grid holding zeolite pellets; the pull-out
+                  drawer underneath holds an absorbing pad. Liquid goes straight down, the pellets stay dry.</p>
+                  <p class="t-small">The rhythm is simple: change the pad every <span class="t-num">7</span> days,
+                  change the pellets every <span class="t-num">30</span> days. No daily scooping of clumped clay,
+                  no trail of litter across the hall.</p>
+                  <p class="t-small">The tray measures <span class="t-num">54 x 42 x 26 cm</span> and suits cats
+                  up to <span class="t-num">8 kg</span>. Pellets are natural zeolite cylinders,
+                  <span class="t-num">5-6 mm</span> across, <span class="t-num">99%</span> dust free.</p>
+                  <p class="t-small">In the box: the tray, a scoop, <span class="t-num">1.81 kg</span> of pellets
+                  and a set of pads. That is a full month of use for one cat.</p>
+                </div>
+                <div class="by1__bar">
+                  <p class="by1__price">
+                    <b class="t-num">&pound;69.00</b>
+                    <span class="t-small">Starter kit</span>
+                  </p>
+                  <button type="button" class="btn">Add to basket</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="by1__side">
+              <h3 class="t-h3">What the panel has to carry</h3>
+              <p class="t-body">Price, what the price buys, one action. Anything else pushes the
+              button off the thumb line on a phone.</p>
+              <ul class="by1__list">
+                <li><b>The price stays a number.</b> No range, no strike-through, nothing that makes
+                the shopper stop and work out what they will actually pay.</li>
+                <li><b>One action, not three.</b> Wishlist and compare belong further up the page,
+                where they are not competing with the buy button.</li>
+                <li><b>Docked to the page, not the window.</b> The bar is <code>position:sticky</code>
+                inside the scrolling area, so it lets go at the end of the product section instead of
+                following the shopper into the footer.</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ---------- B2 ---------- -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">B2. Полка выбора (десктоп)
+        <span>Появляется при прокрутке, когда основная кнопка ушла вверх за экран. Здесь показана статичным блоком: миниатюра, выбранный цвет, количество, цена, действие.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="szs" id="by2">
+
+          <div class="by2__shelf">
+            <img class="by2__thumb" src="../new-photos/stonegrey.webp" width="2048" height="2048"
+                 loading="lazy" decoding="async" alt="ZeoDeo Classic litter tray in Stone Grey">
+            <div class="by2__id">
+              <p class="by2__title">Classic Cat Litter Tray: Starter Kit</p>
+              <p class="t-small">Colour: Stone Grey</p>
+            </div>
+            <div class="by2__qty" role="group" aria-label="Quantity">
+              <button type="button" class="by2__step" data-step="-1" aria-label="Remove one">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>
+              </button>
+              <span class="by2__num t-num" id="by2-qty" aria-live="polite">1</span>
+              <button type="button" class="by2__step" data-step="1" aria-label="Add one">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg>
+              </button>
+            </div>
+            <p class="by2__price">
+              <b class="t-num">&pound;69.00</b>
+              <span class="t-small">each</span>
+            </p>
+            <button type="button" class="btn">Add to basket</button>
+          </div>
+
+          <p class="by2__hint t-small">The shelf slides in from the top of the window once the main buy button
+          has scrolled past, and slides back out when it returns.</p>
+
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<script>
+(function(){
+  /* ---------- S1: смена эталонного предмета ---------- */
+  var s1 = document.getElementById('sz1');
+  if(s1){
+    var s1cap = s1.querySelector('[data-cap]');
+    var s1text = {
+      a4:  'A4 sheet, 21 x 29.7 cm. Print one out and put it on the floor to see the footprint before you buy.',
+      cat: 'Adult cat, 8 kg. That is the top of the weight range this tray is built for.',
+      box: 'Shoebox, 33 x 13 cm. The tray is wider than a shoebox and exactly twice as tall.'
+    };
+    s1.addEventListener('click', function(e){
+      var b = e.target.closest('.sz1__opt');
+      if(!b) return;
+      var k = b.getAttribute('data-obj');
+      Array.prototype.forEach.call(s1.querySelectorAll('.sz1__opt'), function(x){
+        x.setAttribute('aria-pressed', String(x === b));
+      });
+      Array.prototype.forEach.call(s1.querySelectorAll('.sz1-obj'), function(g){
+        if(g.getAttribute('data-obj') === k){ g.classList.add('is-on'); }
+        else { g.classList.remove('is-on'); }
+      });
+      if(s1cap) s1cap.textContent = s1text[k] || '';
+    });
+  }
+
+  /* ---------- S2: цвет и комната меняются независимо ---------- */
+  var s2 = document.getElementById('sz2');
+  if(s2){
+    var st = { c:'oysterwhite', r:'grey' };
+    var cName = { oysterwhite:'Oyster White', stonegrey:'Stone Grey', anthracite:'Dark Anthracite' };
+    var rName = { grey:'grey concrete room', white:'white & oak room', wood:'walnut floor room' };
+    var s2cap = s2.querySelector('[data-cap]');
+    function s2paint(){
+      Array.prototype.forEach.call(s2.querySelectorAll('.sz2__im'), function(im){
+        var on = im.getAttribute('data-c') === st.c && im.getAttribute('data-r') === st.r;
+        if(on){ im.classList.add('is-on'); } else { im.classList.remove('is-on'); }
+      });
+      Array.prototype.forEach.call(s2.querySelectorAll('.sz2__sw'), function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === st.c));
+      });
+      Array.prototype.forEach.call(s2.querySelectorAll('.sz2__room'), function(b){
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === st.r));
+      });
+      if(s2cap) s2cap.textContent = cName[st.c] + ' - ' + rName[st.r];
+    }
+    s2.addEventListener('click', function(e){
+      var sw = e.target.closest('.sz2__sw');
+      var rm = e.target.closest('.sz2__room');
+      if(sw){ st.c = sw.getAttribute('data-c'); s2paint(); return; }
+      if(rm){ st.r = rm.getAttribute('data-r'); s2paint(); }
+    });
+  }
+
+  /* ---------- S3: ручной 360 ---------- */
+  var vid   = document.getElementById('sz3-vid');
+  var play  = document.getElementById('sz3-play');
+  var range = document.getElementById('sz3-range');
+  var frame = document.getElementById('sz3-frame');
+  if(vid && play && range && frame){
+    var icoPlay  = 'M8.6 5.4 19 12 8.6 18.6Z';
+    var icoPause = 'M9.6 5.6v12.8M14.4 5.6v12.8';
+    var glyph = play.querySelector('path');
+    var scrubbing = false;
+
+    function setIcon(playing){
+      glyph.setAttribute('d', playing ? icoPause : icoPlay);
+      play.setAttribute('aria-label', playing ? 'Pause the 360 degree view' : 'Play the 360 degree view');
+    }
+    play.addEventListener('click', function(){
+      frame.classList.add('is-started');
+      if(vid.paused){
+        var p = vid.play();
+        if(p && p.catch) p.catch(function(){});
+      } else {
+        vid.pause();
+      }
+    });
+    vid.addEventListener('play', function(){
+      frame.classList.add('is-started','is-playing'); setIcon(true);
+    });
+    vid.addEventListener('pause', function(){ frame.classList.remove('is-playing'); setIcon(false); });
+    vid.addEventListener('ended', function(){ frame.classList.remove('is-playing'); setIcon(false); });
+    vid.addEventListener('timeupdate', function(){
+      if(scrubbing || !vid.duration || !isFinite(vid.duration)) return;
+      range.value = String(Math.round(vid.currentTime / vid.duration * 1000));
+    });
+    range.addEventListener('input', function(){
+      if(!vid.duration || !isFinite(vid.duration)) return;
+      frame.classList.add('is-started');
+      if(!vid.paused) vid.pause();
+      vid.currentTime = (Number(range.value) / 1000) * vid.duration;
+    });
+    range.addEventListener('pointerdown', function(){ scrubbing = true; });
+    window.addEventListener('pointerup',  function(){ scrubbing = false; });
+  }
+
+  /* ---------- B2: количество ---------- */
+  var by2 = document.getElementById('by2');
+  if(by2){
+    var qty = document.getElementById('by2-qty');
+    by2.addEventListener('click', function(e){
+      var b = e.target.closest('.by2__step');
+      if(!b || !qty) return;
+      var n = Number(qty.textContent) + Number(b.getAttribute('data-step'));
+      if(n < 1) n = 1;
+      if(n > 9) n = 9;
+      qty.textContent = String(n);
+    });
+  }
+})();
+</script>

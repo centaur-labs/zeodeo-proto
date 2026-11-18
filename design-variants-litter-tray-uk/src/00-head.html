@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZeoDeo - дизайн-варианты блоков карточки (черновик)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ZeoDeo design lab - фундамент
+   Токены сняты с живого сайта (DESIGN.md), контраст пересчитан.
+   Три направления переключаются классом на .stage:
+     .d-theme   - тема сайта, доведённая (drop-in в WooCommerce)
+     .d-mineral - минерал (риск, фотография ведёт)
+     .d-blue    - чертёж (размерные линии, спецификация)
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+
+/* ---------- 1. Направление «Тема, доведённая» ---------- */
+.d-theme{
+  --paper:#FFFFFF;
+  --page:#F1F7FB;
+  --ink:#404E65;           /* 8.41:1 на белом */
+  --ink-soft:#59657C;      /* 5.87:1 на белом */
+  --line:#E4EAF0;
+  --line-strong:#C9D6E2;
+  --accent:#31ACD8;        /* только как заливка/линия, НЕ под белый текст */
+  --accent-tint:#E4F3FA;   /* ink на нём 7.41:1 */
+  --accent-deep:#1B7FA6;   /* белый на нём 4.53:1 */
+  --cta:#FF5B4B;           /* бренд; белая надпись только от 19px/700 */
+  --cta-ink:#FFFFFF;
+  --cta-deep:#D6351F;      /* белый 4.79:1, для мелких кнопок */
+  --badge:#93C240;
+  --badge-ink:#243303;     /* НЕ белый: белый на moss 2.09:1 */
+  --r-s:4px; --r-m:8px; --r-l:8px;
+  --lift:none;
+  --lift-hover:0 6px 18px rgba(64,78,101,.13);
+  --f-display:'Fredoka',system-ui,sans-serif;
+  --f-head:'Montserrat',system-ui,sans-serif;
+  --f-body:'Open Sans',system-ui,sans-serif;
+  --grain:none;
+}
+
+/* ---------- 2. Направление «Минерал» ---------- */
+.d-mineral{
+  --paper:#FBF9F5;         /* карточка: chalk */
+  --page:#EFEAE0;          /* полоса: oyster */
+  --ink:#22261F;           /* 12.25:1 на chalk */
+  --ink-soft:#4A514A;      /* 7.78:1 на chalk */
+  --line:#DED7C9;
+  --line-strong:#B0A794;
+  --accent:#6B7A5E;
+  --accent-tint:#E2DFD0;
+  --accent-deep:#4C5747;
+  --cta:#FF5B4B;
+  --cta-ink:#FFFFFF;
+  --cta-deep:#D6351F;
+  --badge:#D9CFB8;
+  --badge-ink:#2E332F;
+  --r-s:2px; --r-m:3px; --r-l:3px;
+  --lift:none;
+  --lift-hover:0 10px 30px rgba(34,38,31,.22);
+  --f-display:'Montserrat',system-ui,sans-serif;
+  --f-head:'Montserrat',system-ui,sans-serif;
+  --f-body:'Open Sans',system-ui,sans-serif;
+  --f-num:'Fredoka',system-ui,sans-serif;   /* цифры бренда внутри строгой типографики */
+  --grain:none;
+}
+/* тёмная базальтовая сцена внутри минерала: oyster на basalt 10.46:1, ash 6.92:1 */
+.d-mineral .on-dark{
+  --page:#2E332F; --paper:#363C36; --ink:#EDE7DC; --ink-soft:#B9C0B7;
+  --line:#4A514A; --line-strong:#7B837A; --accent:#9DAA90; --accent-tint:#3E453E; --accent-deep:#C3CEB8;
+  --badge:#D9CFB8; --badge-ink:#2E332F;
+  background:var(--page); color:var(--ink);
+}
+
+/* ---------- 3. Направление «Чертёж» ---------- */
+.d-blue{
+  --paper:#FFFFFF;
+  --page:#EEF4F8;
+  --ink:#404E65;
+  --ink-soft:#5D6B82;      /* 4.87:1 на бумаге чертежа */
+  --line:#C7D6E0;
+  --line-strong:#8FA8BC;
+  --accent:#1B7FA6;
+  --accent-tint:#DCEBF3;
+  --accent-deep:#155F7D;
+  --cta:#FF5B4B;
+  --cta-ink:#FFFFFF;
+  --cta-deep:#D6351F;
+  --badge:#DCEBF3;
+  --badge-ink:#155F7D;
+  --r-s:2px; --r-m:4px; --r-l:4px;
+  --lift:none;
+  --lift-hover:0 4px 14px rgba(27,127,166,.16);
+  --f-display:'Montserrat',system-ui,sans-serif;
+  --f-head:'Montserrat',system-ui,sans-serif;
+  --f-body:'Open Sans',system-ui,sans-serif;
+  --grain:none;
+}
+
+/* ---------- Общая типографика и примитивы ---------- */
+.stage{
+  background:var(--page);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.6;
+  container-type:inline-size;
+}
+.stage h1,.stage h2,.stage h3,.stage h4{margin:0;text-wrap:balance;color:var(--ink)}
+.stage p{margin:0}
+.stage img{max-width:100%;height:auto;display:block}
+.stage a{color:inherit}
+
+.t-display{font-family:var(--f-display);font-weight:600;line-height:1.05;letter-spacing:-.02em;
+  font-size:clamp(28px,4.2cqw + 14px,52px)}
+.d-mineral .t-display{font-weight:800;letter-spacing:-.035em;text-transform:none}
+.t-h2{font-family:var(--f-head);font-weight:700;line-height:1.15;letter-spacing:-.01em;
+  font-size:clamp(21px,1.6cqw + 15px,30px)}
+.t-h3{font-family:var(--f-head);font-weight:700;line-height:1.25;font-size:clamp(16px,.6cqw + 14px,19px)}
+.t-body{font-size:clamp(15px,.35cqw + 14px,17px);line-height:1.6;color:var(--ink-soft);max-width:68ch}
+.t-small{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.t-num{font-variant-numeric:tabular-nums lining-nums}
+.d-mineral .t-num{font-family:var(--f-num);font-weight:600}
+
+/* кнопки: подпись 19px/700 - именно это делает белое на коралле легальным (крупный текст, 3.07:1) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 26px;border:0;border-radius:var(--r-s);
+  font-family:var(--f-body);font-size:19px;font-weight:700;line-height:1;
+  background:var(--cta);color:var(--cta-ink);cursor:pointer;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),background-color .18s}
+.btn:hover{background:var(--cta-deep);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line-strong);font-size:17px}
+.btn--ghost:hover{background:var(--accent-tint);border-color:var(--accent);color:var(--ink)}
+.btn--small{min-height:44px;font-size:16px;padding:0 18px;background:var(--cta-deep)} /* мелкий текст → глубокий коралл 4.79:1 */
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--lift)}
+.pellet{display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--cta);flex:none}
+
+/* браузерные поверхности одеваем в палитру */
+.stage ::selection{background:var(--accent-tint);color:var(--ink)}
+.stage :focus-visible{outline:3px solid var(--accent-deep);outline-offset:3px;border-radius:2px}
+.stage{scrollbar-color:var(--line-strong) transparent}
+.stage ::-webkit-scrollbar{height:10px;width:10px}
+.stage ::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px}
+.stage ::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.06s!important;scroll-behavior:auto!important}
+}
+
+/* ============================================================
+   Обвязка лаборатории (в карточку товара НЕ идёт)
+   ============================================================ */
+body{background:#0E1117;color:#E8EDF4;font-family:'Open Sans',system-ui,sans-serif}
+.lab{max-width:1360px;margin:0 auto;padding:0 20px 96px}
+.lab__hero{padding:64px 0 40px;border-bottom:1px solid #232B36}
+.lab__title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(28px,4vw,46px);
+  line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;color:#fff}
+.lab__lead{max-width:70ch;color:#A9B6C7;font-size:17px;line-height:1.65;margin:0 0 8px}
+.lab__meta{color:#7E8CA0;font-size:14px;margin-top:18px}
+.lab__toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.lab__toc a{display:inline-block;padding:9px 15px;border:1px solid #2A3542;border-radius:999px;
+  color:#C7D2E0;text-decoration:none;font-size:14px;min-height:44px;line-height:26px}
+.lab__toc a:hover{border-color:#31ACD8;color:#fff;background:#16202B}
+
+.group{margin:72px 0 0;scroll-margin-top:20px}
+.group__head{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;
+  padding-bottom:14px;border-bottom:1px solid #232B36;margin-bottom:8px}
+.group__title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;color:#fff;margin:0;letter-spacing:-.01em}
+.group__note{color:#8492A6;font-size:14.5px;max-width:62ch;margin:10px 0 0;line-height:1.6}
+
+.variant{margin:34px 0 0;border:1px solid #232B36;border-radius:14px;overflow:hidden;background:#131A23}
+.variant__bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  padding:14px 18px;background:#161E28;border-bottom:1px solid #232B36}
+.variant__name{font-size:15px;font-weight:700;color:#fff;margin:0}
+.variant__name span{color:#6E7C90;font-weight:400;font-size:13.5px;display:block;margin-top:3px;max-width:70ch;line-height:1.5}
+.switch{display:flex;gap:6px;flex:none}
+.switch button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2A3542;background:transparent;
+  color:#A9B6C7;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.switch button[aria-pressed=true]{background:#E8EDF4;color:#131A23;border-color:#E8EDF4}
+.switch button:hover{border-color:#31ACD8;color:#fff}
+.switch button[aria-pressed=true]:hover{color:#131A23}
+.variant__stage{padding:0}
+.variant__stage .stage{padding:clamp(20px,3vw,42px)}
+:focus-visible{outline:3px solid #31ACD8;outline-offset:2px}
+.lab code{background:#1B2531;padding:2px 6px;border-radius:4px;font-size:13px;color:#9FD4EA}
+</style>
+</head>
+<body>
+<main class="lab">

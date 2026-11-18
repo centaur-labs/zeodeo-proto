@@ -1,0 +1,482 @@
+<section class="group" id="g-week">
+  <div class="group__head">
+    <h2 class="group__title">Что происходит за неделю</h2>
+  </div>
+  <p class="group__note">Ритм обслуживания двухтактный: пад раз в 7 дней, гранулы раз в 30. Варианты показывают неделю тремя способами: ползунком, календарём и сравнением с глиной. Ни один не крутится сам, время двигает человек.</p>
+
+  <!-- иконки группы: один спрайт, штрих одной толщины -->
+  <svg class="wk-sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="wk-i-scoop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path vector-effect="non-scaling-stroke" d="M3.2 10.8h10.4l-2.6 7.3a2 2 0 0 1-1.9 1.4H7.7a2 2 0 0 1-1.9-1.4z"/>
+      <path vector-effect="non-scaling-stroke" d="M13.6 10.8 20.4 4"/>
+      <path vector-effect="non-scaling-stroke" d="M7.6 13.4 7 16.6M10.4 13.4 9.8 16.6"/>
+    </symbol>
+    <symbol id="wk-i-drawer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect vector-effect="non-scaling-stroke" x="2.6" y="3.4" width="13.2" height="7.2" rx="1.6"/>
+      <rect vector-effect="non-scaling-stroke" x="6.6" y="13" width="14.8" height="6.6" rx="1.6"/>
+      <path vector-effect="non-scaling-stroke" d="M11.4 14.8 13.2 16.3l-1.8 1.5"/>
+      <path vector-effect="non-scaling-stroke" d="M18.4 15.2v2.2"/>
+    </symbol>
+    <symbol id="wk-i-sweep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path vector-effect="non-scaling-stroke" d="M12 2.6v7.8"/>
+      <path vector-effect="non-scaling-stroke" d="M7.4 10.4h9.2l1.5 5.2a1.1 1.1 0 0 1-1.1 1.4H7a1.1 1.1 0 0 1-1.1-1.4z"/>
+      <path vector-effect="non-scaling-stroke" d="M9.7 11v6M14.3 11v6"/>
+      <path vector-effect="non-scaling-stroke" d="M3.8 20.6h16.4"/>
+    </symbol>
+    <symbol id="wk-i-dump" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path vector-effect="non-scaling-stroke" d="M4.4 7.2h15.2"/>
+      <path vector-effect="non-scaling-stroke" d="M9.4 7.2V5a1 1 0 0 1 1-1h3.2a1 1 0 0 1 1 1v2.2"/>
+      <path vector-effect="non-scaling-stroke" d="m6.3 7.2.9 11.9a1.7 1.7 0 0 0 1.7 1.5h6.2a1.7 1.7 0 0 0 1.7-1.5l.9-11.9"/>
+      <path vector-effect="non-scaling-stroke" d="M10.2 10.8v6.4M13.8 10.8v6.4"/>
+    </symbol>
+  </svg>
+
+  <!-- ================= W1 ================= -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">W1. Ползунок недели
+        <span>Человек сам тянет время от первого дня к седьмому и видит, как наполняется пад. Ничего не запускается само, плашка «Pad full» появляется только на дне 7.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="wk1 on-dark" id="wk1">
+          <div class="wk-sheet">
+            <h3 class="t-h2">The path of moisture</h3>
+            <p class="t-body wk-lead">Liquid drops through the pellets and lands in the drawer below. Pull the week across and watch the pad take it up.</p>
+
+            <div class="wk1-scene" style="--f:.14">
+              <img src="../assets/derived/tray-cutaway-cross-section.webp"
+                   alt="Cross section of the ZeoDeo tray: zeolite pellets on the upper grid, absorbent pad in the drawer below"
+                   width="1038" height="414" loading="lazy" decoding="async">
+              <div class="wk1-fill" aria-hidden="true"><i class="wk1-level"></i></div>
+              <p class="wk1-full" hidden>Pad full</p>
+            </div>
+
+            <div class="wk1-track">
+              <input class="wk1-range" type="range" min="1" max="7" step="1" value="1"
+                     aria-label="Day of the week"
+                     aria-valuetext="Day 1 of 7. Scoop the solids, that&#39;s it.">
+              <div class="wk1-ticks t-num" aria-hidden="true">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+              </div>
+            </div>
+
+            <div class="wk1-bottom">
+              <div class="wk1-steps">
+                <button type="button" class="wk-step" data-wk1-step="-1" aria-label="Previous day">&#8249;&nbsp;Day</button>
+                <button type="button" class="wk-step" data-wk1-step="1" aria-label="Next day">Day&nbsp;&#8250;</button>
+              </div>
+              <div class="wk1-say" aria-live="polite">
+                <p class="wk1-day t-h3 t-num">Day 1 of 7</p>
+                <p class="wk1-act">Scoop the solids, that&#39;s it.</p>
+                <p class="wk1-badge" hidden>Pad change</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= W2 ================= -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">W2. Семь клеток
+        <span>Неделя как календарь: шесть одинаковых дней и один главный. Выбранный день раскрывает под рядом полосу с фотографией, раскрытие через grid-template-rows.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="wk2" id="wk2">
+          <div class="wk-sheet">
+            <h3 class="t-h2">Seven days, one drawer</h3>
+            <p class="t-body wk-lead">Six days look the same. The seventh is the one that matters. Choose a day to see what it asks of you.</p>
+
+            <div class="wk2-row" role="group" aria-label="Days of the week">
+              <button type="button" class="wk2-day" data-wk2-day="1" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">1</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>
+                <span class="wk2-cap">Scoop</span>
+              </button>
+              <button type="button" class="wk2-day" data-wk2-day="2" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">2</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>
+                <span class="wk2-cap">Scoop</span>
+              </button>
+              <button type="button" class="wk2-day" data-wk2-day="3" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">3</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>
+                <span class="wk2-cap">Scoop</span>
+              </button>
+              <button type="button" class="wk2-day" data-wk2-day="4" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">4</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>
+                <span class="wk2-cap">Scoop</span>
+              </button>
+              <button type="button" class="wk2-day" data-wk2-day="5" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">5</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>
+                <span class="wk2-cap">Scoop</span>
+              </button>
+              <button type="button" class="wk2-day" data-wk2-day="6" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">6</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>
+                <span class="wk2-cap">Scoop</span>
+              </button>
+              <button type="button" class="wk2-day wk2-day--key" data-wk2-day="7" aria-pressed="false" aria-expanded="false" aria-controls="wk2-panel">
+                <span class="wk2-num t-num">7</span>
+                <svg class="wk-i" width="24" height="24" aria-hidden="true"><use href="#wk-i-drawer"></use></svg>
+                <span class="wk2-cap">Swap the pad</span>
+              </button>
+            </div>
+
+            <div class="wk2-panel" id="wk2-panel">
+              <div class="wk2-panel__in">
+                <div class="wk2-strip">
+                  <img class="wk2-img" data-wk2-img="pellets"
+                       src="../assets/product/pellets-macro-1.webp"
+                       alt="Close-up of dry zeolite pellets in the upper layer of the tray"
+                       width="4032" height="3024" loading="lazy" decoding="async">
+                  <img class="wk2-img" data-wk2-img="pad"
+                       src="../assets/derived/pad-quilt-texture.webp"
+                       alt="Quilted surface of the ZeoDeo absorbent pad"
+                       width="360" height="160" loading="lazy" decoding="async" hidden>
+                  <div class="wk2-text">
+                    <p class="t-h3 t-num" data-wk2-title>Day 1</p>
+                    <p class="t-body" data-wk2-body>Scoop the solids out and walk away. The liquid has already gone through to the pad, so the pellets stay dry and stay in the tray.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="wk2-sum"><span class="pellet" aria-hidden="true"></span>One pad a week. One pellet refill a month.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= W3 ================= -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">W3. Две недели рядом
+        <span>Одна и та же неделя на комкующейся глине и на ZeoDeo. Счёт идёт по действиям, без процентов и денег. Строки появляются один раз при попадании в экран.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="wk3" id="wk3" data-reveal>
+          <div class="wk-sheet">
+            <h3 class="t-h2">The same week, twice</h3>
+            <p class="t-body wk-lead">Every icon is one job you do with your hands. Nothing here is counted in minutes or in money.</p>
+
+            <div class="wk3-row wk3-row--days wk3-anim" style="--i:0" aria-hidden="true">
+              <span class="wk3-dnum t-num">1</span>
+              <span class="wk3-dnum t-num">2</span>
+              <span class="wk3-dnum t-num">3</span>
+              <span class="wk3-dnum t-num">4</span>
+              <span class="wk3-dnum t-num">5</span>
+              <span class="wk3-dnum t-num">6</span>
+              <span class="wk3-dnum t-num">7</span>
+              <span class="wk3-spacer"></span>
+            </div>
+
+            <div class="wk3-band wk3-anim" style="--i:1">
+              <h4 class="wk3-title t-h3">A week with clumping clay</h4>
+              <div class="wk3-row">
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg></span><span class="wk3-sr">Day 1: scoop the clumps, sweep the tracked litter</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg></span><span class="wk3-sr">Day 2: scoop the clumps, sweep the tracked litter</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg></span><span class="wk3-sr">Day 3: scoop the clumps, sweep the tracked litter</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg></span><span class="wk3-sr">Day 4: scoop the clumps, sweep the tracked litter</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg></span><span class="wk3-sr">Day 5: scoop the clumps, sweep the tracked litter</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg></span><span class="wk3-sr">Day 6: scoop the clumps, sweep the tracked litter</span></div>
+                <div class="wk3-cell wk3-cell--last"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-sweep"></use></svg><svg class="wk-i" width="22" height="22"><use href="#wk-i-dump"></use></svg></span><span class="wk3-sr">Day 7: scoop, sweep and tip the whole tray out for a full change</span></div>
+                <p class="wk3-count"><span class="wk3-n t-num">15</span><span class="wk3-nlabel">jobs</span></p>
+              </div>
+            </div>
+
+            <div class="wk3-band wk3-band--zeo wk3-anim" style="--i:2">
+              <h4 class="wk3-title t-h3">A week with ZeoDeo</h4>
+              <div class="wk3-row">
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg></span><span class="wk3-sr">Day 1: scoop the solids</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg></span><span class="wk3-sr">Day 2: scoop the solids</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg></span><span class="wk3-sr">Day 3: scoop the solids</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg></span><span class="wk3-sr">Day 4: scoop the solids</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg></span><span class="wk3-sr">Day 5: scoop the solids</span></div>
+                <div class="wk3-cell"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-scoop"></use></svg></span><span class="wk3-sr">Day 6: scoop the solids</span></div>
+                <div class="wk3-cell wk3-cell--last"><span class="wk3-vis" aria-hidden="true"><svg class="wk-i" width="22" height="22"><use href="#wk-i-drawer"></use></svg></span><span class="wk3-sr">Day 7: slide the drawer out and swap the pad</span></div>
+                <p class="wk3-count"><span class="wk3-n t-num">7</span><span class="wk3-nlabel">jobs</span></p>
+              </div>
+            </div>
+
+            <ul class="wk3-legend">
+              <li><svg class="wk-i" width="20" height="20" aria-hidden="true"><use href="#wk-i-scoop"></use></svg>Scoop</li>
+              <li><svg class="wk-i" width="20" height="20" aria-hidden="true"><use href="#wk-i-sweep"></use></svg>Sweep the tracked litter</li>
+              <li><svg class="wk-i" width="20" height="20" aria-hidden="true"><use href="#wk-i-dump"></use></svg>Full change out</li>
+              <li><svg class="wk-i" width="20" height="20" aria-hidden="true"><use href="#wk-i-drawer"></use></svg>Swap the pad</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+<style>
+/* ============================================================
+   Группа «Что происходит за неделю» (W1 / W2 / W3)
+   Все цвета через var(). Ничего не автозапускается.
+   ============================================================ */
+#g-week [hidden]{display:none!important}
+#g-week .wk-sprite{position:absolute;width:0;height:0;overflow:hidden}
+#g-week .wk-i{display:block;flex:none;color:inherit}
+#g-week .wk3-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* лист: в «минерале» страница тёмная, поэтому содержимое живёт на бумаге */
+#g-week .wk-sheet{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:clamp(18px,2.4cqw + 8px,34px);box-shadow:var(--lift)}
+#g-week .wk-lead{margin-top:10px}
+
+#g-week .wk-step{display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 16px;border:1.5px solid var(--line-strong);
+  border-radius:var(--r-s);background:transparent;color:var(--ink);
+  font-family:var(--f-body);font-size:15px;font-weight:700;line-height:1;cursor:pointer;
+  transition:background-color .18s,border-color .18s}
+#g-week .wk-step:hover{background:var(--accent-tint);border-color:var(--accent)}
+
+/* ---------- W1. Ползунок недели ---------- */
+#g-week .wk1-scene{position:relative;margin:22px 0 6px;border:1px solid var(--line);
+  border-radius:var(--r-s);overflow:hidden}
+#g-week .wk1-scene img{width:100%;height:auto}
+#g-week .wk1-fill{position:absolute;left:5.6%;right:5.4%;bottom:3.9%;height:31.4%;
+  transform:scaleY(var(--f,.14));transform-origin:bottom;pointer-events:none;
+  background:linear-gradient(to top,
+    color-mix(in srgb, var(--accent) 72%, transparent),
+    color-mix(in srgb, var(--accent) 42%, transparent));
+  transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+#g-week .wk1-level{position:absolute;left:0;right:0;top:0;height:2px;display:block;
+  background:var(--accent);transform-origin:top;
+  transform:scaleY(calc(1 / var(--f,.14)));
+  transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+/* плашка на фотографии: бумага + ink работает и в светлых направлениях, и в .on-dark,
+   где --accent-deep становится светлым */
+#g-week .wk1-full{position:absolute;right:2.6%;bottom:7%;z-index:2;margin:0;
+  padding:7px 13px;border-radius:var(--r-s);
+  background:var(--paper);color:var(--ink);border:1px solid var(--accent);
+  font-family:var(--f-head);font-size:13px;font-weight:700;line-height:1.2}
+
+#g-week .wk1-track{margin:10px 0 0}
+#g-week .wk1-range{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;
+  background:transparent;cursor:pointer;margin:0}
+#g-week .wk1-range::-webkit-slider-runnable-track{height:6px;border-radius:999px;
+  background:linear-gradient(90deg,
+    var(--accent) 0,
+    var(--accent) calc(14px + (100% - 28px) * var(--pn,0)),
+    var(--line) calc(14px + (100% - 28px) * var(--pn,0)),
+    var(--line) 100%)}
+#g-week .wk1-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+  width:28px;height:28px;margin-top:-11px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--accent-deep)}
+#g-week .wk1-range::-moz-range-track{height:6px;border-radius:999px;background:var(--line)}
+#g-week .wk1-range::-moz-range-progress{height:6px;border-radius:999px;background:var(--accent)}
+#g-week .wk1-range::-moz-range-thumb{width:24px;height:24px;border-radius:50%;
+  background:var(--paper);border:2px solid var(--accent-deep)}
+#g-week .wk1-ticks{display:flex;justify-content:space-between;padding:0 9px;
+  color:var(--ink-soft);font-size:13px;line-height:1.2;margin-top:-2px}
+
+#g-week .wk1-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:18px}
+#g-week .wk1-steps{display:flex;gap:8px;flex:none}
+#g-week .wk1-say{flex:1 1 240px;min-width:0}
+#g-week .wk1-day{margin:0}
+#g-week .wk1-act{margin:3px 0 0;color:var(--ink-soft);font-size:16px;line-height:1.5}
+#g-week .wk1-badge{display:inline-block;margin:9px 0 0;padding:5px 12px;border-radius:var(--r-s);
+  background:var(--badge);color:var(--badge-ink);
+  font-family:var(--f-head);font-size:13px;font-weight:700;line-height:1.3}
+
+@container (max-width:560px){
+  #g-week .wk1-steps{width:100%;justify-content:space-between}
+  #g-week .wk1-say{flex:1 1 100%}
+  #g-week .wk1-full{right:3%;bottom:5%;padding:5px 10px}
+}
+
+/* ---------- W2. Семь клеток ---------- */
+#g-week .wk2-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 1.34fr;
+  gap:10px;margin-top:22px;align-items:center}
+#g-week .wk2-day .wk-i{width:28px;height:28px}
+#g-week .wk2-day{display:flex;flex-direction:column;align-items:flex-start;gap:9px;
+  min-height:112px;padding:13px 12px 14px;cursor:pointer;text-align:left;
+  background:transparent;border:1px solid var(--line-strong);border-radius:var(--r-s);
+  color:var(--ink);font-family:var(--f-body);
+  transition:border-color .18s,background-color .18s,transform .18s cubic-bezier(.2,.7,.3,1)}
+#g-week .wk2-day:hover{border-color:var(--accent);background:var(--accent-tint);transform:translateY(-2px)}
+#g-week .wk2-num{font-family:var(--f-head);font-weight:700;font-size:19px;line-height:1;color:var(--ink-soft)}
+#g-week .wk2-cap{font-size:13px;line-height:1.35;color:var(--ink-soft);margin-top:auto}
+#g-week .wk2-day[aria-pressed=true]{background:var(--accent-tint);border:2px solid var(--accent-deep);padding:12px 11px 13px}
+#g-week .wk2-day[aria-pressed=true] .wk2-num,
+#g-week .wk2-day[aria-pressed=true] .wk2-cap{color:var(--ink)}
+#g-week .wk2-day--key{background:var(--accent-tint);border:2px solid var(--accent);
+  padding:18px 16px 19px;min-height:148px}
+#g-week .wk2-day--key .wk-i{width:34px;height:34px}
+#g-week .wk2-day--key .wk2-num{font-size:27px;color:var(--ink)}
+#g-week .wk2-day--key .wk2-cap{font-size:14px;font-weight:600;color:var(--ink)}
+#g-week .wk2-day--key[aria-pressed=true]{border-color:var(--accent-deep);padding:18px 16px 19px}
+
+#g-week .wk2-panel{display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .38s cubic-bezier(.2,.7,.3,1)}
+#g-week .wk2-panel.is-open{grid-template-rows:1fr}
+#g-week .wk2-panel__in{overflow:hidden;min-height:0;opacity:0;transition:opacity .26s .05s}
+#g-week .wk2-panel.is-open .wk2-panel__in{opacity:1}
+#g-week .wk2-strip{display:flex;gap:0;align-items:stretch;margin-top:14px;
+  border:1px solid var(--line-strong);border-radius:var(--r-s);overflow:hidden}
+#g-week .wk2-img{width:200px;height:auto;min-height:140px;object-fit:cover;
+  object-position:50% 62%;flex:none;align-self:stretch}
+#g-week .wk2-text{padding:16px 20px;min-width:0;display:flex;flex-direction:column;
+  gap:7px;justify-content:center}
+#g-week .wk2-sum{display:flex;align-items:center;gap:10px;margin-top:20px;
+  color:var(--ink);font-size:16px;font-weight:600;line-height:1.5}
+
+@container (max-width:560px){
+  #g-week .wk2-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  #g-week .wk2-day{min-height:100px;padding:10px 8px 11px;gap:7px}
+  #g-week .wk2-day[aria-pressed=true]{padding:9px 7px 10px}
+  #g-week .wk2-day--key{grid-column:span 2;min-height:100px;padding:11px 10px 12px}
+  #g-week .wk2-day--key[aria-pressed=true]{padding:11px 10px 12px}
+  #g-week .wk2-day--key .wk2-num{font-size:22px}
+  #g-week .wk2-strip{flex-direction:column}
+  #g-week .wk2-img{width:100%;height:112px;min-height:0}
+  #g-week .wk2-text{padding:14px 15px 16px}
+}
+
+/* ---------- W3. Две недели рядом ---------- */
+#g-week .wk3-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 90px;
+  gap:6px;align-items:stretch}
+#g-week .wk3-row--days{margin-top:22px;padding-bottom:2px}
+#g-week .wk3-dnum{display:block;text-align:center;color:var(--ink-soft);
+  font-size:13px;font-weight:700;line-height:1.2}
+#g-week .wk3-spacer{display:block}
+#g-week .wk3-band{margin-top:14px}
+#g-week .wk3-title{margin:0 0 8px}
+#g-week .wk3-cell{display:flex;align-items:center;justify-content:center;min-height:72px;
+  padding:8px 4px;border:1px solid var(--line-strong);border-radius:var(--r-s);
+  color:var(--ink-soft);position:relative}
+#g-week .wk3-vis{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center}
+#g-week .wk3-vis .wk-i{width:26px;height:26px}
+#g-week .wk3-legend .wk-i{width:22px;height:22px}
+#g-week .wk3-band--zeo .wk3-cell{background:var(--accent-tint);border-color:var(--accent-tint);color:var(--ink)}
+#g-week .wk3-band--zeo .wk3-cell--last{border:2px solid var(--accent);padding:7px 3px}
+#g-week .wk3-count{display:flex;align-items:baseline;gap:6px;align-self:center;
+  padding-left:10px;margin:0;white-space:nowrap}
+#g-week .wk3-n{font-family:var(--f-head);font-weight:700;font-size:30px;line-height:1;color:var(--ink)}
+#g-week .wk3-nlabel{font-size:13px;color:var(--ink-soft)}
+#g-week .wk3-legend{display:flex;flex-wrap:wrap;gap:9px 22px;margin:22px 0 0;padding:14px 0 0;
+  list-style:none;border-top:1px solid var(--line)}
+#g-week .wk3-legend li{display:flex;align-items:center;gap:8px;color:var(--ink-soft);
+  font-size:13px;line-height:1.3}
+
+/* появление один раз, лесенкой; циклов нет */
+#g-week .wk3-anim{opacity:0;transform:translateY(14px);
+  transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1);
+  transition-delay:calc(var(--i,0) * 130ms)}
+#g-week .wk3.is-in .wk3-anim{opacity:1;transform:none}
+
+@container (max-width:560px){
+  #g-week .wk3-row{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  #g-week .wk3-spacer{display:none}
+  #g-week .wk3-cell{min-height:60px;padding:6px 2px}
+  #g-week .wk3-band--zeo .wk3-cell--last{padding:5px 1px}
+  #g-week .wk3-vis{flex-direction:column;gap:4px}
+  #g-week .wk3-vis .wk-i{width:18px;height:18px}
+  #g-week .wk3-count{grid-column:1 / -1;padding:8px 0 0}
+  #g-week .wk3-legend{gap:8px 16px}
+}
+</style>
+
+<script>
+(function(){
+  var SCOOP = "Scoop the solids, that's it.";
+  var SWAP  = "Slide the drawer out, swap the pad.";
+
+  /* --- W1: неделя на ползунке --- */
+  var w1 = document.getElementById('wk1');
+  if(w1){
+    var scene = w1.querySelector('.wk1-scene'),
+        track = w1.querySelector('.wk1-track'),
+        range = w1.querySelector('.wk1-range'),
+        dayEl = w1.querySelector('.wk1-day'),
+        actEl = w1.querySelector('.wk1-act'),
+        badge = w1.querySelector('.wk1-badge'),
+        full  = w1.querySelector('.wk1-full');
+
+    var w1set = function(d){
+      d = Math.max(1, Math.min(7, d));
+      var last = (d === 7);
+      scene.style.setProperty('--f', (0.14 + (d - 1) * (0.86 / 6)).toFixed(3));
+      track.style.setProperty('--pn', ((d - 1) / 6).toFixed(4));
+      dayEl.textContent = 'Day ' + d + ' of 7';
+      actEl.textContent = last ? SWAP : SCOOP;
+      badge.hidden = !last;
+      full.hidden  = !last;
+      if(range.value !== String(d)) range.value = String(d);
+      range.setAttribute('aria-valuetext',
+        'Day ' + d + ' of 7. ' + (last ? 'Pad full. ' + SWAP : SCOOP));
+    };
+    range.addEventListener('input', function(){ w1set(parseInt(range.value, 10)); });
+    Array.prototype.forEach.call(w1.querySelectorAll('[data-wk1-step]'), function(b){
+      b.addEventListener('click', function(){
+        w1set(parseInt(range.value, 10) + parseInt(b.getAttribute('data-wk1-step'), 10));
+      });
+    });
+    w1set(1);
+  }
+
+  /* --- W2: семь клеток --- */
+  var w2 = document.getElementById('wk2');
+  if(w2){
+    var panel  = w2.querySelector('.wk2-panel'),
+        pTitle = w2.querySelector('[data-wk2-title]'),
+        pBody  = w2.querySelector('[data-wk2-body]'),
+        imgPel = w2.querySelector('[data-wk2-img="pellets"]'),
+        imgPad = w2.querySelector('[data-wk2-img="pad"]'),
+        days   = w2.querySelectorAll('.wk2-day'),
+        openDay = 0;
+
+    var PLAIN = 'Scoop the solids out and walk away. The liquid has already gone through to the pad, so the pellets stay dry and stay in the tray.';
+    var LAST  = 'Slide the drawer out, lift the pad, drop a fresh one in. The pad is 43 x 29 cm and a set comes in the box.';
+
+    var w2set = function(d){
+      openDay = (openDay === d) ? 0 : d;
+      Array.prototype.forEach.call(days, function(b){
+        var on = parseInt(b.getAttribute('data-wk2-day'), 10) === openDay;
+        b.setAttribute('aria-pressed', String(on));
+        b.setAttribute('aria-expanded', String(on));
+      });
+      panel.classList.toggle('is-open', openDay !== 0);
+      if(!openDay) return;
+      var last = (openDay === 7);
+      pTitle.textContent = 'Day ' + openDay;
+      pBody.textContent  = last ? LAST : PLAIN;
+      imgPad.hidden = !last;
+      imgPel.hidden = last;
+    };
+    Array.prototype.forEach.call(days, function(b){
+      b.addEventListener('click', function(){
+        w2set(parseInt(b.getAttribute('data-wk2-day'), 10));
+      });
+    });
+  }
+})();
+</script>
+</section>

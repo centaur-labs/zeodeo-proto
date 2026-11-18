@@ -1,0 +1,180 @@
+<section class="group" id="g-pore">
+  <div class="group__head">
+    <h2 class="group__title">Пора</h2>
+  </div>
+  <p class="group__note">Блока с таким содержанием в черновике нет, а он объясняет главное отличие:
+  гранула не впитывает, она ловит запах в поры. Это же может стать подписью карточки - мотив, по
+  которому её узнают. Два подхода: рисованная решётка и макро-фотография.</p>
+
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">P1. Решётка
+        <span>Пористая структура цеолита нарисована, а не сфотографирована: молекулы запаха один раз слетаются в поры и застревают. Одно движение на всю карточку, дальше тишина.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="pore" data-reveal>
+          <div class="pore__stage">
+            <svg class="pore__svg" viewBox="0 0 800 400" role="img"
+                 aria-label="Схема: пористая структура цеолита ловит молекулы запаха">
+              <g class="pore__lattice" fill="none" stroke="currentColor" stroke-width="1.2"></g>
+              <g class="pore__mols"></g>
+            </svg>
+            <button type="button" class="pore__replay btn--ghost btn">Play again</button>
+          </div>
+          <div class="pore__copy">
+            <h3 class="t-h2">These granules don&rsquo;t absorb liquid</h3>
+            <p class="t-body">They repel it and trap odour instead, thanks to 700-800 m&sup2; of pore
+            surface per cm&sup3;. At 5-6mm, too big to stick to paws or scatter across the floor.</p>
+            <p class="pore__num t-num">700&ndash;800 m&sup2;<span>of pore surface per cm&sup3;</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">P2. Макро
+        <span>То же самое, но ведёт настоящая фотография гранул: три выноски проявляются по очереди и показывают размер, отсутствие пыли и сухость.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="false" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="true" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-mineral">
+        <div class="macro" data-reveal>
+          <figure class="macro__fig">
+            <img src="../assets/product/pellets-macro-1.webp" width="4032" height="3024"
+                 alt="Zeolite pellets, close up" loading="lazy" decoding="async">
+            <span class="macro__pin" style="--x:26%;--y:34%;--d:.05s">
+              <i></i><b class="t-num">5&ndash;6 mm</b></span>
+            <span class="macro__pin macro__pin--left" style="--x:63%;--y:22%;--d:.35s">
+              <i></i><b>Virtually dust-free</b></span>
+            <span class="macro__pin" style="--x:46%;--y:72%;--d:.65s">
+              <i></i><b>Stays dry on top</b></span>
+          </figure>
+          <div class="macro__copy">
+            <h3 class="t-h2">Volcanic mineral, cut to size</h3>
+            <p class="t-body">They repel liquid and trap odour instead, thanks to 700-800 m&sup2; of
+            pore surface per cm&sup3;. At 5-6mm, too big to stick to paws or scatter across the floor.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+/* --- P1 решётка --- */
+.pore{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,3cqw,46px);align-items:center}
+.pore__stage{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:16px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;overflow:hidden}
+.pore__svg{display:block;width:100%;height:auto;color:var(--line-strong)}
+.pore__hex{opacity:.45}
+.pore__hex.is-full{opacity:1;stroke:var(--accent-deep);stroke-width:1.6}
+.pore__mol{fill:var(--ink-soft);opacity:0;transform:translate(var(--fx),-60px);filter:blur(3px);
+  transition:transform 1.25s cubic-bezier(.16,.84,.3,1),opacity .35s linear,filter .6s ease,fill .6s ease}
+.pore.is-in .pore__mol{opacity:1;transform:translate(0,0);filter:blur(0);fill:var(--cta)}
+.pore__replay{min-height:44px;font-size:15px;padding:0 16px;flex:none}
+.pore__copy{display:flex;flex-direction:column;gap:16px}
+.pore__num{font-family:var(--f-display);font-weight:600;line-height:.95;color:var(--ink);
+  font-size:clamp(34px,3.4cqw + 16px,56px);display:flex;flex-direction:column;gap:8px}
+.d-mineral .pore__num{font-family:var(--f-num)}
+.pore__num span{font-family:var(--f-body);font-weight:400;font-size:15px;color:var(--ink-soft);line-height:1.4}
+@container (max-width:760px){.pore{grid-template-columns:1fr}}
+
+/* --- P2 макро --- */
+.macro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(22px,3cqw,46px);align-items:center}
+.macro__fig{margin:0;position:relative;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line)}
+.macro__fig img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
+.macro__pin{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:10px;
+  opacity:0;transform:translate(-6px,4px);
+  transition:opacity .5s ease var(--d),transform .5s cubic-bezier(.2,.7,.3,1) var(--d)}
+.macro.is-in .macro__pin{opacity:1;transform:translate(0,0)}
+.macro__pin i{width:14px;height:14px;border-radius:50%;background:var(--cta);flex:none;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--cta) 32%,transparent)}
+.macro__pin b{background:var(--paper);color:var(--ink);border:0;
+  border-radius:var(--r-s);padding:7px 12px;font-size:14px;font-weight:700;white-space:nowrap;
+  box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.macro__pin--left{flex-direction:row-reverse}
+.macro__copy{display:flex;flex-direction:column;gap:14px}
+@container (max-width:760px){
+  .macro{grid-template-columns:1fr}
+  .macro__pin b{font-size:13px;padding:5px 9px}
+}
+</style>
+
+<script>
+(function(){
+  /* настоящая сота: вершиной вверх, шаг по X = sqrt(3)*R, по Y = 1.5*R, нечётные ряды со сдвигом */
+  var R=21, DX=Math.sqrt(3)*R, DY=1.5*R, ROWS=Math.ceil(400/DY)+1, COLS=Math.ceil(800/DX)+1;
+  document.querySelectorAll('.pore').forEach(function(root){
+    var lat=root.querySelector('.pore__lattice'),
+        mols=root.querySelector('.pore__mols'),
+        NS='http://www.w3.org/2000/svg', centres=[];
+    for(var r=0;r<ROWS;r++){
+      for(var c=0;c<COLS;c++){
+        var x=c*DX+(r%2?DX/2:0), y=r*DY;
+        if(x>810||y>410) continue;
+        centres.push([x,y]);
+        var pts=[];
+        for(var i=0;i<6;i++){
+          var a=Math.PI/180*(60*i-30);
+          pts.push((x+R*Math.cos(a)).toFixed(1)+','+(y+R*Math.sin(a)).toFixed(1));
+        }
+        var hex=document.createElementNS(NS,'polygon');
+        hex.setAttribute('points',pts.join(' '));
+        hex.setAttribute('class','pore__hex');
+        lat.appendChild(hex);
+      }
+    }
+    /* детерминированный разброс (свой генератор, без Math.random): одна и та же картинка каждый раз */
+    var hexes=lat.querySelectorAll('.pore__hex'), taken={}, made=0, seed=20260826;
+    function rnd(){ seed=(seed*1103515245+12345)>>>0; return seed/4294967296; }
+    for(var k=0; made<24 && k<4000; k++){
+      var idx=Math.floor(rnd()*centres.length);
+      if(taken[idx]) continue;
+      var cc=centres[idx];
+      if(cc[0]<70||cc[0]>740||cc[1]<50||cc[1]>350) continue;
+      taken[idx]=1;
+      var p=centres[idx];
+      var m=document.createElementNS(NS,'circle');
+      m.setAttribute('r','5.5');
+      m.setAttribute('cx',p[0].toFixed(1)); m.setAttribute('cy',p[1].toFixed(1));
+      m.setAttribute('class','pore__mol');
+      m.style.setProperty('--fx',(((made*53)%460)-230)+'px');
+      m.style.transitionDelay=(made*0.05).toFixed(2)+'s';
+      mols.appendChild(m);
+      if(hexes[idx]) hexes[idx].classList.add('will-fill');
+      made++;
+    }
+    var btn=root.querySelector('.pore__replay');
+    if(btn){
+      btn.addEventListener('click',function(){
+        root.classList.remove('is-in');
+        lat.querySelectorAll('.pore__hex').forEach(function(h){h.classList.remove('is-full')});
+        void root.offsetWidth;
+        root.classList.add('is-in');
+        window.setTimeout(fill,900);
+      });
+    }
+    function fill(){
+      lat.querySelectorAll('.will-fill').forEach(function(h){h.classList.add('is-full')});
+    }
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(e.isIntersecting){ root.classList.add('is-in'); window.setTimeout(fill,900); io.unobserve(e.target); }
+      });
+    },{threshold:.25});
+    io.observe(root);
+  });
+})();
+</script>

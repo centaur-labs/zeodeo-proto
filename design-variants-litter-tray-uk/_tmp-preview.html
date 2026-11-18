@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZeoDeo - дизайн-варианты блоков карточки (черновик)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ZeoDeo design lab - фундамент
+   Токены сняты с живого сайта (DESIGN.md), контраст пересчитан.
+   Три направления переключаются классом на .stage:
+     .d-theme   - тема сайта, доведённая (drop-in в WooCommerce)
+     .d-mineral - минерал (риск, фотография ведёт)
+     .d-blue    - чертёж (размерные линии, спецификация)
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+
+/* ---------- 1. Направление «Тема, доведённая» ---------- */
+.d-theme{
+  --paper:#FFFFFF;
+  --page:#F1F7FB;
+  --ink:#404E65;           /* 8.41:1 на белом */
+  --ink-soft:#59657C;      /* 5.87:1 на белом */
+  --line:#E4EAF0;
+  --line-strong:#C9D6E2;
+  --accent:#31ACD8;        /* только как заливка/линия, НЕ под белый текст */
+  --accent-tint:#E4F3FA;   /* ink на нём 7.41:1 */
+  --accent-deep:#1B7FA6;   /* белый на нём 4.53:1 */
+  --cta:#FF5B4B;           /* бренд; белая надпись только от 19px/700 */
+  --cta-ink:#FFFFFF;
+  --cta-deep:#D6351F;      /* белый 4.79:1, для мелких кнопок */
+  --badge:#93C240;
+  --badge-ink:#243303;     /* НЕ белый: белый на moss 2.09:1 */
+  --r-s:4px; --r-m:8px; --r-l:8px;
+  --lift:none;
+  --lift-hover:0 6px 18px rgba(64,78,101,.13);
+  --f-display:'Fredoka',system-ui,sans-serif;
+  --f-head:'Montserrat',system-ui,sans-serif;
+  --f-body:'Open Sans',system-ui,sans-serif;
+  --grain:none;
+}
+
+/* ---------- 2. Направление «Минерал» ---------- */
+.d-mineral{
+  --paper:#FBF9F5;         /* карточка: chalk */
+  --page:#EFEAE0;          /* полоса: oyster */
+  --ink:#22261F;           /* 12.25:1 на chalk */
+  --ink-soft:#4A514A;      /* 7.78:1 на chalk */
+  --line:#DED7C9;
+  --line-strong:#B0A794;
+  --accent:#6B7A5E;
+  --accent-tint:#E2DFD0;
+  --accent-deep:#4C5747;
+  --cta:#FF5B4B;
+  --cta-ink:#FFFFFF;
+  --cta-deep:#D6351F;
+  --badge:#D9CFB8;
+  --badge-ink:#2E332F;
+  --r-s:2px; --r-m:3px; --r-l:3px;
+  --lift:none;
+  --lift-hover:0 10px 30px rgba(34,38,31,.22);
+  --f-display:'Montserrat',system-ui,sans-serif;
+  --f-head:'Montserrat',system-ui,sans-serif;
+  --f-body:'Open Sans',system-ui,sans-serif;
+  --f-num:'Fredoka',system-ui,sans-serif;   /* цифры бренда внутри строгой типографики */
+  --grain:none;
+}
+/* тёмная базальтовая сцена внутри минерала: oyster на basalt 10.46:1, ash 6.92:1 */
+.d-mineral .on-dark{
+  --page:#2E332F; --paper:#363C36; --ink:#EDE7DC; --ink-soft:#B9C0B7;
+  --line:#4A514A; --line-strong:#7B837A; --accent:#9DAA90; --accent-tint:#3E453E; --accent-deep:#C3CEB8;
+  --badge:#D9CFB8; --badge-ink:#2E332F;
+  background:var(--page); color:var(--ink);
+}
+
+/* ---------- 3. Направление «Чертёж» ---------- */
+.d-blue{
+  --paper:#FFFFFF;
+  --page:#EEF4F8;
+  --ink:#404E65;
+  --ink-soft:#5D6B82;      /* 4.87:1 на бумаге чертежа */
+  --line:#C7D6E0;
+  --line-strong:#8FA8BC;
+  --accent:#1B7FA6;
+  --accent-tint:#DCEBF3;
+  --accent-deep:#155F7D;
+  --cta:#FF5B4B;
+  --cta-ink:#FFFFFF;
+  --cta-deep:#D6351F;
+  --badge:#DCEBF3;
+  --badge-ink:#155F7D;
+  --r-s:2px; --r-m:4px; --r-l:4px;
+  --lift:none;
+  --lift-hover:0 4px 14px rgba(27,127,166,.16);
+  --f-display:'Montserrat',system-ui,sans-serif;
+  --f-head:'Montserrat',system-ui,sans-serif;
+  --f-body:'Open Sans',system-ui,sans-serif;
+  --grain:none;
+}
+
+/* ---------- Общая типографика и примитивы ---------- */
+.stage{
+  background:var(--page);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:16px;
+  line-height:1.6;
+  container-type:inline-size;
+}
+.stage h1,.stage h2,.stage h3,.stage h4{margin:0;text-wrap:balance;color:var(--ink)}
+.stage p{margin:0}
+.stage img{max-width:100%;height:auto;display:block}
+.stage a{color:inherit}
+
+.t-display{font-family:var(--f-display);font-weight:600;line-height:1.05;letter-spacing:-.02em;
+  font-size:clamp(28px,4.2cqw + 14px,52px)}
+.d-mineral .t-display{font-weight:800;letter-spacing:-.035em;text-transform:none}
+.t-h2{font-family:var(--f-head);font-weight:700;line-height:1.15;letter-spacing:-.01em;
+  font-size:clamp(21px,1.6cqw + 15px,30px)}
+.t-h3{font-family:var(--f-head);font-weight:700;line-height:1.25;font-size:clamp(16px,.6cqw + 14px,19px)}
+.t-body{font-size:clamp(15px,.35cqw + 14px,17px);line-height:1.6;color:var(--ink-soft);max-width:68ch}
+.t-small{font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.t-num{font-variant-numeric:tabular-nums lining-nums}
+.d-mineral .t-num{font-family:var(--f-num);font-weight:600}
+
+/* кнопки: подпись 19px/700 - именно это делает белое на коралле легальным (крупный текст, 3.07:1) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:52px;padding:0 26px;border:0;border-radius:var(--r-s);
+  font-family:var(--f-body);font-size:19px;font-weight:700;line-height:1;
+  background:var(--cta);color:var(--cta-ink);cursor:pointer;
+  transition:transform .18s cubic-bezier(.2,.7,.3,1),background-color .18s}
+.btn:hover{background:var(--cta-deep);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line-strong);font-size:17px}
+.btn--ghost:hover{background:var(--accent-tint);border-color:var(--accent);color:var(--ink)}
+.btn--small{min-height:44px;font-size:16px;padding:0 18px;background:var(--cta-deep)} /* мелкий текст → глубокий коралл 4.79:1 */
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:var(--lift)}
+.pellet{display:inline-block;width:14px;height:6px;border-radius:3px;background:var(--cta);flex:none}
+
+/* браузерные поверхности одеваем в палитру */
+.stage ::selection{background:var(--accent-tint);color:var(--ink)}
+.stage :focus-visible{outline:3px solid var(--accent-deep);outline-offset:3px;border-radius:2px}
+.stage{scrollbar-color:var(--line-strong) transparent}
+.stage ::-webkit-scrollbar{height:10px;width:10px}
+.stage ::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:99px}
+.stage ::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.06s!important;scroll-behavior:auto!important}
+}
+
+/* ============================================================
+   Обвязка лаборатории (в карточку товара НЕ идёт)
+   ============================================================ */
+body{background:#0E1117;color:#E8EDF4;font-family:'Open Sans',system-ui,sans-serif}
+.lab{max-width:1360px;margin:0 auto;padding:0 20px 96px}
+.lab__hero{padding:64px 0 40px;border-bottom:1px solid #232B36}
+.lab__title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:clamp(28px,4vw,46px);
+  line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;color:#fff}
+.lab__lead{max-width:70ch;color:#A9B6C7;font-size:17px;line-height:1.65;margin:0 0 8px}
+.lab__meta{color:#6E7C90;font-size:14px;margin-top:18px}
+.lab__toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.lab__toc a{display:inline-block;padding:9px 15px;border:1px solid #2A3542;border-radius:999px;
+  color:#C7D2E0;text-decoration:none;font-size:14px;min-height:44px;line-height:26px}
+.lab__toc a:hover{border-color:#31ACD8;color:#fff;background:#16202B}
+
+.group{margin:72px 0 0;scroll-margin-top:20px}
+.group__head{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;
+  padding-bottom:14px;border-bottom:1px solid #232B36;margin-bottom:8px}
+.group__title{font-family:'Fredoka',sans-serif;font-weight:600;font-size:26px;color:#fff;margin:0;letter-spacing:-.01em}
+.group__note{color:#8492A6;font-size:14.5px;max-width:62ch;margin:10px 0 0;line-height:1.6}
+
+.variant{margin:34px 0 0;border:1px solid #232B36;border-radius:14px;overflow:hidden;background:#131A23}
+.variant__bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  padding:14px 18px;background:#161E28;border-bottom:1px solid #232B36}
+.variant__name{font-size:15px;font-weight:700;color:#fff;margin:0}
+.variant__name span{color:#6E7C90;font-weight:400;font-size:13.5px;display:block;margin-top:3px;max-width:70ch;line-height:1.5}
+.switch{display:flex;gap:6px;flex:none}
+.switch button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2A3542;background:transparent;
+  color:#A9B6C7;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+.switch button[aria-pressed=true]{background:#E8EDF4;color:#131A23;border-color:#E8EDF4}
+.switch button:hover{border-color:#31ACD8;color:#fff}
+.switch button[aria-pressed=true]:hover{color:#131A23}
+.variant__stage{padding:0}
+.variant__stage .stage{padding:clamp(20px,3vw,42px)}
+:focus-visible{outline:3px solid #31ACD8;outline-offset:2px}
+.lab code{background:#1B2531;padding:2px 6px;border-radius:4px;font-size:13px;color:#9FD4EA}
+</style>
+</head>
+<body>
+<main class="lab">
+
+<section class="group" id="g-anatomy">
+  <div class="group__head">
+    <h2 class="group__title">Как устроен лоток</h2>
+  </div>
+  <p class="group__note">Блок объясняет двухуровневую систему: сверху решётка с гранулами, снизу выдвижной поддон с падом,
+  жидкость уходит вниз. Три варианта отличаются способом объяснения: перебор слоёв, инженерный чертёж и разбор по шагам
+  при прокрутке. Пинов-кружков поверх фото нет ни в одном: выбор идёт по строкам и шагам, тач-цель везде от 44px.</p>
+
+  <!-- ==================== A1. Слои ==================== -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">A1. Слои
+        <span>Стек из четырёх строк в физическом порядке сверху вниз; строка ведёт подсветку слоя на рендере, расходники вынесены под список.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="an-lay" data-an-lay>
+
+          <div class="an-lay__viz">
+            <img src="../assets/product/render-tray-oysterwhite-exploded.webp" width="1080" height="1080"
+                 loading="lazy" decoding="async"
+                 alt="ZeoDeo tray shown exploded: raised rim on top, litter grid with pellets, outer shell and the pad drawer pulled out below">
+            <span class="an-lay__lit" data-layer="rim"    aria-hidden="true" style="left:33.3%;top:2.6%;width:58.9%;height:35.7%"></span>
+            <span class="an-lay__lit" data-layer="grid"   aria-hidden="true" style="left:28.0%;top:35.4%;width:60.3%;height:26.3%"></span>
+            <span class="an-lay__lit" data-layer="shell"  aria-hidden="true" style="left:25.1%;top:53.1%;width:58.4%;height:33.7%"></span>
+            <span class="an-lay__lit" data-layer="drawer" aria-hidden="true" style="left:3.6%;top:64.6%;width:50.0%;height:29.7%"></span>
+          </div>
+
+          <div class="an-lay__panelbox">
+            <h3 class="t-h3 an-lay__cap">Four layers, top to bottom</h3>
+            <div class="an-lay__list">
+
+              <div class="an-lay__row">
+                <button type="button" class="an-lay__btn" data-layer="rim" aria-expanded="false" aria-controls="an-lay-p-rim">
+                  <span class="an-lay__txt">
+                    <span class="an-lay__ttl">No Mess Escapes</span>
+                    <span class="an-lay__sub">Raised rim</span>
+                  </span>
+                  <svg class="an-lay__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="an-lay__panel" id="an-lay-p-rim"><div class="an-lay__panel-in"><p class="t-small">Tall raised sides keep pellets exactly where they belong, even when your cat digs enthusiastically.</p></div></div>
+              </div>
+
+              <div class="an-lay__row">
+                <button type="button" class="an-lay__btn" data-layer="grid" aria-expanded="true" aria-controls="an-lay-p-grid">
+                  <span class="an-lay__txt">
+                    <span class="an-lay__ttl">Odour Starts Draining Immediately</span>
+                    <span class="an-lay__sub">Litter grid</span>
+                  </span>
+                  <svg class="an-lay__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="an-lay__panel is-open" id="an-lay-p-grid"><div class="an-lay__panel-in"><p class="t-small">Liquid passes straight through the grid to the pad below, instead of sitting on top where the smell builds up.</p></div></div>
+              </div>
+
+              <div class="an-lay__row">
+                <button type="button" class="an-lay__btn" data-layer="shell" aria-expanded="false" aria-controls="an-lay-p-shell">
+                  <span class="an-lay__txt">
+                    <span class="an-lay__ttl">Built to Last</span>
+                    <span class="an-lay__sub">Outer shell</span>
+                  </span>
+                  <svg class="an-lay__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="an-lay__panel" id="an-lay-p-shell"><div class="an-lay__panel-in"><p class="t-small">A solid, leak-proof shell holds everything securely - sized for cats up to 8kg.</p></div></div>
+              </div>
+
+              <div class="an-lay__row">
+                <button type="button" class="an-lay__btn" data-layer="drawer" aria-expanded="false" aria-controls="an-lay-p-drawer">
+                  <span class="an-lay__txt">
+                    <span class="an-lay__ttl">Cleaning in Seconds</span>
+                    <span class="an-lay__sub">Pad drawer</span>
+                  </span>
+                  <svg class="an-lay__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="an-lay__panel" id="an-lay-p-drawer"><div class="an-lay__panel-in"><p class="t-small">Slide the drawer out without lifting the whole tray - swap the pad and you're done.</p></div></div>
+              </div>
+
+            </div>
+
+            <p class="an-lay__cons-cap t-small">What you top up</p>
+            <div class="an-lay__list an-lay__list--cons">
+
+              <div class="an-lay__row">
+                <button type="button" class="an-lay__btn" data-layer="grid" aria-expanded="false" aria-controls="an-lay-p-pellets">
+                  <span class="an-lay__txt">
+                    <span class="an-lay__ttl">No More Litter Box Smell</span>
+                    <span class="an-lay__sub">Zeolite pellets <span class="t-num">30 days</span></span>
+                  </span>
+                  <svg class="an-lay__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="an-lay__panel" id="an-lay-p-pellets"><div class="an-lay__panel-in"><p class="t-small">These granules don't absorb liquid - they repel it and trap odour instead, thanks to 700-800 m&sup2; of pore surface per cm&sup3;. At 5-6mm, too big to stick to paws or scatter across the floor.</p></div></div>
+              </div>
+
+              <div class="an-lay__row">
+                <button type="button" class="an-lay__btn" data-layer="drawer" aria-expanded="false" aria-controls="an-lay-p-pad">
+                  <span class="an-lay__txt">
+                    <span class="an-lay__ttl">Cleaning Made Simple</span>
+                    <span class="an-lay__sub">Absorbent pad <span class="t-num">7 days</span></span>
+                  </span>
+                  <svg class="an-lay__chev" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <div class="an-lay__panel" id="an-lay-p-pad"><div class="an-lay__panel-in"><p class="t-small">Forget scooping wet litter or scrubbing the tray. One pad locks away a week's mess - slide it out, drop in a fresh one, done in seconds.</p></div></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== A2. Чертёж ==================== -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">A2. Чертёж
+        <span>Разрез с нарисованными выносками и размерными линиями 54 и 26 см; лупа на гранулы с размером 5-6 мм. Линии и картинка живут в одном svg, поэтому не разъезжаются.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="false" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="true" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-blue">
+        <div class="an-cut">
+          <h3 class="t-h3 an-cut__cap">Cross-section: how the two levels work</h3>
+
+          <!-- широкая раскладка -->
+          <div class="an-cut__fig an-cut__fig--w">
+            <svg class="an-cut__svg" viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid meet" role="img"
+                 aria-label="Cross-section of the ZeoDeo tray: a bed of zeolite pellets on the litter grid, an absorbent pad in the drawer underneath, outer shell 54 cm wide and 26 cm high">
+              <image href="../assets/derived/tray-cutaway-cross-section.webp" x="270" y="56" width="860" height="343"/>
+
+              <g class="an-cut__lead" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke">
+                <!-- Raised rim -->
+                <path d="M300 76 L176 44 L24 44" vector-effect="non-scaling-stroke"/>
+                <!-- Zeolite pellets: к лупе -->
+                <path d="M403 172 L185 202" vector-effect="non-scaling-stroke"/>
+                <!-- Litter grid -->
+                <path d="M1016 268 L1170 206 L1330 206" vector-effect="non-scaling-stroke"/>
+                <!-- Absorbent pad -->
+                <path d="M999 321 L1170 318 L1330 318" vector-effect="non-scaling-stroke"/>
+                <!-- Outer shell -->
+                <path d="M1064 379 L1180 448 L1330 448" vector-effect="non-scaling-stroke"/>
+              </g>
+              <g class="an-cut__dot" fill="currentColor" stroke="none">
+                <circle cx="300" cy="76" r="4.5"/>
+                <circle cx="403" cy="172" r="4.5"/>
+                <circle cx="1016" cy="268" r="4.5"/>
+                <circle cx="999" cy="321" r="4.5"/>
+                <circle cx="1064" cy="379" r="4.5"/>
+              </g>
+
+              <g class="an-cut__dim" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <!-- 26 cm по высоте, справа -->
+                <path d="M1130 56 L1390 56 M1130 399 L1390 399" vector-effect="non-scaling-stroke"/>
+                <path d="M1372 56 L1372 399" vector-effect="non-scaling-stroke"/>
+                <path d="M1367 61 L1377 51 M1367 404 L1377 394" vector-effect="non-scaling-stroke"/>
+                <!-- 54 cm по ширине, снизу -->
+                <path d="M270 399 L270 545 M1130 399 L1130 545" vector-effect="non-scaling-stroke"/>
+                <path d="M270 528 L640 528 M760 528 L1130 528" vector-effect="non-scaling-stroke"/>
+                <path d="M265 533 L275 523 M1125 533 L1135 523" vector-effect="non-scaling-stroke"/>
+                <!-- 5-6 mm под лупой -->
+                <path d="M86 282 L86 324 M134 282 L134 324" vector-effect="non-scaling-stroke"/>
+                <path d="M86 310 L134 310" vector-effect="non-scaling-stroke"/>
+                <path d="M81 315 L91 305 M129 315 L139 305" vector-effect="non-scaling-stroke"/>
+              </g>
+            </svg>
+
+            <span class="an-cut__loupe" style="left:2.4286%;top:22.667%;width:10.857%;height:25.333%">
+              <img src="../assets/product/pellets-macro-1.webp" width="4032" height="3024" loading="lazy" decoding="async"
+                   alt="Close-up of zeolite pellets, cylinders about 5 to 6 mm across">
+            </span>
+
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:1.714%;top:7.333%">Raised rim</span>
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:2.429%;top:21.333%">Zeolite pellets</span>
+            <span class="an-cut__lbl an-cut__lbl--tc t-num" style="left:7.857%;top:54.667%">5-6 mm</span>
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:83.786%;top:34.333%">Litter grid</span>
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:83.786%;top:53%">Absorbent pad</span>
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:84.286%;top:74.667%">Outer shell</span>
+            <span class="an-cut__lbl an-cut__lbl--rot t-num" style="left:96.571%;top:37.833%">26 cm</span>
+            <span class="an-cut__lbl an-cut__lbl--cc t-num" style="left:50%;top:88%">54 cm</span>
+          </div>
+
+          <!-- узкая раскладка: три главные выноски -->
+          <div class="an-cut__fig an-cut__fig--n">
+            <svg class="an-cut__svg" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid meet" role="img"
+                 aria-label="Cross-section of the ZeoDeo tray: pellets on the litter grid, absorbent pad below, 54 cm wide and 26 cm high">
+              <image href="../assets/derived/tray-cutaway-cross-section.webp" x="0" y="175" width="1000" height="399"/>
+
+              <g class="an-cut__lead" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M35 198 L120 118 L400 118" vector-effect="non-scaling-stroke"/>
+                <path d="M674 422 L760 80 L1060 80" vector-effect="non-scaling-stroke"/>
+                <path d="M482 483 L330 650 L38 650" vector-effect="non-scaling-stroke"/>
+              </g>
+              <g class="an-cut__dot" fill="currentColor" stroke="none">
+                <circle cx="35" cy="198" r="7"/>
+                <circle cx="674" cy="422" r="7"/>
+                <circle cx="482" cy="483" r="7"/>
+              </g>
+              <g class="an-cut__dim" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M1000 175 L1180 175 M1000 574 L1180 574" vector-effect="non-scaling-stroke"/>
+                <path d="M1165 175 L1165 574" vector-effect="non-scaling-stroke"/>
+                <path d="M1159 181 L1171 169 M1159 580 L1171 568" vector-effect="non-scaling-stroke"/>
+                <path d="M0 574 L0 740 M1000 574 L1000 740" vector-effect="non-scaling-stroke"/>
+                <path d="M0 724 L430 724 M570 724 L1000 724" vector-effect="non-scaling-stroke"/>
+                <path d="M-6 730 L6 718 M994 730 L1006 718" vector-effect="non-scaling-stroke"/>
+              </g>
+            </svg>
+
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:10.25%;top:15.526%">Raised rim</span>
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:63.583%;top:10.526%">Litter grid</span>
+            <span class="an-cut__lbl an-cut__lbl--bl" style="left:3.417%;top:85.526%">Absorbent pad</span>
+            <span class="an-cut__lbl an-cut__lbl--rot t-num" style="left:93.75%;top:49.342%">26 cm</span>
+            <span class="an-cut__lbl an-cut__lbl--cc t-num" style="left:41.667%;top:95.263%">54 cm</span>
+          </div>
+
+          <div class="an-cut__spec">
+            <div class="an-cut__spec-row"><p class="an-cut__spec-key">Raised rim</p><div><h4 class="an-cut__spec-ttl">No Mess Escapes</h4><p class="t-small">Tall raised sides keep pellets exactly where they belong, even when your cat digs enthusiastically.</p></div></div>
+            <div class="an-cut__spec-row"><p class="an-cut__spec-key">Litter grid</p><div><h4 class="an-cut__spec-ttl">Odour Starts Draining Immediately</h4><p class="t-small">Liquid passes straight through the grid to the pad below, instead of sitting on top where the smell builds up.</p></div></div>
+            <div class="an-cut__spec-row"><p class="an-cut__spec-key">Outer shell</p><div><h4 class="an-cut__spec-ttl">Built to Last</h4><p class="t-small">A solid, leak-proof shell holds everything securely - sized for cats up to 8kg.</p></div></div>
+            <div class="an-cut__spec-row"><p class="an-cut__spec-key">Pad drawer</p><div><h4 class="an-cut__spec-ttl">Cleaning in Seconds</h4><p class="t-small">Slide the drawer out without lifting the whole tray - swap the pad and you're done.</p></div></div>
+            <div class="an-cut__spec-row"><p class="an-cut__spec-key">Zeolite pellets</p><div><h4 class="an-cut__spec-ttl">No More Litter Box Smell</h4><p class="t-small">These granules don't absorb liquid - they repel it and trap odour instead, thanks to 700-800 m&sup2; of pore surface per cm&sup3;. At 5-6mm, too big to stick to paws or scatter across the floor.</p></div></div>
+            <div class="an-cut__spec-row"><p class="an-cut__spec-key">Absorbent pad</p><div><h4 class="an-cut__spec-ttl">Cleaning Made Simple</h4><p class="t-small">Forget scooping wet litter or scrubbing the tray. One pad locks away a week's mess - slide it out, drop in a fresh one, done in seconds.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== A3. Разбор по шагам ==================== -->
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">A3. Разбор по шагам
+        <span>Липкий рендер слева, четыре шага справа; при прокрутке шаг подсвечивается, а картинка сменяется через opacity. Отслеживание через IntersectionObserver, без обработчика scroll.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="false" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="true" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-mineral">
+        <div class="an-scr" data-an-scr>
+
+          <div class="an-scr__sticky">
+            <div class="an-scr__viz">
+              <img class="is-on" data-shot="0" src="../assets/product/render-tray-oysterwhite-closed.png" width="1080" height="1080" loading="lazy" decoding="async" alt="ZeoDeo tray closed, showing the tall raised sides">
+              <img data-shot="1" src="../assets/product/render-tray-oysterwhite-drawer-open.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="ZeoDeo tray with the pad drawer slid out">
+              <img data-shot="2" src="../assets/product/render-tray-oysterwhite-exploded.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="ZeoDeo tray exploded into rim, litter grid, outer shell and pad drawer">
+              <img data-shot="3" src="../assets/derived/tray-cutaway-cross-section.webp" width="1038" height="414" loading="lazy" decoding="async" alt="Cross-section: liquid draining through the pellets to the pad below">
+            </div>
+          </div>
+
+          <ol class="an-scr__steps">
+            <li class="an-scr__step is-active" data-step="0">
+              <img class="an-scr__inline" src="../assets/product/render-tray-oysterwhite-closed.png" width="1080" height="1080" loading="lazy" decoding="async" alt="ZeoDeo tray closed, showing the tall raised sides">
+              <p class="an-scr__key">Raised rim</p>
+              <h3 class="t-h2 an-scr__ttl">No Mess Escapes</h3>
+              <p class="t-body">Tall raised sides keep pellets exactly where they belong, even when your cat digs enthusiastically.</p>
+            </li>
+            <li class="an-scr__step" data-step="1">
+              <img class="an-scr__inline" src="../assets/product/render-tray-oysterwhite-drawer-open.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="ZeoDeo tray with the pad drawer slid out">
+              <p class="an-scr__key">Pad drawer</p>
+              <h3 class="t-h2 an-scr__ttl">Cleaning in Seconds</h3>
+              <p class="t-body">Slide the drawer out without lifting the whole tray - swap the pad and you're done.</p>
+            </li>
+            <li class="an-scr__step" data-step="2">
+              <img class="an-scr__inline" src="../assets/product/render-tray-oysterwhite-exploded.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="ZeoDeo tray exploded into rim, litter grid, outer shell and pad drawer">
+              <p class="an-scr__key">Outer shell</p>
+              <h3 class="t-h2 an-scr__ttl">Built to Last</h3>
+              <p class="t-body">A solid, leak-proof shell holds everything securely - sized for cats up to 8kg.</p>
+            </li>
+            <li class="an-scr__step" data-step="3">
+              <img class="an-scr__inline" src="../assets/derived/tray-cutaway-cross-section.webp" width="1038" height="414" loading="lazy" decoding="async" alt="Cross-section: liquid draining through the pellets to the pad below">
+              <p class="an-scr__key">Litter grid</p>
+              <h3 class="t-h2 an-scr__ttl">Odour Starts Draining Immediately</h3>
+              <p class="t-body">Liquid passes straight through the grid to the pad below, instead of sitting on top where the smell builds up.</p>
+            </li>
+          </ol>
+
+          <div class="an-scr__tail">
+            <div class="an-scr__tail-item">
+              <p class="an-scr__key">Zeolite pellets <span class="t-num">30 days</span></p>
+              <h4 class="t-h3">No More Litter Box Smell</h4>
+              <p class="t-small">These granules don't absorb liquid - they repel it and trap odour instead, thanks to 700-800 m&sup2; of pore surface per cm&sup3;. At 5-6mm, too big to stick to paws or scatter across the floor.</p>
+            </div>
+            <div class="an-scr__tail-item">
+              <p class="an-scr__key">Absorbent pad <span class="t-num">7 days</span></p>
+              <h4 class="t-h3">Cleaning Made Simple</h4>
+              <p class="t-small">Forget scooping wet litter or scrubbing the tray. One pad locks away a week's mess - slide it out, drop in a fresh one, done in seconds.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+/* ============================================================
+   g-anatomy: три способа объяснить двухуровневый лоток
+   Цвета только из токенов .d-* (см. 00-head.html)
+   ============================================================ */
+
+/* ---------- A1. Слои ---------- */
+.an-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,2.2cqw,32px);align-items:start}
+
+.an-lay__viz{position:relative;isolation:isolate;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r-m);padding:clamp(8px,1.4cqw,20px);overflow:hidden;position:sticky;top:20px}
+.an-lay__viz img{width:100%;height:auto}
+.an-lay__lit{position:absolute;border-radius:var(--r-m);background:var(--accent-tint);
+  box-shadow:inset 0 0 0 1.5px var(--accent);mix-blend-mode:multiply;
+  opacity:0;transition:opacity .22s ease;pointer-events:none}
+.an-lay__lit.is-lit{opacity:1}
+
+.an-lay__panelbox{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:clamp(14px,1.6cqw,22px)}
+.an-lay__cap{margin-bottom:10px}
+.an-lay__list{display:block}
+.an-lay__row + .an-lay__row{border-top:1px solid var(--line)}
+.an-lay__btn{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;
+  padding:11px 4px;border:0;background:transparent;text-align:left;cursor:pointer;
+  color:var(--ink);font-family:var(--f-body)}
+.an-lay__btn:hover{background:var(--accent-tint)}
+.an-lay__txt{display:block;flex:1 1 auto;min-width:0}
+.an-lay__ttl{display:block;font-family:var(--f-head);font-weight:700;font-size:15.5px;line-height:1.3;color:var(--ink)}
+.an-lay__sub{display:block;font-size:13px;line-height:1.5;color:var(--ink-soft);margin-top:2px}
+.an-lay__sub .t-num{color:var(--ink-soft)}
+.an-lay__sub .t-num::before{content:" \00b7  "}
+.an-lay__chev{flex:none;width:20px;height:20px;color:var(--ink-soft);
+  transition:transform .24s cubic-bezier(.2,.7,.3,1)}
+.an-lay__btn[aria-expanded=true]{background:var(--accent-tint)}
+.an-lay__btn[aria-expanded=true] .an-lay__chev{transform:rotate(90deg);color:var(--ink)}
+.an-lay__panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.7,.3,1)}
+.an-lay__panel.is-open{grid-template-rows:1fr}
+.an-lay__panel-in{overflow:hidden}
+.an-lay__panel-in p{padding:0 4px 14px;max-width:56ch}
+.an-lay__cons-cap{margin:18px 0 2px;padding-top:14px;border-top:1px solid var(--line-strong);
+  font-weight:700;color:var(--ink);letter-spacing:.005em}
+.an-lay__list--cons .an-lay__ttl{font-size:14.5px}
+
+@container (max-width:760px){
+  .an-lay{grid-template-columns:1fr}
+  .an-lay__viz{position:static;max-width:420px;margin:0 auto}
+}
+
+/* ---------- A2. Чертёж ---------- */
+.an-cut{max-width:1080px;margin:0 auto}
+.an-cut__cap{margin-bottom:clamp(10px,1.4cqw,18px)}
+.an-cut__fig{position:relative;width:100%;color:var(--ink-soft)}
+.an-cut__fig--w{aspect-ratio:1400/600;display:block}
+.an-cut__fig--n{aspect-ratio:1200/760;display:none}
+.an-cut__svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.an-cut__lead{color:var(--line-strong)}
+.an-cut__dot{color:var(--accent)}
+.an-cut__dim{color:var(--ink-soft)}
+
+.an-cut__lbl{position:absolute;font-family:var(--f-head);font-weight:700;font-size:13px;line-height:1.25;
+  color:var(--ink);white-space:nowrap;letter-spacing:.005em}
+.an-cut__lbl--bl{transform:translateY(-100%);padding-bottom:4px}
+.an-cut__lbl--tc{transform:translateX(-50%);padding-top:3px;color:var(--ink-soft);font-weight:600}
+.an-cut__lbl--cc{transform:translate(-50%,-50%);background:var(--page);padding:0 8px;color:var(--ink-soft);font-weight:600}
+.an-cut__lbl--rot{transform:translate(-50%,-50%) rotate(-90deg);color:var(--ink-soft);font-weight:600}
+
+.an-cut__loupe{position:absolute;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 1.5px var(--line-strong);background:var(--paper)}
+.an-cut__loupe img{width:100%;height:100%;object-fit:cover;object-position:52% 48%;transform:scale(1.55)}
+
+.an-cut__spec{margin-top:clamp(18px,2.4cqw,34px);border-top:1px solid var(--line-strong)}
+.an-cut__spec-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:6px 24px;
+  padding:14px 0;border-bottom:1px solid var(--line)}
+.an-cut__spec-key{font-size:13.5px;font-weight:700;color:var(--ink-soft);font-family:var(--f-head);padding-top:2px}
+.an-cut__spec-ttl{font-family:var(--f-head);font-weight:700;font-size:15.5px;line-height:1.3;margin-bottom:4px}
+.an-cut__spec-row .t-small{max-width:62ch}
+
+@container (max-width:760px){
+  .an-cut__fig--w{display:none}
+  .an-cut__fig--n{display:block}
+  .an-cut__spec-row{grid-template-columns:1fr;gap:3px}
+}
+
+/* ---------- A3. Разбор по шагам ---------- */
+.an-scr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3cqw,52px);align-items:start}
+.an-scr__sticky{position:sticky;top:24px}
+.an-scr__viz{position:relative;aspect-ratio:1/1;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r-m);overflow:hidden}
+.an-scr__viz img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;
+  opacity:0;transition:opacity .35s ease}
+.an-scr__viz img.is-on{opacity:1}
+
+.an-scr__steps{list-style:none;margin:0;padding:0}
+.an-scr__step{min-height:320px;display:flex;flex-direction:column;justify-content:center;
+  padding:22px 0 22px 20px;border-left:1px solid var(--line);
+  opacity:.42;transition:opacity .3s ease,border-color .3s ease}
+.an-scr__step.is-active{opacity:1;border-left-color:var(--accent)}
+.an-scr__key{font-family:var(--f-head);font-weight:700;font-size:13px;color:var(--ink-soft);margin-bottom:8px}
+.an-scr__key .t-num::before{content:" \00b7  "}
+.an-scr__ttl{margin-bottom:10px}
+.an-scr__inline{display:none}
+
+.an-scr__tail{grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2.4cqw,36px);margin-top:clamp(18px,2.4cqw,32px);padding-top:20px;
+  border-top:1px solid var(--line-strong)}
+.an-scr__tail-item h4{margin:0 0 6px}
+.an-scr__tail-item .t-small{max-width:56ch}
+
+@container (max-width:760px){
+  .an-scr{grid-template-columns:1fr;gap:0}
+  .an-scr__sticky{display:none}
+  .an-scr__step{min-height:0;opacity:1;border-left:0;padding:0 0 26px;
+    border-bottom:1px solid var(--line);margin-bottom:26px}
+  .an-scr__step:last-child{border-bottom:0}
+  .an-scr__inline{display:block;width:100%;max-width:340px;margin:0 0 14px;
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m)}
+  .an-scr__tail{grid-template-columns:1fr}
+}
+</style>
+
+<script>
+(function(){
+  var root = document.getElementById('g-anatomy');
+  if(!root) return;
+
+  /* --- A1: строки-слои ведут подсветку на рендере --- */
+  root.querySelectorAll('[data-an-lay]').forEach(function(box){
+    var btns = box.querySelectorAll('.an-lay__btn');
+    var lits = box.querySelectorAll('.an-lay__lit');
+    var pinned = 'grid';
+
+    function light(key){
+      lits.forEach(function(l){ l.classList.toggle('is-lit', l.dataset.layer === key); });
+    }
+    light(pinned);
+
+    btns.forEach(function(b){
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      b.addEventListener('click', function(){
+        var open = b.getAttribute('aria-expanded') === 'true';
+        btns.forEach(function(o){
+          o.setAttribute('aria-expanded','false');
+          var p = document.getElementById(o.getAttribute('aria-controls'));
+          if(p) p.classList.remove('is-open');
+        });
+        if(!open){
+          b.setAttribute('aria-expanded','true');
+          if(panel) panel.classList.add('is-open');
+          pinned = b.dataset.layer;
+        }
+        light(pinned);
+      });
+      b.addEventListener('mouseenter', function(){ light(b.dataset.layer); });
+      b.addEventListener('focus', function(){ light(b.dataset.layer); });
+    });
+    box.addEventListener('mouseleave', function(){ light(pinned); });
+    box.addEventListener('focusout', function(e){
+      if(!box.contains(e.relatedTarget)) light(pinned);
+    });
+  });
+
+  /* --- A3: активный шаг ведёт картинку, без scroll-обработчика --- */
+  root.querySelectorAll('[data-an-scr]').forEach(function(box){
+    var steps = box.querySelectorAll('.an-scr__step');
+    var shots = box.querySelectorAll('.an-scr__viz img');
+    if(!('IntersectionObserver' in window) || !steps.length) return;
+
+    function activate(i){
+      steps.forEach(function(s,n){ s.classList.toggle('is-active', n === i); });
+      shots.forEach(function(s,n){ s.classList.toggle('is-on', n === i); });
+    }
+
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting) activate(parseInt(en.target.dataset.step, 10));
+      });
+    }, {rootMargin:'-45% 0px -45% 0px', threshold:0});
+
+    steps.forEach(function(s){ io.observe(s); });
+  });
+})();
+</script>
+
+<footer class="lab__foot">
+  <p>Черновик дизайн-вариантов. Собран из <code>src/*.html</code> скриптом <code>build.py</code>.
+  Токены сняты с живого сайта, контраст пересчитан. Тексты взяты из черновика без правок:
+  задача этого файла чисто дизайнерская.</p>
+</footer>
+</main>
+
+<style>
+.lab__foot{margin:80px 0 0;padding:24px 0 0;border-top:1px solid #232B36;color:#6E7C90;font-size:14px;line-height:1.6}
+.lab__foot p{max-width:80ch;margin:0}
+</style>
+
+<script>
+/* Переключатель направления внутри одного варианта */
+document.addEventListener('click', function(e){
+  var btn = e.target.closest('.switch button');
+  if(!btn) return;
+  var variant = btn.closest('.variant');
+  var stage = variant && variant.querySelector('.stage');
+  if(!stage) return;
+  variant.querySelectorAll('.switch button').forEach(function(b){
+    b.setAttribute('aria-pressed', String(b === btn));
+  });
+  stage.classList.remove('d-theme','d-mineral','d-blue');
+  stage.classList.add(btn.dataset.dir);
+});
+
+/* Появление блока один раз, без бесконечных циклов */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('is-in'); io.unobserve(en.target); }
+    });
+  }, {rootMargin:'0px 0px -12% 0px', threshold:0.15});
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ io.observe(el); });
+}
+</script>
+</body>
+</html>
+

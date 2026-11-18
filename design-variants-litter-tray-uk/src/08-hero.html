@@ -1,0 +1,277 @@
+<section class="group" id="g-hero">
+  <div class="group__head">
+    <h2 class="group__title">Верх карточки</h2>
+  </div>
+  <p class="group__note">Первый экран: то, чего в черновике нет совсем. Три подхода к одному и тому же
+  набору - название, цена, цвет, кнопка, главный факт о продукте.</p>
+
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">H1. Витрина
+        <span>Привычная схема магазина, доведённая: галерея слева, всё решающее справа и сразу видно. Ставится в WooCommerce почти как есть.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="true" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-theme">
+        <div class="h1w">
+          <div class="h1w__gallery">
+            <div class="h1w__main">
+              <img class="h1w__shot is-on" data-shot="0" src="../assets/product/render-tray-oysterwhite-closed.png" width="1080" height="1080" alt="ZeoDeo Classic tray, closed" loading="eager" decoding="async">
+              <img class="h1w__shot" data-shot="1" src="../assets/product/render-tray-oysterwhite-drawer-open.webp" width="1080" height="1080" alt="Pad drawer pulled out" loading="lazy" decoding="async">
+              <img class="h1w__shot" data-shot="2" src="../assets/product/hero-tray-grey-cat.webp" width="2048" height="2048" alt="A cat sitting in the tray" loading="lazy" decoding="async">
+              <img class="h1w__shot" data-shot="3" src="../assets/product/pellets-macro-1.webp" width="4032" height="3024" alt="Zeolite pellets close up" loading="lazy" decoding="async">
+            </div>
+            <div class="h1w__thumbs" role="group" aria-label="Product images">
+              <button type="button" class="h1w__thumb is-active" aria-pressed="true" data-go="0"><img src="../assets/product/render-tray-oysterwhite-closed.png" width="1080" height="1080" alt="Tray, closed" loading="lazy" decoding="async"></button>
+              <button type="button" class="h1w__thumb" aria-pressed="false" data-go="1"><img src="../assets/product/render-tray-oysterwhite-drawer-open.webp" width="1080" height="1080" alt="Drawer open" loading="lazy" decoding="async"></button>
+              <button type="button" class="h1w__thumb" aria-pressed="false" data-go="2"><img src="../assets/product/hero-tray-grey-cat.webp" width="2048" height="2048" alt="Cat in the tray" loading="lazy" decoding="async"></button>
+              <button type="button" class="h1w__thumb" aria-pressed="false" data-go="3"><img src="../assets/product/pellets-macro-1.webp" width="4032" height="3024" alt="Pellets" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+
+          <div class="h1w__sum">
+            <h3 class="t-display h1w__title">Classic Cat Litter Tray</h3>
+            <p class="t-body h1w__lead">The dual-layer system: liquid drains through the pellets to the pad below, so the pellets stay dry and the smell stays in.</p>
+            <p class="h1w__price t-num">£69.00<span class="h1w__price-note">Starter kit, one month of use</span></p>
+
+            <div class="h1w__field">
+              <span class="h1w__label" id="h1w-colour">Colour</span>
+              <div class="h1w__swatches" role="group" aria-labelledby="h1w-colour">
+                <button type="button" class="h1w__sw is-active" aria-pressed="true" data-c="Oyster White"><i style="background:#EDE7DC"></i>Oyster White</button>
+                <button type="button" class="h1w__sw" aria-pressed="false" data-c="Stone Grey"><i style="background:#A9A9A2"></i>Stone Grey</button>
+                <button type="button" class="h1w__sw" aria-pressed="false" data-c="Dark Anthracite"><i style="background:#33363A"></i>Dark Anthracite</button>
+              </div>
+            </div>
+
+            <div class="h1w__buy">
+              <div class="h1w__qty">
+                <button type="button" class="h1w__step" data-q="-1" aria-label="One fewer">&minus;</button>
+                <span class="h1w__num t-num" aria-live="polite">1</span>
+                <button type="button" class="h1w__step" data-q="1" aria-label="One more">+</button>
+              </div>
+              <button type="button" class="btn h1w__cta">Add to basket</button>
+            </div>
+
+            <dl class="h1w__spec">
+              <div><dt>Size</dt><dd class="t-num">54 &times; 42 &times; 26 cm</dd></div>
+              <div><dt>Suits cats</dt><dd class="t-num">up to 8 kg</dd></div>
+              <div><dt>In the box</dt><dd>Tray, scoop, 1.81 kg pellets, pads</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">H2. Обложка
+        <span>Материал во весь экран: макро гранул как поверхность, продукт лежит поверх. Для карточки это заявка, что товар не расходник из супермаркета.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="false" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="true" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="false" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-mineral">
+        <div class="h2c">
+          <img class="h2c__bg" src="../assets/product/pellets-macro-1.webp" width="4032" height="3024" alt="" loading="lazy" decoding="async">
+          <div class="h2c__scrim" aria-hidden="true"></div>
+          <img class="h2c__product" src="../assets/product/render-tray-oysterwhite-drawer-open.webp" width="1080" height="1080" alt="ZeoDeo Classic tray with the pad drawer open" loading="lazy" decoding="async">
+          <div class="h2c__copy">
+            <h3 class="t-display h2c__title">Volcanic mineral,<br>not clay.</h3>
+            <p class="h2c__sub">Classic Cat Litter Tray &middot; dual-layer starter kit</p>
+            <div class="h2c__row">
+              <span class="h2c__price t-num">£69.00</span>
+              <button type="button" class="btn">Add to basket</button>
+            </div>
+            <p class="h2c__facts t-num">54 &times; 42 &times; 26 cm &nbsp;&middot;&nbsp; cats up to 8 kg &nbsp;&middot;&nbsp; pellets last 30 days</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="variant">
+    <div class="variant__bar">
+      <p class="variant__name">H3. Спецификация
+        <span>Товар продаётся размерами, значит размеры и есть оформление: выносные линии прямо на рендере, характеристики строкой, цена рядом.</span></p>
+      <div class="switch" role="group" aria-label="Направление оформления">
+        <button type="button" aria-pressed="false" data-dir="d-theme">Тема</button>
+        <button type="button" aria-pressed="false" data-dir="d-mineral">Минерал</button>
+        <button type="button" aria-pressed="true" data-dir="d-blue">Чертёж</button>
+      </div>
+    </div>
+    <div class="variant__stage">
+      <div class="stage d-blue">
+        <div class="h3s">
+          <figure class="h3s__draw">
+            <svg viewBox="0 0 640 520" class="h3s__svg" role="img" aria-label="ZeoDeo Classic tray with dimensions: 54 by 42 by 26 centimetres">
+              <image href="../assets/product/render-tray-oysterwhite-closed.png" x="70" y="40" width="500" height="420" preserveAspectRatio="xMidYMid meet"></image>
+              <g fill="none" stroke="currentColor" stroke-width="1.5" class="h3s__dim">
+                <path d="M92 486 H548"></path>
+                <path d="M92 478 V494 M548 478 V494"></path>
+                <path d="M100 486 l14 -6 v12 z" fill="currentColor" stroke="none"></path>
+                <path d="M540 486 l-14 -6 v12 z" fill="currentColor" stroke="none"></path>
+                <path d="M584 150 V400"></path>
+                <path d="M576 150 H592 M576 400 H592"></path>
+                <path d="M584 158 l-6 14 h12 z" fill="currentColor" stroke="none"></path>
+                <path d="M584 392 l-6 -14 h12 z" fill="currentColor" stroke="none"></path>
+                <path d="M266 148 L176 112 H98"></path>
+                <circle cx="266" cy="148" r="3.5" fill="currentColor" stroke="none"></circle>
+                <path d="M330 306 L214 340 H98"></path>
+                <circle cx="330" cy="306" r="3.5" fill="currentColor" stroke="none"></circle>
+              </g>
+              <g class="h3s__lbl">
+                <rect x="286" y="470" width="68" height="32" rx="3"></rect>
+                <text x="320" y="491" text-anchor="middle">54 cm</text>
+                <rect x="556" y="259" width="56" height="32" rx="3"></rect>
+                <text x="584" y="280" text-anchor="middle">26 cm</text>
+                <text x="98" y="104" text-anchor="start" class="h3s__call">raised rim</text>
+                <text x="98" y="332" text-anchor="start" class="h3s__call">pad drawer</text>
+              </g>
+            </svg>
+          </figure>
+          <div class="h3s__side">
+            <h3 class="t-display h3s__title">Classic Cat Litter Tray</h3>
+            <p class="t-body">Dual-layer starter kit. Everything for the first month is in the box.</p>
+            <table class="h3s__spec">
+              <tbody>
+                <tr><th scope="row">Outer size</th><td class="t-num">54 &times; 42 &times; 26 cm</td></tr>
+                <tr><th scope="row">Suits cats</th><td class="t-num">up to 8 kg</td></tr>
+                <tr><th scope="row">Pellet size</th><td class="t-num">5&ndash;6 mm</td></tr>
+                <tr><th scope="row">Pellets in the box</th><td class="t-num">1.81 kg</td></tr>
+                <tr><th scope="row">Pad size</th><td class="t-num">43 &times; 29 cm</td></tr>
+                <tr><th scope="row">Change the pad</th><td class="t-num">every 7 days</td></tr>
+                <tr><th scope="row">Change the pellets</th><td class="t-num">every 30 days</td></tr>
+              </tbody>
+            </table>
+            <div class="h3s__buy">
+              <span class="h3s__price t-num">£69.00</span>
+              <button type="button" class="btn">Add to basket</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+/* --- H1 витрина --- */
+.h1w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3cqw,52px);align-items:start}
+.h1w__main{position:relative;aspect-ratio:1/1;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--r-m);overflow:hidden}
+.h1w__shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  transition:opacity .3s cubic-bezier(.2,.7,.3,1)}
+.h1w__shot.is-on{opacity:1}
+.h1w__thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.h1w__thumb{padding:0;border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;
+  background:var(--paper);cursor:pointer;aspect-ratio:1/1;min-height:44px}
+.h1w__thumb img{width:100%;height:100%;object-fit:cover}
+.h1w__thumb.is-active{border-color:var(--accent-deep);box-shadow:inset 0 0 0 2px var(--accent-deep)}
+.h1w__sum{display:flex;flex-direction:column;gap:18px}
+.h1w__title{margin:0}
+.h1w__lead{margin:0}
+.h1w__price{margin:0;font-family:var(--f-display);font-weight:600;line-height:1;color:var(--cta-deep);
+  font-size:clamp(32px,2.4cqw + 20px,42px);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.d-mineral .h1w__price{font-family:var(--f-num)}
+.h1w__price-note{font-family:var(--f-body);font-size:14px;font-weight:400;color:var(--ink-soft)}
+.h1w__field{display:flex;flex-direction:column;gap:9px}
+.h1w__label{font-family:var(--f-head);font-weight:700;font-size:14px;color:var(--ink)}
+.h1w__swatches{display:flex;flex-wrap:wrap;gap:9px}
+.h1w__sw{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 9px;
+  border:1.5px solid var(--line-strong);border-radius:999px;background:var(--paper);color:var(--ink);
+  font-family:var(--f-body);font-size:14.5px;cursor:pointer}
+.h1w__sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);display:block}
+.h1w__sw.is-active{border-color:var(--accent-deep);border-width:2.5px;background:var(--accent-tint)}
+.h1w__buy{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.h1w__qty{display:inline-flex;align-items:center;border:1.5px solid var(--line-strong);border-radius:var(--r-s)}
+.h1w__step{width:48px;height:52px;border:0;background:transparent;color:var(--ink);font-size:22px;
+  cursor:pointer;font-family:var(--f-body);line-height:1}
+.h1w__step:hover{background:var(--accent-tint)}
+.h1w__num{min-width:40px;text-align:center;font-size:17px;font-weight:700}
+.h1w__cta{flex:1;min-width:190px}
+.h1w__spec{margin:2px 0 0;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.h1w__spec div{display:flex;gap:16px;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}
+.h1w__spec dt{color:var(--ink-soft);font-size:14.5px;margin:0}
+.h1w__spec dd{margin:0;font-size:14.5px;font-weight:600;text-align:right}
+@container (max-width:720px){
+  .h1w{grid-template-columns:1fr}
+  .h1w__cta{width:100%;flex:none}
+}
+
+/* --- H2 обложка --- */
+.h2c{position:relative;border-radius:var(--r-m);overflow:hidden;background:var(--ink);min-height:clamp(420px,42cqw,600px);
+  display:flex;align-items:flex-end}
+.h2c__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h2c__scrim{position:absolute;inset:0;
+  background:linear-gradient(105deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 42%,rgba(0,0,0,.18) 78%)}
+.h2c__product{position:absolute;right:-2%;bottom:-6%;width:min(50%,420px);height:auto;
+  filter:drop-shadow(0 26px 40px rgba(0,0,0,.45))}
+.h2c__copy{position:relative;padding:clamp(24px,3.4cqw,54px);max-width:60ch;color:var(--paper)}
+.h2c .h2c__title{color:var(--paper);margin:0 0 12px;font-size:clamp(32px,5cqw + 12px,64px);
+  text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.h2c__sub{color:var(--paper);opacity:.86;font-size:15px;margin:0 0 22px;letter-spacing:.02em}
+.h2c__row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.h2c__price{font-family:var(--f-num,var(--f-display));font-weight:600;font-size:clamp(30px,2.6cqw + 18px,44px);
+  color:var(--paper);line-height:1}
+.h2c__facts{margin:20px 0 0;color:var(--paper);opacity:.84;font-size:14px}
+@container (max-width:720px){
+  .h2c__product{width:64%;right:-8%;bottom:auto;top:2%}
+  .h2c{min-height:560px}
+  .h2c__scrim{background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.72) 48%,rgba(0,0,0,.86) 100%)}
+}
+
+/* --- H3 спецификация --- */
+.h3s{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3cqw,48px);align-items:center}
+.h3s__draw{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-m);
+  padding:10px;background-image:linear-gradient(var(--accent-tint) 1px,transparent 1px),
+  linear-gradient(90deg,var(--accent-tint) 1px,transparent 1px);background-size:28px 28px}
+.h3s__svg{display:block;width:100%;height:auto;color:var(--accent)}
+.h3s__lbl rect{fill:var(--paper);stroke:var(--accent);stroke-width:1}
+.h3s__lbl text{fill:var(--ink);font-family:var(--f-body);font-size:15px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.h3s__lbl .h3s__call{fill:var(--ink-soft);font-weight:600;font-size:14px}
+.h3s__side{display:flex;flex-direction:column;gap:16px}
+.h3s__title{margin:0}
+.h3s__spec{width:100%;border-collapse:collapse;font-size:14.5px}
+.h3s__spec th{text-align:left;font-weight:400;color:var(--ink-soft);padding:9px 0;border-bottom:1px solid var(--line)}
+.h3s__spec td{text-align:right;font-weight:600;padding:9px 0;border-bottom:1px solid var(--line)}
+.h3s__buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:4px}
+.h3s__price{font-family:var(--f-display);font-weight:600;font-size:38px;color:var(--cta-deep);line-height:1}
+.d-mineral .h3s__price{font-family:var(--f-num)}
+@container (max-width:720px){.h3s{grid-template-columns:1fr}}
+</style>
+
+<script>
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.h1w__thumb');
+  if(t){
+    var root=t.closest('.h1w'),i=t.dataset.go;
+    root.querySelectorAll('.h1w__thumb').forEach(function(b){
+      var on=b===t; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',String(on));
+    });
+    root.querySelectorAll('.h1w__shot').forEach(function(s){s.classList.toggle('is-on',s.dataset.shot===i)});
+    return;
+  }
+  var sw=e.target.closest('.h1w__sw');
+  if(sw){
+    sw.closest('.h1w__swatches').querySelectorAll('.h1w__sw').forEach(function(b){
+      var on=b===sw; b.classList.toggle('is-active',on); b.setAttribute('aria-pressed',String(on));
+    });
+    return;
+  }
+  var st=e.target.closest('.h1w__step');
+  if(st){
+    var out=st.closest('.h1w__qty').querySelector('.h1w__num');
+    var v=Math.max(1,Math.min(9,parseInt(out.textContent,10)+parseInt(st.dataset.q,10)));
+    out.textContent=v;
+  }
+});
+</script>
