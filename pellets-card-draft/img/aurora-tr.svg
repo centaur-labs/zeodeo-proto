@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#D6EAFF" stop-opacity="0"/>
+      <stop offset="0.22" stop-color="#9ED2FF" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#3F9DFA"/>
+      <stop offset="0.62" stop-color="#0D7BF2"/>
+      <stop offset="0.76" stop-color="#14B4F2"/>
+      <stop offset="0.88" stop-color="#8BE36A"/>
+      <stop offset="1" stop-color="#C2F400"/>
+    </linearGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#CFE6FF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#E9F3FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D7F86B" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#C4F21C" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#A9E800"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.15"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+    <filter id="edge" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>
+  <path d="M0 0 H1000 V440 C820 400 640 300 430 170 C300 90 150 30 0 0 Z" fill="url(#haze)" filter="url(#soft)"/>
+  <path d="M300 0 C470 50 650 170 1000 268 V0 Z" fill="url(#band)" filter="url(#edge)"/>
+  <path d="M560 0 C680 60 820 120 1000 150 V0 Z" fill="url(#gloss)" opacity="0.7"/>
+  <path d="M780 0 C850 50 930 80 1000 92 V0 Z" fill="url(#lime)" opacity="0.9"/>
+  <path d="M300 0 C470 50 650 170 1000 268" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.9"/>
+  <path d="M420 0 C560 70 720 150 1000 205" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.55"/>
+  <path d="M250 18 C470 120 700 250 1000 330" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.7" filter="url(#edge)"/>
+</svg>

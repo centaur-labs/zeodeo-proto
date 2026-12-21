@@ -1,0 +1,167 @@
+/* granuly-v2 (v1 + G1-01..07): additions on top of the plugin stylesheet (zdl.1.0.7.css, unchanged except the url paths).
+   1) page shell the theme gives on the live site; 2) header and footer from the f7da066 demo; 3) pack pills;
+   4) pellet-only bits (open specs, step photo slots, FAQ lists, #ready pack name); 5) notes and text cards for Nadya. */
+
+/* ---------- 1. page shell ---------- */
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
+
+/* ---------- 2. header and footer (f7da066 styles, scoped to .zdl, px sizes) ---------- */
+.zdl .site-header { position: sticky; top: 0; z-index: 50; background: rgba(246, 249, 254, .82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #E2EBF7; }
+.zdl .site-header__in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.zdl .logo { display: inline-flex; align-items: baseline; min-height: 44px; padding-top: 12px; font: 800 24px/1 var(--display); letter-spacing: -.03em; color: var(--navy); text-decoration: none; }
+.zdl .logo span { color: #5DB60F; }
+.zdl .logo small { font-size: .75em; font-weight: 700; letter-spacing: -.01em; color: var(--ink-soft); }
+.zdl .logo--sm { min-height: 0; padding-top: 0; font-size: 20px; }
+.zdl .cart-btn { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px -8px rgba(30, 80, 160, .4); color: var(--navy); }
+.zdl .cart-btn .ico { width: 22px; height: 22px; }
+.zdl .cart-btn__count { position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--royal); color: #fff; font: 700 12px/20px var(--display); }
+.zdl .cart-btn.is-bump { animation: zdl-bump .4s ease; }
+@keyframes zdl-bump { 40% { transform: scale(1.12); } }
+.zdl .site-footer { padding: 24px 0 32px; background: var(--page); border-top: 1px solid #E2EBF7; }
+.zdl .site-footer__in { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; font: 500 14px/1.4 var(--display); color: var(--ink-soft); }
+.zdl .site-footer__links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-left: auto; }
+.zdl .site-footer__links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy-2); font-weight: 700; text-decoration: none; }
+.zdl .site-footer__links a:hover { text-decoration: underline; }
+/* G1-02: room for the sticky bar */
+.zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + env(safe-area-inset-bottom)); }
+@media (max-width: 640px) { .zdl .site-footer__links { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .zdl .cart-btn.is-bump { animation: none; } }
+
+/* ---------- 3. pack pills in place of the colour circles (the page's own .opt pill) ---------- */
+.zdl .packs { display: flex; flex-wrap: wrap; gap: 8px; }
+.zdl .opt--pack { min-width: 72px; }
+@media (max-width: 960px) {
+  .zdl .pdp__pack { margin-top: 12px; }
+  /* phones and tablets: price and button right under the pack pills (the result of a pill tap is in the same screen,
+     also at 320x640), the lead line and the key-fact chips under the buy row; the tray has lead and chips between
+     the colour and the price */
+  .zdl .pdp__grid { grid-template-areas: "crumbs crumbs" "title title" "main main" "colour colour" "price price" "qty cta" "lead lead" "chips chips" "more more" "specs specs" "meta meta"; }
+}
+/* 961-1100 px: the info column is narrow (about 230 px); label above the pills, pills two by two, the button under the price */
+@media (min-width: 961px) and (max-width: 1100px) {
+  .zdl .pdp__pack { flex-wrap: wrap; }
+  .zdl .pdp__pack .packs { width: 100%; }
+  .zdl .opt--pack { flex: 1 1 calc(50% - 4px); }
+  .zdl .pdp__buy { flex-wrap: wrap; }
+  .zdl .pdp__cta { flex: 1 0 100%; }
+}
+@media (max-width: 640px) {
+  .zdl .packs { flex-wrap: nowrap; width: 100%; }
+  .zdl .opt--pack { flex: 1 1 0; min-width: 0; padding: 0 8px; }
+}
+
+/* ---------- 4. pellet-only bits ---------- */
+/* characteristics stay open on every width: the tray's "What's in the box" button label is about the tray box */
+.zdl .pdp__specs-box.is-static .pdp__specs-btn { display: none; }
+@media (max-width: 960px) {
+  .zdl .pdp__specs-box.is-static .pdp__specs { display: block; padding: 16px; }
+}
+/* H1 keeps the weight with its unit */
+.zdl .pdp__title .accent.nw { white-space: nowrap; }
+
+/* #ready: the chosen pack above the price */
+.zdl .ready__box { display: inline-flex; flex-direction: column; gap: 4px; }
+.zdl .ready__pack { font: 700 14px/1.2 var(--display); color: var(--ink-soft); }
+
+/* G1-03: pack above the price where the product line is hidden */
+.zdl .stickybar__pack { display: none; }
+@media (max-width: 640px) {
+  .zdl .stickybar__pack { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/1.3 var(--display); color: var(--ink-soft); }
+}
+
+/* steps: photo slot where the tray had a photo */
+.zdl .step__ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 130px; padding: 8px 12px; border-radius: 14px; border: 2px dashed #B9C8DC; background: rgba(242, 246, 253, .9); color: var(--ink-soft); text-align: center; font: 600 14px/1.35 var(--display); }
+.zdl .step__ph .ico { width: 24px; height: 24px; color: #8EA6D6; }
+.zdl .step p:first-child, .zdl .step__num + p { margin-top: 4px; }
+@media (max-width: 640px) {
+  .zdl .step__ph { height: 150px; }
+}
+
+/* FAQ answers from the product card are lists */
+.zdl .faq details ul,
+.zdl .faq details ol { margin: 0; padding: 0 20px 16px 40px; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.zdl .faq details li + li { margin-top: 4px; }
+.zdl .faq details p + ul,
+.zdl .faq details p + ol { margin-top: -8px; }
+.zdl .faq details a { font-weight: 600; }
+@media (max-width: 640px) {
+  .zdl .faq details ul,
+  .zdl .faq details ol { padding: 0 16px 16px 36px; font-size: 14px; }
+}
+
+/* ---------- 5. notes and text cards for Nadya (hidden all at once by body.nd-off) ---------- */
+.zdl .nd-bar { position: relative; z-index: 51; background: #FFE79A; border-bottom: 1px solid #E2C35A; color: #3A2E00; }
+.zdl .nd-bar__in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.zdl .nd-bar__t { font: 500 14px/1.3 var(--display); }
+.zdl .nd-bar__t b { font-weight: 800; }
+.zdl .nd-bar__btn { position: relative; flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #C9A33A; font: 700 14px/1 var(--display); color: #3A2E00; white-space: nowrap; }
+.zdl .nd-bar__btn::after { content: ""; position: absolute; left: 0; right: 0; top: -6px; bottom: -6px; }
+.zdl .nd-bar__btn:hover { box-shadow: inset 0 0 0 2px #A88413; }
+@media (max-width: 640px) { .zdl .nd-bar__more { display: none; } }
+
+.zdl .nd-note { margin: 0 0 24px; padding: 8px 12px; border: 1px dashed #C99A1A; border-radius: 12px; background: #FFF6D2; color: #3F3200; font: 500 14px/1.45 var(--display); max-width: 64em; }
+.zdl .nd-note--list p { margin: 0; }
+.zdl .nd-note--list p + p { margin-top: 8px; }
+.zdl .nd-note--in { margin: 16px 0 0; }
+.zdl .nd-strip { position: relative; z-index: 1; padding: 24px 0 0; }
+.zdl .nd-strip .nd-note { margin: 0; }
+.zdl .nd-wrap { margin-bottom: 0; }
+.zdl .nd-st { display: inline-block; margin-right: 4px; padding: 2px 8px; border-radius: 999px; font: 800 12px/1.4 var(--display); vertical-align: 1px; white-space: nowrap; }
+.zdl .nd-st--up { background: #DDF3C9; color: #24600A; }
+.zdl .nd-st--as { background: #DCE8FB; color: #14306E; }
+.zdl .nd-st--text { background: #FFE0C2; color: #7A3300; }
+.zdl .nd-st--wait { background: #EDE3FB; color: #4B2486; }
+
+.zdl .nd-ilya { margin: 16px 0 0; padding: 8px 12px; border: 1px dashed #B0285A; border-radius: 12px; background: #FDE8EF; color: #6E0F33; font: 700 14px/1.45 var(--display); }
+.zdl .nd-ilya--steps { margin: 16px 0 0; max-width: 64em; }
+.zdl .sec .h2 + .nd-ilya--steps + .steps__card { margin-top: 24px; }
+
+.zdl .nd-sec { padding: 32px 0; }
+.zdl .nd-card { padding: 24px 32px; border-style: dashed; }
+.zdl .nd-card__st { margin: 0; font: 600 14px/1.4 var(--display); color: var(--ink-soft); }
+.zdl .nd-card__t { margin: 8px 0 0; font: 800 24px/1.2 var(--display); color: var(--navy); }
+.zdl .nd-card__rows { display: grid; gap: 8px; margin: 16px 0 0; max-width: 56em; }
+.zdl .nd-card__rows div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding-top: 8px; border-top: 1px solid #DCE6F4; }
+.zdl .nd-card__rows div:first-child { padding-top: 0; border-top: 0; }
+.zdl .nd-card__rows dt { font: 800 15px/1.5 var(--display); color: var(--navy); }
+.zdl .nd-card__rows dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.zdl .nd-slides { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.zdl .nd-slides img { width: 100%; height: auto; aspect-ratio: 1; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #E1EAF6; }
+@media (max-width: 767px) {
+  .zdl .nd-card { padding: 20px 16px; }
+  .zdl .nd-card__rows div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .zdl .nd-slides { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+
+/* G1-05: card texts quoted word for word inside a text card */
+.zdl .nd-src { margin: 16px 0 0; padding: 16px 20px; max-width: 56em; border-radius: 14px; background: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px #DCE6F4; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.zdl .nd-src p { margin: 0; }
+.zdl .nd-src h3 { margin: 16px 0 0; font: 800 18px/1.3 var(--display); color: var(--navy); }
+.zdl .nd-src ul { margin: 8px 0 0; padding: 0 0 0 20px; }
+.zdl .nd-src li + li { margin-top: 4px; }
+.zdl .nd-src a { font-weight: 600; }
+@media (max-width: 767px) {
+  .zdl .nd-src { padding: 12px 16px; font-size: 14px; }
+}
+
+body.nd-off .zdl .nd-note,
+body.nd-off .zdl .nd-strip,
+body.nd-off .zdl .nd-ilya,
+body.nd-off .zdl .nd-sec,
+body.nd-off .zdl .nd-only { display: none; }
+body.nd-off .zdl .nd-bar__more { display: none; }
+
+/* G1-04 */
+body.nd-off .zdl .step__ph { display: none; }
+body.nd-off .zdl .step { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
+body.nd-off .zdl .step > div { padding: 0; }
+
+/* G1-07: without notes the strip folds into a floating button; zdl.js sets .is-top / .is-away */
+body.nd-off .zdl .nd-bar { position: fixed; z-index: 59; left: calc(12px + env(safe-area-inset-left)); bottom: calc(var(--zdl-bar-h, 0px) + 12px + env(safe-area-inset-bottom)); background: none; border: 0; transition: bottom .25s ease, opacity .15s ease; }
+body.nd-off .zdl .nd-bar.is-top { top: var(--nd-top, 76px); bottom: auto; }
+body.nd-off .zdl .nd-bar.is-away { opacity: 0; visibility: hidden; }
+body.nd-off .zdl .nd-bar__in { display: block; width: auto; max-width: none; min-height: 0; margin: 0; padding: 0; }
+body.nd-off .zdl .nd-bar__t { display: none; }
+body.nd-off .zdl .nd-bar__btn { background: #FFE79A; box-shadow: inset 0 0 0 1px #C9A33A, 0 8px 20px -8px rgba(60, 46, 0, .5); }
+body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 64px + env(safe-area-inset-bottom)); }
