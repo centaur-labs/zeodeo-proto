@@ -60,6 +60,9 @@ html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
   min-width: 0; min-height: 56px; padding: 8px 12px; line-height: 1; }
 .zdl .opt--pack .opt__name { font-size: 14px; }
 .zdl .opt--pack .opt__per { font: 600 12px/1 var(--body, inherit); opacity: .8; }
+/* v5 (Nadya 21.12): the saving packs show their price per pack in colour, green on the white pill, lime on the selected one */
+.zdl .opt--pack .opt__per--save { font-weight: 800; opacity: 1; color: var(--green-text); }
+.zdl .opt--pack.is-on .opt__per--save { color: var(--lime-a); }
 .zdl .pdp__sum { flex: 1 0 100%; margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--navy-2); }
 @media (max-width: 640px) {
   .zdl .pdp__pack .packs { max-width: none; gap: 6px; }

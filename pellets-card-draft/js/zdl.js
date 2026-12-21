@@ -242,9 +242,15 @@
     });
     qtyVal.addEventListener('input', function () { qtyVal.value = qtyVal.value.replace(/\D/g, '').slice(0, 2); if (qtyVal.value) showTotal(qty()); });
     /* v3: price per pack under each pill, from the product prices */
+    var basePer = PACKS[0] && PACKS[0].cents > 0 ? Math.round(PACKS[0].cents / packsIn(PACKS[0])) : 0;
     packBtns.forEach(function (b, i) {
       var e = b.querySelector('.opt__per'), p = PACKS[i];
-      if (e && p && p.cents > 0) e.textContent = money(Math.round(p.cents / packsIn(p))) + ' per pack';
+      if (e && p && p.cents > 0) {
+        var per = Math.round(p.cents / packsIn(p));
+        e.textContent = money(per) + ' per pack';
+        /* v5: a price per pack below the single pack is coloured as a saving */
+        e.classList.toggle('opt__per--save', basePer > 0 && per < basePer);
+      }
     });
     fixTotalWidth();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixTotalWidth);
