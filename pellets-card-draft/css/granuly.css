@@ -50,6 +50,22 @@ html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
   .zdl .packs { flex-wrap: nowrap; width: 100%; }
   .zdl .opt--pack { flex: 1 1 0; min-width: 0; padding: 0 8px; }
 }
+/* v3: two lines in a pill (name, price per pack), pills two by two on every width, the label above them;
+   a line with the number of packs that go to the basket under the pills */
+.zdl .pdp__pack { flex-wrap: wrap; }
+.zdl .pdp__pack .packs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 360px; }
+/* v4 (G3-02): the label on its own line above the pills, one left edge for label, pills and the total line */
+.zdl .pdp__pack .pdp__colour-label { flex: 0 0 100%; }
+.zdl .opt--pack { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-width: 0; min-height: 56px; padding: 8px 12px; line-height: 1; }
+.zdl .opt--pack .opt__name { font-size: 14px; }
+.zdl .opt--pack .opt__per { font: 600 12px/1 var(--body, inherit); opacity: .8; }
+.zdl .pdp__sum { flex: 1 0 100%; margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--navy-2); }
+@media (max-width: 640px) {
+  .zdl .pdp__pack .packs { max-width: none; gap: 6px; }
+  .zdl .opt--pack { min-height: 48px; padding: 6px 8px; gap: 3px; }
+  .zdl .pdp__sum { margin-top: 6px; }
+}
 
 /* ---------- 4. pellet-only bits ---------- */
 /* characteristics stay open on every width: the tray's "What's in the box" button label is about the tray box */

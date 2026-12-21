@@ -161,11 +161,15 @@
   var warmed = {};
   function warmPhoto(i) { var n = (i + GAL.length) % GAL.length, u = gSrc(n); if (!warmed[u]) { warmed[u] = 1; var im = new Image(); im.sizes = gImg.sizes; im.srcset = gSet(n); im.src = u; } }
   try {
-    window.addEventListener('load', function () {
-      var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1200); };
-      idle(function () { warmPhoto(gIdx + 1); });
+    /* v3: the next photo is warmed on the first touch or hover of the gallery, not on idle after load
+       (keeps the first load of the phone in the 400 KB budget) */
+    if (gMain) ['pointerenter', 'pointerdown', 'touchstart'].forEach(function (ev) {
+      gMain.addEventListener(ev, function () { warmPhoto(gIdx + 1); warmPhoto(gIdx - 1); }, { once: true, passive: true });
     });
-    if (gMain) gMain.addEventListener('pointerenter', function () { warmPhoto(gIdx + 1); warmPhoto(gIdx - 1); }, { once: true });
+    /* v4 (G3-03): also on the first scroll or tap anywhere, so a slow network has the next photo before the first swipe */
+    ['scroll', 'pointerdown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { warmPhoto(gIdx + 1); }, { once: true, passive: true });
+    });
   } catch (e) { zdlFail(10, e); }
 
   /* ---------- pack: the pills change the price in the first screen, in #ready and in the sticky bar ---------- */
@@ -178,7 +182,7 @@
     showTotal(qty()); fixTotalWidth(); refreshBuy();
   }
   try {
-    packBtns.forEach(function (b, i) { b.addEventListener('click', function () { setPack(i); }); });
+    packBtns.forEach(function (b, i) { b.addEventListener('click', function () { setPack(i); showSum(); }); });
     if (packBtns[0]) radioKeys(packBtns[0].parentNode, function (b) { setPack(packBtns.indexOf(b)); });
   } catch (e) { zdlFail(7, e); }
 
@@ -189,6 +193,14 @@
   var totalEl = $('[data-total]'), totalSticky = $('[data-total-sticky]');
   var foldEl = $('.pdp__fold-price'), readyEl = $('.ready__price');
   function unitCents() { var c = PACKS[pack]; return c && c.cents > 0 ? c.cents : 0; }
+  var sumEl = $('[data-sum]'), stickyPack = $('.stickybar__pack'), stickyProdPack = $('.stickybar__prod [data-pack-name]');
+  function packsIn(p) { return p ? (parseInt(p.name, 10) || 1) : 1; }
+  /* v3: on a short screen the line with the number of packs can sit under the bottom edge after a pill tap; bring it in */
+  function showSum() {
+    if (!sumEl) return;
+    var b = sumEl.getBoundingClientRect(), gap = b.bottom + 12 - window.innerHeight;
+    if (gap > 0 && b.top > 0) window.scrollBy({ top: gap, behavior: 'smooth' });
+  }
   function money(c) {
     var d = +F.decimals || 0, neg = c < 0; c = Math.abs(c);
     var n = (c / 100).toFixed(d).split('.'), ip = n[0].replace(/\B(?=(\d{3})+(?!\d))/g, F.thou || '');
@@ -202,6 +214,14 @@
     var hT = t + (n > 1 ? '<span class="sr">, total for ' + n + ' × ' + PACKS[pack].name + '</span>' : '');
     if (totalEl && totalEl.innerHTML !== hT) totalEl.innerHTML = hT;
     if (totalSticky && totalSticky.textContent !== t) totalSticky.textContent = t;
+    /* v3: how many packs go to the basket, and "3 × 2 Pack" in the phone sticky bar */
+    var per = packsIn(PACKS[pack]), all = per * n, nm = PACKS[pack].name;
+    var sumT = (n > 1 ? n + ' × ' + nm + ' = ' : '') + all + (all === 1 ? ' pack' : ' packs') + ' · ' + t;
+    if (sumEl && sumEl.textContent !== sumT) sumEl.textContent = sumT;
+    /* v4 (G3-01): the same "3 × 2 Pack" in the desktop sticky line next to the total */
+    var lbl = n > 1 ? n + ' × ' + nm : nm;
+    if (stickyPack) stickyPack.textContent = lbl;
+    if (stickyProdPack) stickyProdPack.textContent = lbl;
     /* only on a real change, so a quantity tap does not touch the unit prices elsewhere on the page */
     if (foldEl && foldEl.textContent !== money(u)) foldEl.textContent = money(u);
     if (readyEl && readyEl.textContent !== money(u)) readyEl.textContent = money(u);
@@ -221,6 +241,11 @@
       b.addEventListener('click', function () { commitQty(qty() + parseInt(b.getAttribute('data-qty'), 10)); });
     });
     qtyVal.addEventListener('input', function () { qtyVal.value = qtyVal.value.replace(/\D/g, '').slice(0, 2); if (qtyVal.value) showTotal(qty()); });
+    /* v3: price per pack under each pill, from the product prices */
+    packBtns.forEach(function (b, i) {
+      var e = b.querySelector('.opt__per'), p = PACKS[i];
+      if (e && p && p.cents > 0) e.textContent = money(Math.round(p.cents / packsIn(p))) + ' per pack';
+    });
     fixTotalWidth();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixTotalWidth);
     showTotal(1);
