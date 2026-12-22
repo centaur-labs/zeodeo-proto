@@ -191,7 +191,7 @@
   function qty() { return Math.max(1, Math.min(99, parseInt(qtyVal.value, 10) || 1)); }
   var F = D.fmt || { symbol: '£', decimals: 2, dec: '.', thou: ',', format: '%1$s%2$s' };
   var totalEl = $('[data-total]'), totalSticky = $('[data-total-sticky]');
-  var foldEl = $('.pdp__fold-price'), readyEl = $('.ready__price');
+  var foldEl = $('.pdp__fold-price'), readyEl = $('.ready__price'), readyPack = $('.ready__pack');
   function unitCents() { var c = PACKS[pack]; return c && c.cents > 0 ? c.cents : 0; }
   var sumEl = $('[data-sum]'), stickyPack = $('.stickybar__pack'), stickyProdPack = $('.stickybar__prod [data-pack-name]');
   function packsIn(p) { return p ? (parseInt(p.name, 10) || 1) : 1; }
@@ -224,7 +224,9 @@
     if (stickyProdPack) stickyProdPack.textContent = lbl;
     /* only on a real change, so a quantity tap does not touch the unit prices elsewhere on the page */
     if (foldEl && foldEl.textContent !== money(u)) foldEl.textContent = money(u);
-    if (readyEl && readyEl.textContent !== money(u)) readyEl.textContent = money(u);
+    /* v7 (G6-02): #ready shows what the first screen and the sticky bar show: "2 × 2 Pack" and the total */
+    if (readyEl && readyEl.textContent !== t) readyEl.textContent = t;
+    if (readyPack && readyPack.textContent !== lbl) readyPack.textContent = lbl;
   }
   /* the price slot keeps the width of the largest total of the largest pack, so the row never moves */
   function fixTotalWidth() {
@@ -321,7 +323,8 @@
   function linesFor(b) {
     var k = b.getAttribute('data-add');
     if (k === 'box') {
-      var withQty = b.closest('[data-hero-buy]') || b.closest('[data-stickybar]');
+      /* v7 (G6-02): the #ready button puts the chosen quantity, as the first screen and the sticky bar do */
+      var withQty = b.closest('[data-hero-buy]') || b.closest('[data-stickybar]') || b.closest('.ready__buy');
       return packOk() ? [{ n: withQty ? qty() : 1 }] : [];
     }
     if (k === 'supply' && supplyOk()) {
@@ -339,7 +342,7 @@
         if (busy || b.disabled) return;
         var lines = linesFor(b);
         if (!lines.length) { showToast(T.unavailable || 'Currently unavailable', true); return; }
-        var withQty = b.closest('[data-hero-buy]') || b.closest('[data-stickybar]');
+        var withQty = b.closest('[data-hero-buy]') || b.closest('[data-stickybar]') || b.closest('.ready__buy');
         if (withQty) commitQty(lines[0].n);
         busy = true;
         var label = b.innerHTML;
@@ -769,10 +772,27 @@
     t.scrollIntoView({ behavior: smooth && !reduce ? 'smooth' : 'auto', block: 'start' });
     return true;
   }
+  /* v7 (G6-01): "Choose your pack" lands on the pack pills with the price and Add to Basket in the same screen
+     (the first screen markup stays as it is, so the link keeps href="#product" and works as an anchor without JS) */
+  function toPack(smooth) {
+    var pk = $('.pdp__pack'), btn = $('[data-hero-buy] [data-main-buy]');
+    if (!pk || !btn) return false;
+    var hdr = $('.site-header'), hh = hdr ? hdr.getBoundingClientRect().height : 0, y0 = window.pageYOffset;
+    var r1 = pk.getBoundingClientRect(), r2 = btn.getBoundingClientRect();
+    if (!r1.height || !r2.height) return false;
+    var hi = r1.top + y0 - hh - 16, lo = Math.max(r1.bottom, r2.bottom) + y0 - window.innerHeight + 16;
+    /* the pills, the total and the button together, with equal room above and below; on a too short screen the pills first */
+    var y = Math.max(0, Math.round(lo <= hi ? (lo + hi) / 2 : hi));
+    window.scrollTo({ top: y, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+    var on = $('.pdp__pack [data-pack][aria-checked="true"]');
+    if (on && on.focus) { try { on.focus({ preventScroll: true }); } catch (er) {} }
+    return true;
+  }
   try {
     root.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]');
       if (!a) return;
+      if (a.hasAttribute('data-to-pack') && toPack(true)) { e.preventDefault(); return; }
       var id = a.getAttribute('href').slice(1);
       if (!openTarget(id, true)) return;
       e.preventDefault();

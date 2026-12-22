@@ -158,122 +158,46 @@
 <div class="nd-strip" lang="ru">
   <div class="wrap">
     <div class="nd-note nd-note--list">
-      <p><span class="nd-st nd-st--up">Встаёт</span> <b>Первый экран.</b> Тексты с карточки гранул: название, подзаголовок, характеристики, упаковки и цены (1 Pack £15.50, 2 Pack £22.00, 4 Pack £44.00, 10 Pack £86.00). С лотка как есть: строка про замену, доставка, Wishlist, Share, кнопки.</p>
-      <p>Галерея: твои фото 1, 2, 3, Scoop, затем пакшот с карточки. Кадры не кадрировал и не чистил: у 2, 3 и Scoop клетчатый фон нарисован в самой картинке, на 3 на пакетах надпись «ZooDoo». Упаковка меняет цену везде (здесь, в «Ready», в липкой полосе), фото одни для всех упаковок.</p>
-      <p>Характеристики открыты на всех ширинах: подпись кнопки «What's in the box» у лотка про комплект лотка, для гранул не подходит. Полоса преимуществ: короткие формулировки лотка про гранулы («Change every 30 days» повторяется в анатомии, решение по повторам за тобой).</p>
+      <p><span class="nd-st nd-st--as">Как в v5</span> <b>Первый экран и полоса преимуществ</b> без изменений, по твоему решению. Ниже блоки идут по разделам живой карточки гранул, тексты карточки дословно.</p>
+      <p>Ссылка «Plan your monthly supply» под кнопкой ведёт в блок «How often to change the pellets»: калькулятора на странице больше нет.</p>
     </div>
   </div>
 </div>
 
-<!-- Product card intro and "Enjoy a clean home": no component in the tray design system, text card for Nadya -->
-<section class="sec nd-sec" id="intro-text" aria-labelledby="nd-intro-t" lang="ru">
-  <div class="wrap">
-    <div class="glass nd-card">
-      <p class="nd-card__st"><span class="nd-st nd-st--text">Текстом</span> Вступление и «Enjoy a clean home» с карточки гранул</p>
-      <h2 class="nd-card__t" id="nd-intro-t">Вступление описания</h2>
-      <dl class="nd-card__rows">
-        <div><dt>На карточке</dt><dd>Абзац описания после подзаголовка и раздел «Enjoy a clean home» (4 пункта), тексты ниже дословно.</dd></div>
-        <div><dt>Почему не встаёт</dt><dd>Компонента под эти тексты нет, решить, куда ставить.</dd></div>
-      </dl>
-      <div class="nd-src" lang="en-GB">
-        <p>Every package of ZeoDeo zeolite cat litter contains 1.8 kg of pellets. This includes 1.6 kg to fill your <a href="https://zeodeo.co.uk/pellet-cat-litter-trays/">litter tray</a>, plus an additional 200 g to give you extra peace of mind. This ensures you won’t need to buy a second pack before the month is up if some granules become soiled and need removing. ZeoDeo offers an affordable and effective way to maintain a fresh, odour-free home for you and your cat.</p>
-        <h3>Enjoy a clean home</h3>
-        <ul>
-          <li>We recommend changing the unscented <a href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/">cat litter</a> every 30 days to maintain the best hygiene standards.</li>
-          <li>The pellets provide effective odour control by absorbing emissions from urine and faeces.</li>
-          <li>Because the pellets remain almost entirely dry, your cat’s paws stay clean and comfortable.</li>
-          <li>Our low-dust, crumb-free formula ensures a tidy environment without tracking, so you won’t need to hoover around the house.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- v6: icons for the new blocks, same stroke style as the page set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17.5v.01"/></g></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></g></symbol>
+    <symbol id="i-child" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 9v6M7.5 11.5L12 10l4.5 1.5M9.5 21l2.5-6 2.5 6"/></g></symbol>
+    <symbol id="i-nodrop" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s-6 6.6-6 10.5a6 6 0 0 0 12 0c0-3.9-6-10.5-6-10.5z"/><path d="M4 4l16 16"/></g></symbol>
+    <symbol id="i-noreuse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M6 18L18 6"/></g></symbol>
+  </defs>
+</svg>
 
-<!-- 2. ANATOMY (as on the tray) -->
-<section class="sec anatomy aur-tr aur-br" id="how-it-works" aria-labelledby="anat-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--as">Как есть</span> С лотка без изменений: показывает, где гранулы работают в системе (1 гранулы, 2 пад, лоток с номерами).</p></div>
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 id="anat-title" class="h2">The Anatomy of <span class="accent">ZeoDeo Litter Tray</span></h2>
-
-    <div class="anat-cards">
-      <article class="anat-card anat-card--pellets" data-lz-bg id="part-1" data-part="1">
-        <div class="anat-card__head">
-          <span class="tag tag--yellow"><span>1</span></span>
-          <div>
-            <span class="anat-card__label">Pellets</span>
-            <h3 class="anat-card__title">Goodbye <br class="br-d">Litter Tray Odours</h3>
-          </div>
-        </div>
-        <p class="pill-big pill-big--yellow"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span>Change every <b>30</b> days</span></p>
-        <p class="anat-card__text">ZeoDeo pellets trap odours and naturally capture ammonia (thanks to an incredible <span class="nw">700–800 m²</span> of internal pore surface per cm³).<span class="anat-card__more"> Their <span class="nw">5-6 mm</span> size and unique texture prevent them from sticking to paws or being tracked around your home.</span></p>
-      </article>
-      <article class="anat-card anat-card--pad" data-lz-bg id="part-2" data-part="2">
-        <div class="anat-card__head">
-          <span class="tag tag--blue"><span>2</span></span>
-          <div>
-            <span class="anat-card__label">Pad</span>
-            <h3 class="anat-card__title">LESS CLEANING<br class="br-d"> MORE LIVING</h3>
-          </div>
-        </div>
-        <p class="pill-big pill-big--blue"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span>Change every <b>7</b> days</span></p>
-        <p class="anat-card__text">Forget scooping wet litter or spending half an hour scrubbing a traditional litter tray in the bathroom.<span class="anat-card__more"> Instead, just slide out the bottom tray, pop in a fresh pad and you're done in seconds!</span></p>
-      </article>
-    </div>
-
-    <div class="anat-lower">
-      <div class="anat-photo-wrap" data-anat>
-        <figure class="anat-photo">
-          <img data-src="img/hi/anatomy-1254.webp" width="1254" height="1254" loading="lazy" decoding="async" data-lz alt="ZeoDeo tray exploded in a sunlit room: raised rim, pellet tray with zeolite pellets, base shell and pad drawer, with liquid flowing through to the pad">
-          <button type="button" class="pin pin--g" style="--x:86%;--y:31%" data-pin="3" aria-expanded="false" aria-controls="pin-pop">3<span class="sr"> Raised sides</span></button>
-          <button type="button" class="pin pin--g" style="--x:83%;--y:48%" data-pin="4" aria-expanded="false" aria-controls="pin-pop">4<span class="sr"> Drainage grid</span></button>
-          <button type="button" class="pin pin--y" style="--x:45.7%;--y:49%" data-pin="1" aria-expanded="false" aria-controls="pin-pop">1<span class="sr"> Pellets</span></button>
-          <button type="button" class="pin pin--g" style="--x:78%;--y:71%" data-pin="5" aria-expanded="false" aria-controls="pin-pop">5<span class="sr"> Sturdy base</span></button>
-          <button type="button" class="pin pin--b" style="--x:31%;--y:79%" data-pin="2" aria-expanded="false" aria-controls="pin-pop">2<span class="sr"> Pad</span></button>
-          <button type="button" class="pin pin--g" style="--x:19%;--y:90%" data-pin="6" aria-expanded="false" aria-controls="pin-pop">6<span class="sr"> Pad tray</span></button>
-        </figure>
-        <div class="pin-pop" id="pin-pop" role="status" aria-live="polite" hidden></div>
-      </div>
-      <ol class="legend">
-        <li id="part-3" data-part="3"><span class="leaf" aria-hidden="true">3</span><div><h3>Keeps Pellets Where They Belong</h3><p class="legend__sub">RAISED SIDES</p><p>The beautifully curved sides aren't just for looks, they keep pellets inside the tray, not on your floor, even when your cat digs enthusiastically.</p></div></li>
-        <li id="part-4" data-part="4"><span class="leaf" aria-hidden="true">4</span><div><h3>Litter Stays Fresh</h3><p class="legend__sub">DRAINAGE GRID</p><p>Urine drains through the grid into the pad, which locks away liquid and odours. The zeolite pellets above neutralise any escaping smells. Together, they keep the air around the tray fresh.</p></div></li>
-        <li id="part-5" data-part="5"><span class="leaf" aria-hidden="true">5</span><div><h3>Solid Construction</h3><p class="legend__sub">STURDY BASE</p><p>The rigid base holds all parts firmly together, keeping the entire litter tray solid and stable.</p></div></li>
-        <li id="part-6" data-part="6"><span class="leaf" aria-hidden="true">6</span><div><h3>Less Fuss, No Mess</h3><p class="legend__sub">PAD TRAY</p><p>The deep tray slides in from either side and can be rotated 180° to help each pad last longer. Spacious enough for even the thickest, most absorbent pads.</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- 3. PROBLEMS (as on the tray; card 02 keeps the tray video as the place for the pellets video) -->
+<!-- 2. ENJOY A CLEAN HOME: the tray's #problems cards, each with one point of the product card section word for word -->
 <section class="sec problems aur-bl-wave" id="problems" aria-labelledby="prob-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Встаёт</span> С лотка: 01 запах, 03 лапы, 04 пыль как есть, они про гранулы. В 02 пока видео лотка: это место под новое видео гранул (по КП, видео 4 ч).</p></div>
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел карточки «Enjoy a clean home»: в каждой карточке один пункт. Заголовки 01, 03, 04 с лотка, заголовок 02 «Fresh Every 30 Days» наш. Лиды, тексты и плашки лотка сняты, подписи на фото оставлены. В 02 видео лотка стоит временно: нужно видео гранул от Ильи.</p></div>
   <div class="wrap">
-    <p class="eyebrow">Smart Solutions</p>
-    <h2 id="prob-title" class="h2">4 Biggest <span class="accent">Litter Tray Problems: SOLVED</span></h2>
+    <h2 id="prob-title" class="h2">Enjoy <span class="accent">a clean home</span></h2>
 
     <div class="prob-grid">
       <article class="glass prob prob--warm">
         <div class="prob__text">
           <span class="tag tag--yellow tag--num"><span>01</span></span>
           <h3 class="prob__title prob__title--y">Goodbye, Litter Tray Odours!</h3>
-          <p class="prob__lead">Fresh air at home, without unpleasant smells around the tray.</p>
-          <p class="prob__body">Highly porous natural zeolite mineral pellets remove odour molecules in the best possible way. With up to 800 m² of internal pore surface per cm³, they trap all unpleasant smells while letting urine pass through to the pad below, keeping the air around your litter tray nice and fresh.</p>
-          <span class="badge"><span class="badge__ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Fresh air for 30 days</span></span>
+          <p class="prob__body">The pellets provide effective odour control by absorbing emissions from urine and faeces.</p>
         </div>
         <div class="prob__media">
           <img data-src="img/hi/prob-odor-700.webp" data-srcset="img/hi/prob-odor-700.webp 700w, img/hi/prob-odor-1300.webp 1300w" sizes="(max-width: 640px) 100vw, 340px" width="1300" height="1054" loading="lazy" decoding="async" data-lz alt="Zeolite pellets in cross-section trapping ammonia and odour molecules in their pores">
-          <span class="photo-pill">Up to 800 m²/cm³ of pore surface</span>
         </div>
       </article>
 
       <article class="glass prob prob--cool">
         <div class="prob__text">
           <span class="tag tag--blue tag--num"><span>02</span></span>
-          <h3 class="prob__title prob__title--b">Goodbye Wet Litter &amp; Dirty Trays</h3>
-          <p class="prob__lead">No more spending half an hour scrubbing the litter tray in the shower.</p>
-          <p class="prob__body">Ordinary litter absorbs urine, leaving wet clumps to scoop and a dirty tray to scrub. ZeoDeo lets urine drain into a super-absorbent pad that locks it away like a baby's nappy. One pad lasts up to 7 days. Just slide out the tray, pop in a fresh pad and you're done in seconds!</p>
-          <span class="badge"><span class="badge__ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Up to 7 days per pad</span></span>
-          <p class="nd-note nd-note--in" lang="ru"><span class="nd-st nd-st--wait">Место</span> Видео лотка стоит временно: сюда новое видео гранул.</p>
+          <h3 class="prob__title prob__title--b">Fresh Every 30 Days</h3>
+          <p class="prob__body">We recommend changing the unscented <a href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/">cat litter</a> every 30&nbsp;days to maintain the best hygiene standards.</p>
         </div>
         <div class="prob__media prob__media--video" data-pvideo>
           <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="img/video/how-it-works-poster.webp" data-lz width="720" height="1280" aria-label="Short silent video: liquid passes through the pellets to the pad in the drawer">
@@ -283,7 +207,6 @@
           <span class="vtag vtag--1" data-vtag="1.5-3">The pellets handle odour.</span>
           <span class="vtag vtag--2" data-vtag="4.5-7">The pad handles liquid.</span>
           <button type="button" class="vplay" data-vplay aria-label="Pause video" aria-pressed="false"><svg class="ico ico-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <span class="photo-pill">No more messy tray clean ups</span>
         </div>
       </article>
 
@@ -291,9 +214,7 @@
         <div class="prob__text">
           <span class="tag tag--blue tag--num"><span>03</span></span>
           <h3 class="prob__title prob__title--b">Clean Paws, Clean Floors</h3>
-          <p class="prob__lead">Keep floors clean and let your cat dig mess-free at home.</p>
-          <p class="prob__body">Traditional litter sticks to the paw and gets trapped between paw pads and ends up across your home. ZeoDeo 5-6 mm pellets don't stick to paws, while not just smart, but also beautifully curved sides keep the pellets inside, even when your cat digs enthusiastically.</p>
-          <span class="badge"><span class="badge__ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Less Sweeping, More Living</span></span>
+          <p class="prob__body">Because the pellets remain almost entirely dry, your cat’s paws stay clean and comfortable.</p>
         </div>
         <div class="prob__tiles">
           <figure class="tile">
@@ -303,7 +224,6 @@
           <figure class="tile">
             <img data-src="img/hi/tile-clean-paw-450.webp" data-srcset="img/hi/tile-clean-paw-450.webp 450w, img/hi/tile-clean-paw-900.webp 900w" sizes="(max-width: 640px) 50vw, 170px" width="900" height="1200" loading="lazy" decoding="async" data-lz alt="Clean cat paw on a clean wooden floor">
             <figcaption class="tile__cap"><b>ZeoDeo Pellets </b>Stay in the Tray</figcaption>
-            <span class="photo-pill">No need to hoover</span>
           </figure>
         </div>
       </article>
@@ -312,9 +232,7 @@
         <div class="prob__text">
           <span class="tag tag--yellow tag--num"><span>04</span></span>
           <h3 class="prob__title prob__title--y">Less Dust, Fresher Home</h3>
-          <p class="prob__lead">Keep 99% of dust out of the air and off your furniture</p>
-          <p class="prob__body">Fine litter can release dust whenever your cat digs or you refill the tray. ZeoDeo's solid zeolite pellets produce very little dust during everyday use, helping keep the air around the tray fresh and your furniture cleaner.</p>
-          <span class="badge"><span class="badge__ok"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Low-Dust Zeolite Pellets</span></span>
+          <p class="prob__body">Our low-dust, crumb-free formula ensures a tidy environment without tracking, so you won’t need to hoover around the house.</p>
         </div>
         <div class="prob__tiles">
           <figure class="tile">
@@ -331,243 +249,154 @@
   </div>
 </section>
 
-<!-- 4. BEFORE / AFTER (as on the tray) -->
-<section class="sec ba aur-soft-tr aur-bl-lines" id="difference" aria-labelledby="ba-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--as">Как есть</span> С лотка без изменений: рассыпанный наполнитель против чистого пола, это про гранулы.</p></div>
+<!-- 3. USAGE INSTRUCTIONS: the tray's anatomy photo with two markers (pellets on the grate, pad in the drawer); care rules as a short list -->
+<section class="sec use aur-tr" id="usage" aria-labelledby="use-title">
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел карточки «Usage instructions» и абзац описания про 1,6 кг и 200 г (пояснение к слою 2-3 см). Фото анатомии лотка: метки 1 и 2 показывают, куда гранулы и куда пад. Пункты 3-6 короткой памяткой, пункт 6 со значком запрета. Своё фото засыпки гранул от Ильи встанет на место этого.</p></div>
   <div class="wrap">
-    <p class="eyebrow">A BETTER WAY TO LIVE WITH CATS</p>
-    <h2 id="ba-title" class="h2">A Cleaner <span class="accent">Home Starts Here</span></h2>
-    <div class="glass ba__card">
-      <div class="ba__slider" data-ba style="--pos:54%">
-        <img class="ba__img ba__img--after" data-src="img/hi/ba-after-800.webp" data-srcset="img/hi/ba-after-800.webp 800w, img/hi/ba-after-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 640px" width="1400" height="1400" loading="lazy" decoding="async" data-lz alt="ZeoDeo tray on a clean floor with a jute rug">
-        <div class="ba__before">
-          <img class="ba__img" data-src="img/hi/ba-before-800.webp" data-srcset="img/hi/ba-before-800.webp 800w, img/hi/ba-before-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 640px" width="1400" height="764" loading="lazy" decoding="async" data-lz alt="Typical open tray with litter scattered across the floor">
-        </div>
-        <span class="ba__tag ba__tag--before">Typical open tray</span>
-        <span class="ba__tag ba__tag--after">ZeoDeo tray</span>
-        <span class="ba__line" aria-hidden="true"></span>
-        <span class="ba__handle" aria-hidden="true"><svg class="ico"><use href="#i-left"/></svg><svg class="ico"><use href="#i-right"/></svg></span>
-        <input class="ba__range" type="range" min="0" max="100" value="54" aria-label="Drag the handle to compare a typical open tray with ZeoDeo">
+    <h2 id="use-title" class="h2">Usage <span class="accent">instructions</span></h2>
+
+    <div class="use__grid">
+      <figure class="use__photo">
+        <img data-src="img/hi/anatomy-700.webp" data-srcset="img/hi/anatomy-700.webp 700w, img/hi/anatomy-1254.webp 1254w" sizes="(max-width: 960px) calc(100vw - 40px), 580px" width="1254" height="1254" loading="lazy" decoding="async" data-lz alt="ZeoDeo dual-layer tray taken apart: zeolite pellets on the grate of the upper level, a pad in the drawer of the lower level">
+        <span class="use__mark use__mark--1" style="--x:46%;--y:51%;--y-crop:43%" aria-hidden="true"><b>1</b>Pellets</span>
+        <span class="use__mark use__mark--2" style="--x:31%;--y:79%;--y-crop:80%" aria-hidden="true"><b>2</b>Pad</span>
+      </figure>
+
+      <div class="use__body">
+        <p class="use__intro">Cat litter pellets are designed exclusively for use in <a href="https://zeodeo.co.uk/pellet-cat-litter-trays/">dual-layer cat litter trays</a>.</p>
+        <ol class="use__setup">
+          <li>
+            <span class="use__n use__n--1" aria-hidden="true">1</span>
+            <div>
+              <p>Pour the granules onto the grate on the upper level. One 1.8&nbsp;kg package provides a full portion with a helpful reserve; you should ensure the layer is <span class="nw">2–3 centimetres</span> thick.</p>
+              <p class="use__pack"><span>Every package of ZeoDeo zeolite cat litter contains 1.8&nbsp;kg of pellets. This includes 1.6&nbsp;kg to fill your <a href="https://zeodeo.co.uk/pellet-cat-litter-trays/">litter tray</a>, plus an additional 200&nbsp;g to give you extra peace of mind. This ensures you won’t need to buy a second pack before the month is up if some granules become soiled and need removing. ZeoDeo offers an affordable and effective way to maintain a fresh, odour-free home for you and your cat.</span></p>
+            </div>
+          </li>
+          <li>
+            <span class="use__n use__n--2" aria-hidden="true">2</span>
+            <div>
+              <p>Place a dedicated <a href="https://zeodeo.co.uk/cat-litter-pads/">pad with a superabsorbent layer</a> into the lower level of the tray.</p>
+            </div>
+          </li>
+        </ol>
+        <ol class="use__care" start="3">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Solid waste should be removed from the tray using a scoop as soon as it appears.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Please dispose of any soiled pellets or those stuck to the waste.</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>You can top up the trackless litter if it becomes necessary.</span></li>
+          <li class="is-no"><svg class="ico" aria-hidden="true"><use href="#i-cross"/></svg><span>Do not flush the pellets down the toilet.</span></li>
+        </ol>
+        <p class="use__outro"><a href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/">ZeoDeo pellets</a> create a fresh, low-maintenance environment that stays clean. You can enjoy the benefits of a double-layer system designed for your cat’s comfort and your own convenience.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. VIDEO GUIDE: does not fit pellets, text card for Nadya -->
-<section class="sec nd-sec" id="video" aria-labelledby="nd-video-t" lang="ru">
+<!-- 4. HOW OFTEN TO CHANGE THE PELLETS: one card per household; the first-screen link "Plan your monthly supply" lands here (id kept) -->
+<section class="sec often aur-soft-tr" id="calculator" aria-labelledby="often-title">
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел «How often to change the pellets», карточки по числу и весу кошек. Крупная цифра и строка про упаковки наши, только арифметика из сроков, без цен. Оставить подсказки или снять, решаете ты и Илья.</p></div>
   <div class="wrap">
-    <div class="glass nd-card">
-      <p class="nd-card__st"><span class="nd-st nd-st--text">Текстом</span> Блок лотка «Your Complete ZeoDeo Guide»</p>
-      <h2 class="nd-card__t" id="nd-video-t">Видеоинструкция</h2>
-      <dl class="nd-card__rows">
-        <div><dt>У лотка</dt><dd>Ролик YouTube про распаковку и сборку лотка, слева заголовок, текст и плашка.</dd></div>
-        <div><dt>Почему не встаёт</dt><dd>Ролик про лоток, под гранулы его не переделать подписями.</dd></div>
-        <div><dt>Что нужно, чтобы встал</dt><dd>Свой ролик про гранулы или отрезок про засыпку и замену гранул.</dd></div>
-      </dl>
-      <p class="nd-ilya">Нужен текст Ильи: заголовок и текст блока под ролик гранул.</p>
+    <h2 id="often-title" class="h2">How often to change <span class="accent">the pellets</span></h2>
+    <p class="subline">Keeping the tray fresh is essential for a tidy home environment.</p>
+
+    <ul class="often__grid">
+      <li class="glass often__card">
+        <div class="often__head">
+          <span class="often__cats" aria-hidden="true"><svg class="often__cat"><use href="#i-cat"/></svg></span>
+          <p class="often__fig">30<span> days</span></p>
+        </div>
+        <p class="often__text">You should change the granules every 30&nbsp;days if they are used by a single 8&nbsp;kg cat or two smaller cats.</p>
+        <p class="often__pack"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>About 1 pack a month</p>
+      </li>
+      <li class="glass often__card">
+        <div class="often__head">
+          <span class="often__cats" aria-hidden="true"><svg class="often__cat often__cat--s"><use href="#i-cat"/></svg></span>
+          <p class="often__fig">45–60<span> days</span></p>
+        </div>
+        <p class="often__text">For a very small, tidy 3&nbsp;kg cat, the pellets can last between 45 and 60&nbsp;days.</p>
+        <p class="often__pack"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>About 1 pack every 1.5–2 months</p>
+      </li>
+      <li class="glass often__card">
+        <div class="often__head">
+          <span class="often__cats often__cats--3" aria-hidden="true"><svg class="often__cat"><use href="#i-cat"/></svg><svg class="often__cat"><use href="#i-cat"/></svg><svg class="often__cat"><use href="#i-cat"/></svg></span>
+          <p class="often__fig">15<span> days</span></p>
+        </div>
+        <p class="often__text">If the tray is shared by two or three large cats, we recommend changing the pellets every 15&nbsp;days, or more often if they become soiled.</p>
+        <p class="often__pack"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>About 2 packs a month</p>
+      </li>
+    </ul>
+
+    <ul class="often__also">
+      <li><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg><span>You may find you need to change the granules less frequently if your cat also uses a second tray or spends time outdoors.</span></li>
+      <li><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><span>In the event of diarrhoea, please dispose of all soiled granules and replace them with fresh pellets immediately.</span></li>
+    </ul>
+
+    <div class="often__foot">
+      <p class="often__outro">Regular maintenance ensures an odour-free, clean, and tidy tray that efficiently manages your cat’s needs.</p>
+      <a class="btn btn--outline" href="#product" data-to-pack>Choose your pack</a>
     </div>
   </div>
 </section>
 
-<!-- 6. STEPS: the tray's timeline with "Pellet replacement procedure" from the product card -->
-<section class="sec steps aur-tr-lime aur-bl-blue" id="steps" aria-labelledby="steps-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Встаёт</span> Компонент шагов лотка, текст «Pellet replacement procedure» (5 шагов) с карточки гранул дословно. Фото к шагам нет: на их местах написано, что в кадре.</p></div>
+<!-- 5. PLEASE NOTE: two fact cards, the first sentence of each point as the card title -->
+<section class="sec pnote" id="please-note" aria-labelledby="pn-title">
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел «Please note», два пункта. Первая фраза пункта стала заголовком карточки, текст не менялся. Цифра 60 и значок наши.</p></div>
   <div class="wrap">
-    <h2 id="steps-title" class="h2">Pellet <span class="accent">replacement procedure</span></h2>
-    <p class="nd-ilya nd-ilya--steps" lang="ru">Нужен текст Ильи: короткие заголовки шагов (у лотка у каждого шага заголовок и пояснение, на карточке гранул шаг одной фразой).</p>
-    <div class="glass steps__card">
-      <ol class="tl" data-tl>
-        <li class="tl__cat" aria-hidden="true" data-tl-cat><svg><use href="#i-cat"/></svg></li>
-        <li class="tl__row tl__row--r">
-          <span class="tl__mark is-cat" aria-hidden="true">1</span>
-          <div class="step step--hl">
-            <div class="step__ph" lang="ru"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span class="nd-only">Нужно фото: старые гранулы из лотка ссыпают в мешок для мусора</span></div>
-            <div><span class="step__num">Step 1</span><p>Remove the cover and place the used granules into a bin bag for disposal.</p></div>
-          </div>
-        </li>
-        <li class="tl__row tl__row--l">
-          <span class="tl__mark" aria-hidden="true">2</span>
-          <div class="step">
-            <div class="step__ph" lang="ru"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span class="nd-only">Нужно фото: решётку и части лотка моют с мылом</span></div>
-            <div><span class="step__num">Step 2</span><p>Thoroughly wash the grate and other tray components with soap or a disinfectant.</p></div>
-          </div>
-        </li>
-        <li class="tl__row tl__row--r">
-          <span class="tl__mark" aria-hidden="true">3</span>
-          <div class="step">
-            <div class="step__ph" lang="ru"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span class="nd-only">Нужно фото: части вытирают бумажным полотенцем и собирают лоток</span></div>
-            <div><span class="step__num">Step 3</span><p>Wipe the parts dry with kitchen roll and reassemble the tray.</p></div>
-          </div>
-        </li>
-        <li class="tl__row tl__row--l">
-          <span class="tl__mark" aria-hidden="true">4</span>
-          <div class="step">
-            <div class="step__ph" lang="ru"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span class="nd-only">Нужно фото: свежую пачку гранул высыпают на решётку, новый пад в нижний ящик</span></div>
-            <div><span class="step__num">Step 4</span><p>Add a fresh package of pellets onto the grate and place a new pad in the bottom drawer.</p></div>
-          </div>
-        </li>
-        <li class="tl__row tl__row--r">
-          <span class="tl__mark" aria-hidden="true">5</span>
-          <div class="step">
-            <div class="step__ph" lang="ru"><svg class="ico" aria-hidden="true"><use href="#i-photo"/></svg><span class="nd-only">Нужно фото: собранный лоток со свежими гранулами</span></div>
-            <div><span class="step__num">Step 5</span><p>Your litter tray is now ready for use.</p></div>
-          </div>
-        </li>
+    <h2 id="pn-title" class="h2">Please <span class="accent">note</span></h2>
+
+    <div class="pn__grid">
+      <article class="glass pn">
+        <p class="pn__fig" aria-hidden="true">60<small>days max</small></p>
+        <div>
+          <h3 class="pn__title">Pellets must be replaced no later than 60&nbsp;days after you start using them.</h3>
+          <p>Even if they appear clean and odourless, using granules beyond 60&nbsp;days is not recommended, as it reduces effectiveness and hygiene performance. We recommend a full change every 30&nbsp;days for optimal hygiene.</p>
+        </div>
+      </article>
+      <article class="glass pn">
+        <p class="pn__fig pn__fig--no" aria-hidden="true"><svg class="ico"><use href="#i-noreuse"/></svg></p>
+        <div>
+          <h3 class="pn__title">Pellets cannot be washed or reused.</h3>
+          <p>The porous structure — similar to silica gel or activated charcoal — absorbs waste that cannot be fully removed through washing. Attempting to reuse granules is ineffective and not recommended.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PELLET REPLACEMENT PROCEDURE: five numbered steps, in a row on wide screens, a column on phones -->
+<section class="sec swap aur-bl-wave" id="replacement" aria-labelledby="swap-title">
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел «Pellet replacement procedure», 5 шагов без фото. Если Илья даст фото или видео замены, поставим одно фото к блоку, а не по фото на шаг.</p></div>
+  <div class="wrap">
+    <h2 id="swap-title" class="h2">Pellet <span class="accent">replacement procedure</span></h2>
+
+    <div class="glass swap__card">
+      <ol class="swap__list">
+        <li><span class="swap__n" aria-hidden="true">1</span><p>Remove the cover and place the used granules into a bin bag for disposal.</p></li>
+        <li><span class="swap__n" aria-hidden="true">2</span><p>Thoroughly wash the grate and other tray components with soap or a disinfectant.</p></li>
+        <li><span class="swap__n" aria-hidden="true">3</span><p>Wipe the parts dry with kitchen roll and reassemble the tray.</p></li>
+        <li><span class="swap__n" aria-hidden="true">4</span><p>Add a fresh package of pellets onto the grate and place a new pad in the bottom drawer.</p></li>
+        <li><span class="swap__n swap__n--done" aria-hidden="true"><svg class="ico"><use href="#i-check"/></svg></span><p>Your litter tray is now ready for use.</p></li>
       </ol>
     </div>
   </div>
 </section>
 
-<!-- 7. READY CTA: tray text, product name in place of the tray -->
-<section class="sec ready aur-tl-haze" id="ready" aria-labelledby="ready-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Встаёт</span> Текст лотка, вместо лотка имя товара; цена и упаковка те, что выбраны в первом экране.</p></div>
+<!-- 7. PRECAUTIONS: four tiles with icons, the closing line under them -->
+<section class="sec pcare" id="precautions" aria-labelledby="pc-title">
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел «Precautions», 4 пункта и итоговая фраза курсивом, как на карточке. Значки наши, в стиле набора страницы.</p></div>
   <div class="wrap">
-    <h2 id="ready-title" class="h2">Ready for <span class="accent">a Fresher Home?</span></h2>
-    <p class="ready__sub">Get Your Zeolite Cat Litter Pellets — 1.8 kg</p>
-    <div class="ready__buy">
-      <span class="ready__box"><span class="ready__pack" data-pack-name>1 Pack</span><span class="ready__price">£15.50</span></span>
-      <button type="button" class="btn btn--yellow btn--ready" data-add="box" data-main-buy>Add to Basket</button>
-    </div>
+    <h2 id="pc-title" class="h2">Precautions</h2>
+
+    <ul class="pc__grid">
+      <li class="glass pc"><span class="pc__ico pc__ico--cat" aria-hidden="true"><svg><use href="#i-cat"/></svg></span><p>For external use as cat litter only.</p></li>
+      <li class="glass pc"><span class="pc__ico" aria-hidden="true"><svg><use href="#i-child"/></svg></span><p>Keep out of reach of children.</p></li>
+      <li class="glass pc"><span class="pc__ico" aria-hidden="true"><svg><use href="#i-eye"/></svg></span><p>If granules get into the eyes, rinse with plenty of running water.</p></li>
+      <li class="glass pc"><span class="pc__ico" aria-hidden="true"><svg><use href="#i-nodrop"/></svg></span><p>This product is not <span class="nw">water-soluble</span> and must not be flushed down the toilet.</p></li>
+    </ul>
+    <p class="pc__note"><i>ZeoDeo pellets consist of zeolite, a natural volcanic rock and act as a mechanical odour-absorbing litter material and are intended solely for use as cat litter.</i></p>
   </div>
 </section>
 
-<!-- 8. COLOURWAYS: pellets have no colours, text card for Nadya -->
-<section class="sec nd-sec" id="colourways" aria-labelledby="nd-col-t" lang="ru">
-  <div class="wrap">
-    <div class="glass nd-card">
-      <p class="nd-card__st"><span class="nd-st nd-st--text">Текстом</span> Блок лотка «Find the Perfect Fit for Your Home»</p>
-      <h2 class="nd-card__t" id="nd-col-t">Цвета в интерьерах</h2>
-      <dl class="nd-card__rows">
-        <div><dt>У лотка</dt><dd>Выбор цвета лотка (3 цвета) в трёх интерьерах, фото меняется по клику.</dd></div>
-        <div><dt>Почему не встаёт</dt><dd>У гранул нет цветов.</dd></div>
-        <div><dt>Что нужно, чтобы встал</dt><dd>Вариант на решение: упаковки 1, 2, 4, 10 и на сколько их хватает, для этого нужны фото пачек и слово Ильи. Второй вариант: убрать блок.</dd></div>
-      </dl>
-      <p class="nd-ilya">Нужен текст Ильи: подписи упаковок и на сколько хватает каждой.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 9. COMPARISON (as on the tray) -->
-<section class="sec compare aur-bl-wave" id="comparison" aria-labelledby="cmp-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--as">Как есть</span> С лотка: сравнение наполнителей. Строки «No motors» и «Elegant design» про лоток, оставить или снять решаешь ты.</p></div>
-  <div class="wrap">
-    <p class="eyebrow">Why ZeoDeo Wins</p>
-    <h2 id="cmp-title" class="h2">The Full <span class="accent">Comparison</span></h2>
-    <div class="glass cmp" role="table" aria-label="ZeoDeo compared with wood pellets, a self-cleaning tray and silica gel">
-      <span class="cmp__frame" aria-hidden="true"></span>
-      <div class="cmp__row cmp__row--head" role="row">
-        <span class="cmp__lab" role="columnheader"><span class="sr">Feature</span></span>
-        <span class="cmp__head cmp__head--us" role="columnheader">ZeoDeo</span>
-        <span class="cmp__head" role="columnheader">Wood pellets</span>
-        <span class="cmp__head" role="columnheader">Self-cleaning</span>
-        <span class="cmp__head" role="columnheader">Silica gel</span>
-      </div>
-      <div class="cmp__row cmp__row--alt" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Odour Control</b><span class="cmp__tail">: Fresh air at home</span></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-      </div>
-      <div class="cmp__row" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Clean once a day</b><span class="cmp__tail">, not five times</span></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-      </div>
-      <div class="cmp__row cmp__row--alt" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Nothing gets tracked</b><span class="cmp__tail"> through the house</span></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-      </div>
-      <div class="cmp__row" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Hardly any dust</b></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-      </div>
-      <div class="cmp__row cmp__row--alt" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>No motors</b><span class="cmp__tail">, Wi-Fi or plugging in</span></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-      </div>
-      <div class="cmp__row" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Monthly Litter Change</b></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-      </div>
-      <div class="cmp__row cmp__row--alt" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Elegant design</b><span class="cmp__tail"> you'll love to show off</span></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-      </div>
-      <div class="cmp__row" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Saves time</b></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-      </div>
-      <div class="cmp__row cmp__row--alt" role="row">
-        <span class="cmp__lab" role="rowheader"><span><b>Saves money</b></span></span>
-        <span class="cmp__cell cmp__cell--us" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="no"><svg aria-hidden="true"><use href="#i-cross"/></svg><span class="sr">No</span></i></span>
-        <span class="cmp__cell" role="cell"><i class="yes"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="sr">Yes</span></i></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 10. CALCULATOR (as on the tray; first option on by default, TASTE-24) -->
-<section class="sec calc aur-tr aur-br" id="calculator" aria-labelledby="calc-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--as">Как есть</span> С лотка: гранулы и пады на месяц, это уже про гранулы. По умолчанию выбран первый пункт.</p></div>
-  <div class="wrap">
-    <p class="eyebrow">SMART SUPPLY PLANNER</p>
-    <h2 id="calc-title" class="h2">Find Your Purr-fect <span class="accent">Monthly Supply</span></h2>
-
-    <div class="glass calc__card">
-      <div class="calc__cats" aria-hidden="true" data-calc-cats>
-        <svg class="calc__cat is-small" data-cat="1"><use href="#i-cat"/></svg>
-        <svg class="calc__cat is-hidden" data-cat="2"><use href="#i-cat"/></svg>
-        <svg class="calc__cat is-hidden" data-cat="3"><use href="#i-cat"/></svg>
-      </div>
-      <p class="calc__sub" id="calc-label">Your personalised refill kit</p>
-      <div class="calc__row">
-      <div class="calc__opts" role="radiogroup" aria-labelledby="calc-label" data-radios>
-        <button type="button" class="opt opt--calc is-on" role="radio" aria-checked="true" tabindex="0" data-calc="small">1 Small Cat</button>
-        <button type="button" class="opt opt--calc" role="radio" aria-checked="false" tabindex="-1" data-calc="medium">1 Medium Cat</button>
-        <button type="button" class="opt opt--calc" role="radio" aria-checked="false" tabindex="-1" data-calc="two">2 Cats</button>
-        <button type="button" class="opt opt--calc" role="radio" aria-checked="false" tabindex="-1" data-calc="three">3 Cats</button>
-      </div>
-      <img class="calc__sticker calc__sticker--medium" data-sticker="medium" src="img/sticker-still-the-same.webp" width="240" height="151" loading="lazy" decoding="async" alt="Still the same!">
-      <img class="calc__sticker calc__sticker--two" data-sticker="two" src="img/sticker-yes-same-again.webp" width="240" height="148" loading="lazy" decoding="async" alt="Yes, same again!">
-      </div>
-      <div class="calc__stats" aria-live="polite" aria-atomic="true">
-        <div class="stat"><span class="stat__n" data-calc-pads>x1</span><span class="stat__l" data-calc-pads-l>Packs of Pads</span></div>
-        <div class="stat"><span class="stat__n" data-calc-pellets>x1</span><span class="stat__l" data-calc-pellets-l>Packs of Pellets</span></div>
-      </div>
-      <div class="calc__foot">
-        <p class="cadence"><svg class="ico" aria-hidden="true"><use href="#i-watch"/></svg>Pellets last around 30 days. Pads last up to 7 days.</p>
-        <button type="button" class="btn btn--yellow btn--calc" data-add="supply" data-main-buy data-pad-packs="1" data-pellet-packs="1">Add Monthly Supply to Basket</button>
-      </div>
-    </div>
-    <p class="calc__note">Actual product usage may vary depending on cat size, diet, water intake, hydration, age, health and environmental conditions.</p>
-
-  </div>
-</section>
-
-<!-- 11. TESTIMONIALS (live plugin version) -->
+<!-- 8. TESTIMONIALS (as in v5, live plugin version) -->
 <section class="sec reviews aur-bl-wave" id="reviews" aria-labelledby="rev-title">
   <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--as">Как есть</span> С лотка, версия живого плагина с правдивыми подписями, в том числе «How the pellets are dedusted».</p></div>
   <div class="wrap">
@@ -602,72 +431,15 @@
   </div>
 </section>
 
-<!-- 12. FAQ: questions = headings of the product card sections, answers = their text -->
-<section class="sec faq aur-soft-tr" id="faq" aria-labelledby="faq-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Встаёт</span> Компонент вопросов лотка. Вопросы = заголовки разделов карточки гранул, ответы их текстом дословно, со ссылками как на карточке.</p></div>
-  <div class="wrap faq__grid">
-    <div class="faq__lead">
-      <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p>
-      <h2 id="faq-title" class="h2">Got Questions?<br class="br-d"> <span class="accent">We've Got Answers</span></h2>
-    </div>
-    <div class="faq__list">
-      <details open><summary>Usage instructions</summary>
-        <p>Cat litter pellets are designed exclusively for use in <a href="https://zeodeo.co.uk/pellet-cat-litter-trays/">dual-layer cat litter trays</a>.</p>
-        <ol>
-          <li>Pour the granules onto the grate on the upper level. One 1.8 kg package provides a full portion with a helpful reserve; you should ensure the layer is 2–3 centimetres thick.</li>
-          <li>Place a dedicated <a href="https://zeodeo.co.uk/cat-litter-pads/">pad with a superabsorbent layer</a> into the lower level of the tray.</li>
-          <li>Solid waste should be removed from the tray using a scoop as soon as it appears.</li>
-          <li>Please dispose of any soiled pellets or those stuck to the waste.</li>
-          <li>You can top up the trackless litter if it becomes necessary.</li>
-          <li>Do not flush the pellets down the toilet.</li>
-        </ol>
-        <p><a href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/">ZeoDeo pellets</a> create a fresh, low-maintenance environment that stays clean. You can enjoy the benefits of a double-layer system designed for your cat’s comfort and your own convenience.</p>
-      </details>
-      <details><summary>How often to change the pellets</summary>
-        <p>Keeping the tray fresh is essential for a tidy home environment.</p>
-        <ul>
-          <li>You should change the granules every 30 days if they are used by a single 8 kg cat or two smaller cats.</li>
-          <li>For a very small, tidy 3 kg cat, the pellets can last between 45 and 60 days.</li>
-          <li>You may find you need to change the granules less frequently if your cat also uses a second tray or spends time outdoors.</li>
-          <li>If the tray is shared by two or three large cats, we recommend changing the pellets every 15 days, or more often if they become soiled.</li>
-          <li>In the event of diarrhoea, please dispose of all soiled granules and replace them with fresh pellets immediately.</li>
-        </ul>
-        <p>Regular maintenance ensures an odour-free, clean, and tidy tray that efficiently manages your cat’s needs.</p>
-      </details>
-      <details><summary>Please note</summary>
-        <ul>
-          <li>Pellets must be replaced no later than 60 days after you start using them. Even if they appear clean and odourless, using granules beyond 60 days is not recommended, as it reduces effectiveness and hygiene performance. We recommend a full change every 30 days for optimal hygiene.</li>
-          <li>Pellets cannot be washed or reused. The porous structure — similar to silica gel or activated charcoal — absorbs waste that cannot be fully removed through washing. Attempting to reuse granules is ineffective and not recommended.</li>
-        </ul>
-      </details>
-      <details><summary>Precautions</summary>
-        <ul>
-          <li>For external use as cat litter only.</li>
-          <li>Keep out of reach of children.</li>
-          <li>If granules get into the eyes, rinse with plenty of running water.</li>
-          <li>This product is not water-soluble and must not be flushed down the toilet.</li>
-        </ul>
-        <p><i>ZeoDeo pellets consist of zeolite, a natural volcanic rock and act as a mechanical odour-absorbing litter material and are intended solely for use as cat litter.</i></p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- 13. CAT NEEDS: only "Calculate my supply" (no colours) -->
-<section class="sec needs" id="cat-needs" aria-labelledby="needs-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Встаёт</span> С лотка, только «Calculate my supply»: кнопка про цвет снята, цветов нет. Фото с кошкой в лотке как у лотка.</p></div>
+<!-- 9. READY CTA (as in v5): tray text, product name in place of the tray -->
+<section class="sec ready aur-tl-haze" id="ready" aria-labelledby="ready-title">
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Встаёт</span> Текст лотка, вместо лотка имя товара; цена и упаковка те, что выбраны в первом экране.</p></div>
   <div class="wrap">
-    <div class="glass needs__card">
-      <div class="needs__panel">
-        <h2 id="needs-title" class="needs__title">Find Your <span class="accent">Perfect Setup</span></h2>
-        <div class="needs__btns">
-          <a class="btn btn--navy" href="#calculator">Calculate my supply</a>
-        </div>
-        <p class="needs__hint">Your perfect setup in just 10 seconds.</p>
-      </div>
-      <div class="needs__media">
-        <img data-src="img/hi/needs-cat.avif" width="640" height="357" loading="lazy" decoding="async" data-lz alt="Tabby cat stepping into the ZeoDeo tray in a bright room">
-      </div>
+    <h2 id="ready-title" class="h2">Ready for <span class="accent">a Fresher Home?</span></h2>
+    <p class="ready__sub">Get Your Zeolite Cat Litter Pellets — 1.8 kg</p>
+    <div class="ready__buy">
+      <span class="ready__box"><span class="ready__pack" data-pack-name>1 Pack</span><span class="ready__price">£15.50</span></span>
+      <button type="button" class="btn btn--yellow btn--ready" data-add="box" data-main-buy>Add to Basket</button>
     </div>
   </div>
 </section>
@@ -711,11 +483,11 @@
 
 </main>
 
-<!-- Site footer: from the standalone demo f7da066 -->
+<!-- Site footer: from the standalone demo f7da066; v6: the FAQ block is gone, the link goes to the usage instructions -->
 <footer class="site-footer">
   <div class="wrap site-footer__in">
     <span class="logo logo--sm">zeo<span>deo</span><small>.co.uk</small></span>
-    <nav class="site-footer__links" aria-label="Footer"><a href="#faq">Questions</a><a href="#top">Back to top</a></nav>
+    <nav class="site-footer__links" aria-label="Footer"><a href="#usage">Usage instructions</a><a href="#top">Back to top</a></nav>
   </div>
 </footer>
 

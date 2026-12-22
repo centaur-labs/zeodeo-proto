@@ -1,6 +1,9 @@
-/* granuly-v2 (v1 + G1-01..07): additions on top of the plugin stylesheet (zdl.1.0.7.css, unchanged except the url paths).
+/* granuly-v6: additions on top of the plugin stylesheet (zdl.1.0.7.css: url paths, and in v6 the rules of the
+   removed tray blocks pruned; the first screen rules are untouched).
    1) page shell the theme gives on the live site; 2) header and footer from the f7da066 demo; 3) pack pills;
-   4) pellet-only bits (open specs, step photo slots, FAQ lists, #ready pack name); 5) notes and text cards for Nadya. */
+   4) pellet-only bits (open specs, #ready pack name); 5) notes and text cards for Nadya;
+   6) v6 blocks built from the product card sections (usage, how often, please note, replacement, precautions).
+   v7: review fixes G6-02..G6-07, marked "v7 (G6-0N)" at each rule. */
 
 /* ---------- 1. page shell ---------- */
 html { -webkit-text-size-adjust: 100%; }
@@ -82,31 +85,13 @@ html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
 /* #ready: the chosen pack above the price */
 .zdl .ready__box { display: inline-flex; flex-direction: column; gap: 4px; }
 .zdl .ready__pack { font: 700 14px/1.2 var(--display); color: var(--ink-soft); }
+/* v7 (G6-02): the box shows "N × X Pack" and the total; a long total on a narrow phone puts the button on its own line */
+.zdl .ready__buy { flex-wrap: wrap; }
 
 /* G1-03: pack above the price where the product line is hidden */
 .zdl .stickybar__pack { display: none; }
 @media (max-width: 640px) {
   .zdl .stickybar__pack { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/1.3 var(--display); color: var(--ink-soft); }
-}
-
-/* steps: photo slot where the tray had a photo */
-.zdl .step__ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 130px; padding: 8px 12px; border-radius: 14px; border: 2px dashed #B9C8DC; background: rgba(242, 246, 253, .9); color: var(--ink-soft); text-align: center; font: 600 14px/1.35 var(--display); }
-.zdl .step__ph .ico { width: 24px; height: 24px; color: #8EA6D6; }
-.zdl .step p:first-child, .zdl .step__num + p { margin-top: 4px; }
-@media (max-width: 640px) {
-  .zdl .step__ph { height: 150px; }
-}
-
-/* FAQ answers from the product card are lists */
-.zdl .faq details ul,
-.zdl .faq details ol { margin: 0; padding: 0 20px 16px 40px; font-size: 15px; line-height: 1.6; color: var(--ink); }
-.zdl .faq details li + li { margin-top: 4px; }
-.zdl .faq details p + ul,
-.zdl .faq details p + ol { margin-top: -8px; }
-.zdl .faq details a { font-weight: 600; }
-@media (max-width: 640px) {
-  .zdl .faq details ul,
-  .zdl .faq details ol { padding: 0 16px 16px 36px; font-size: 14px; }
 }
 
 /* ---------- 5. notes and text cards for Nadya (hidden all at once by body.nd-off) ---------- */
@@ -132,10 +117,6 @@ html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
 .zdl .nd-st--text { background: #FFE0C2; color: #7A3300; }
 .zdl .nd-st--wait { background: #EDE3FB; color: #4B2486; }
 
-.zdl .nd-ilya { margin: 16px 0 0; padding: 8px 12px; border: 1px dashed #B0285A; border-radius: 12px; background: #FDE8EF; color: #6E0F33; font: 700 14px/1.45 var(--display); }
-.zdl .nd-ilya--steps { margin: 16px 0 0; max-width: 64em; }
-.zdl .sec .h2 + .nd-ilya--steps + .steps__card { margin-top: 24px; }
-
 .zdl .nd-sec { padding: 32px 0; }
 .zdl .nd-card { padding: 24px 32px; border-style: dashed; }
 .zdl .nd-card__st { margin: 0; font: 600 14px/1.4 var(--display); color: var(--ink-soft); }
@@ -153,28 +134,10 @@ html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
   .zdl .nd-slides { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 
-/* G1-05: card texts quoted word for word inside a text card */
-.zdl .nd-src { margin: 16px 0 0; padding: 16px 20px; max-width: 56em; border-radius: 14px; background: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px #DCE6F4; font-size: 15px; line-height: 1.6; color: var(--ink); }
-.zdl .nd-src p { margin: 0; }
-.zdl .nd-src h3 { margin: 16px 0 0; font: 800 18px/1.3 var(--display); color: var(--navy); }
-.zdl .nd-src ul { margin: 8px 0 0; padding: 0 0 0 20px; }
-.zdl .nd-src li + li { margin-top: 4px; }
-.zdl .nd-src a { font-weight: 600; }
-@media (max-width: 767px) {
-  .zdl .nd-src { padding: 12px 16px; font-size: 14px; }
-}
-
 body.nd-off .zdl .nd-note,
 body.nd-off .zdl .nd-strip,
-body.nd-off .zdl .nd-ilya,
-body.nd-off .zdl .nd-sec,
-body.nd-off .zdl .nd-only { display: none; }
+body.nd-off .zdl .nd-sec { display: none; }
 body.nd-off .zdl .nd-bar__more { display: none; }
-
-/* G1-04 */
-body.nd-off .zdl .step__ph { display: none; }
-body.nd-off .zdl .step { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; }
-body.nd-off .zdl .step > div { padding: 0; }
 
 /* G1-07: without notes the strip folds into a floating button; zdl.js sets .is-top / .is-away */
 body.nd-off .zdl .nd-bar { position: fixed; z-index: 59; left: calc(12px + env(safe-area-inset-left)); bottom: calc(var(--zdl-bar-h, 0px) + 12px + env(safe-area-inset-bottom)); background: none; border: 0; transition: bottom .25s ease, opacity .15s ease; }
@@ -184,3 +147,199 @@ body.nd-off .zdl .nd-bar__in { display: block; width: auto; max-width: none; min
 body.nd-off .zdl .nd-bar__t { display: none; }
 body.nd-off .zdl .nd-bar__btn { background: #FFE79A; box-shadow: inset 0 0 0 1px #C9A33A, 0 8px 20px -8px rgba(60, 46, 0, .5); }
 body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 64px + env(safe-area-inset-bottom)); }
+
+/* ---------- 6. v6 blocks from the product card sections (page tokens, spacing and type scale of the tray) ---------- */
+.zdl .use a, .zdl .often a:not(.btn), .zdl .prob__body a { font-weight: 600; }
+
+/* 2. enjoy a clean home (#problems of the tray): one point of the card in each, so the cards are shorter;
+   on phones the photo and the tiles are lower to match */
+@media (max-width: 640px) {
+  .zdl .prob-grid { gap: 12px; }
+  .zdl .prob__body { margin-bottom: 8px; }
+  .zdl .prob__media { height: 180px; }
+  .zdl .prob__media--video { height: 200px; }
+  .zdl .prob__tiles { height: 180px; }
+}
+/* v7 (G6-07): the text sets the card height and the photo follows it, no empty space under the short text.
+   641-1200: two cards in a row, the text on top, the photo under it takes the rest of the card;
+   from 1201: text and photo side by side, the card no taller than the longer text of its row */
+@media (min-width: 641px) and (max-width: 1200px) {
+  .zdl .prob-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .zdl .prob { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr); min-height: 0; }
+  .zdl .prob__text { padding: 20px 16px 12px; }
+  .zdl .prob__body { margin-bottom: 0; }
+  .zdl .prob__tiles { padding: 0 8px 8px; }
+}
+@media (min-width: 1201px) {
+  .zdl .prob { min-height: 0; }
+  .zdl .prob__text { justify-content: center; }
+}
+
+/* 3. usage instructions: photo with two markers, steps 1-2 next to it, care rules as a short list */
+.zdl .use__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
+.zdl .use__photo { position: relative; margin: 0; border-radius: var(--r-card); overflow: hidden; border: 2px solid #fff; box-shadow: var(--shadow); aspect-ratio: 1; background: #E9EEF3; }
+.zdl .use__photo > img { width: 100%; height: 100%; object-fit: cover; }
+.zdl .use__mark { position: absolute; left: var(--x); top: var(--y); display: inline-flex; align-items: center; gap: 8px; translate: -16px -50%; padding: 0 12px 0 0; border-radius: 999px; background: rgba(255, 255, 255, .92); box-shadow: 0 2px 6px rgba(10, 30, 70, .28); font: 800 14px/1 var(--display); color: var(--navy); white-space: nowrap; }
+.zdl .use__mark b,
+.zdl .use__n { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; font: 800 14px/1 var(--display); }
+.zdl .use__mark--1 b, .zdl .use__n--1 { background: #EFE3B0; color: var(--navy); }
+.zdl .use__mark--2 b, .zdl .use__n--2 { background: #0E6AD6; color: #fff; }
+.zdl .use__intro { margin: 0; font: 500 18px/1.5 var(--display); color: var(--navy-2); }
+.zdl .use__setup { display: grid; gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+.zdl .use__setup > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 16px; align-items: start; }
+.zdl .use__setup p { margin: 4px 0 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.zdl .use__setup .use__pack { margin-top: 12px; padding: 12px 16px; border-radius: var(--r-inner); background: rgba(255, 255, 255, .85); box-shadow: var(--shadow-sm); font-size: 14px; line-height: 1.5; }
+.zdl .use__care { display: grid; gap: 8px; margin: 24px 0 0; padding: 16px 20px; list-style: none; border-radius: var(--r-inner); background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.zdl .use__care li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; line-height: 1.5; color: var(--ink); }
+.zdl .use__care .ico { width: 24px; height: 24px; padding: 4px; border-radius: 50%; color: #fff; background: #2F7D0A; }
+.zdl .use__care .is-no .ico { background: #B42318; }
+.zdl .use__care .is-no span { font-weight: 600; color: var(--navy); }
+.zdl .use__outro { margin: 24px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+/* v7 (G6-03): from 961 px the wave stays in the top padding, above the intro text and its link */
+@media (min-width: 961px) {
+  .zdl .use.aur-tr::before { width: 52%; height: 120px; }
+}
+@media (max-width: 960px) {
+  .zdl .use__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .zdl .use__photo { max-width: 560px; }
+}
+/* v7 (G6-05): tablets, the photo at the full column width cropped 4:3 as on phones, the text column at a reading width */
+@media (min-width: 641px) and (max-width: 960px) {
+  .zdl .use__photo { max-width: none; aspect-ratio: 4 / 3; }
+  .zdl .use__photo > img { object-position: 50% 75%; }
+  .zdl .use__mark { top: var(--y-crop, var(--y)); }
+  .zdl .use__body { max-width: 560px; }
+}
+@media (max-width: 640px) {
+  /* phones: the photo is cropped to 4:3 around the pellet tray and the pad drawer, the markers follow the crop */
+  .zdl .use__photo { aspect-ratio: 4 / 3; }
+  .zdl .use__photo > img { object-position: 50% 75%; }
+  .zdl .use__mark { top: var(--y-crop, var(--y)); }
+  /* the package note runs the full width under step 1 */
+  .zdl .use__setup .use__pack { margin-left: -44px; }
+  .zdl .use__intro { font-size: 16px; }
+  .zdl .use__setup { gap: 16px; }
+  .zdl .use__setup > li { gap: 12px; }
+  .zdl .use__setup p { font-size: 15px; }
+  .zdl .use__care { padding: 12px 16px; }
+  .zdl .use__mark { font-size: 12px; gap: 4px; padding-right: 8px; translate: -14px -50%; }
+  .zdl .use__mark b { width: 28px; height: 28px; font-size: 14px; }
+}
+
+/* 4. how often: one card per household, a figure, the card text, a pack hint */
+.zdl .often__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 32px 0 0; padding: 0; list-style: none; }
+.zdl .sec .subline + .often__grid { margin-top: 32px; }
+.zdl .often__card { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; }
+.zdl .often__head { display: flex; align-items: center; gap: 16px; }
+.zdl .often__cats { display: flex; align-items: flex-end; gap: 4px; height: 44px; color: var(--navy); --cat-fill: #fff; }
+.zdl .often__cat { width: 64px; height: 44px; }
+.zdl .often__cat--s { width: 44px; height: 32px; }
+.zdl .often__cats--3 .often__cat { width: 40px; height: 28px; }
+.zdl .often__fig { margin: 0; font: 800 36px/1 var(--display); letter-spacing: -.02em; color: var(--navy); white-space: nowrap; }
+.zdl .often__fig span { font-size: 20px; letter-spacing: 0; color: var(--royal); }
+.zdl .often__text { margin: 16px 0; font-size: 15px; line-height: 1.55; color: var(--ink); }
+/* margin-top auto: the hints of the three cards stand on one line at the bottom */
+.zdl .often__pack { display: inline-flex; align-items: center; gap: 8px; margin: auto 0 0; padding: 8px 12px; border-radius: 999px; background: #EAF6D6; font: 800 14px/1.2 var(--display); color: #24600A; }
+.zdl .often__pack .ico { width: 16px; height: 16px; }
+.zdl .often__also { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+.zdl .often__also li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.zdl .often__also .ico { width: 24px; height: 24px; color: var(--royal); }
+.zdl .often__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid #DCE6F4; }
+.zdl .often__outro { flex: 1 1 360px; max-width: 40em; margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 960px) {
+  .zdl .often__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .zdl .often__also { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+/* v7 (G6-04): 961-1279 the three columns are too narrow; one card per row, the cats and the figure on the left,
+   the text and the pack hint on the right at a reading width */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .zdl .often__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .zdl .often__card { display: grid; grid-template-columns: 240px minmax(0, 34em); grid-template-rows: auto auto; column-gap: 32px; align-items: center; padding: 20px 24px; }
+  .zdl .often__head { grid-row: 1 / span 2; }
+  .zdl .often__text { margin: 0 0 12px; }
+  .zdl .often__pack { justify-self: start; margin: 0; }
+}
+@media (max-width: 640px) {
+  .zdl .sec .subline + .often__grid { margin-top: 24px; }
+  .zdl .often__card { padding: 16px 20px 20px; }
+  .zdl .often__fig { font-size: 28px; }
+  .zdl .often__fig span { font-size: 18px; }
+  .zdl .often__text { margin: 12px 0; }
+  .zdl .often__foot { margin-top: 20px; padding-top: 16px; }
+  .zdl .often__foot .btn { width: 100%; }
+}
+
+/* 5. please note: two fact cards */
+.zdl .pn__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.zdl .pn { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: start; padding: 32px; }
+.zdl .pn__fig { display: grid; place-items: center; align-content: center; width: 96px; height: 96px; margin: 0; border-radius: var(--r-card); background: linear-gradient(160deg, #FFF59A 0%, #FFDF2A 40%, #FFC400 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .6); font: 800 40px/1 var(--display); letter-spacing: -.02em; color: var(--navy); }
+.zdl .pn__fig small { display: block; margin-top: 4px; font: 800 12px/1 var(--display); letter-spacing: 0; }
+.zdl .pn__fig--no { background: var(--navy); color: #fff; box-shadow: none; }
+.zdl .pn__fig--no .ico { width: 44px; height: 44px; }
+.zdl .pn__title { margin: 0; font: 800 22px/1.25 var(--display); letter-spacing: -.01em; color: var(--navy); }
+.zdl .pn p:not(.pn__fig) { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+@media (max-width: 960px) {
+  .zdl .pn__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+/* v7 (G6-04): 961-1279 one card per row as on tablets, the text at a reading width */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .zdl .pn__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .zdl .pn > div { max-width: 36em; }
+}
+@media (max-width: 640px) {
+  /* phones: figure next to the title, the text under both at the full card width */
+  .zdl .pn { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "fig title" "text text"; column-gap: 16px; row-gap: 0; align-items: center; padding: 20px 16px; }
+  .zdl .pn > div { display: contents; }
+  .zdl .pn__fig { grid-area: fig; }
+  .zdl .pn__title { grid-area: title; }
+  .zdl .pn p:not(.pn__fig) { grid-area: text; }
+  .zdl .pn__fig { width: 64px; height: 64px; border-radius: var(--r-inner); font-size: 28px; }
+  .zdl .pn__fig--no .ico { width: 32px; height: 32px; }
+  .zdl .pn__title { font-size: 18px; }
+  .zdl .pn p:not(.pn__fig) { margin-top: 8px; font-size: 14px; line-height: 1.55; }
+}
+
+/* 6. replacement procedure: numbered steps on one dashed line; a row from 1280 px, a column below (v7, G6-04:
+   at 961-1279 five columns gave 17-20 characters a line) */
+.zdl .swap__card { padding: 32px; }
+.zdl .swap__list { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.zdl .swap__list::before { content: ""; position: absolute; left: 22px; right: calc((100% - 96px) / 5 - 22px); top: 21px; border-top: 2px dashed #B9C8DC; }
+.zdl .swap__n { position: relative; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--royal); font: 800 18px/1 var(--display); color: var(--royal); }
+.zdl .swap__n--done { background: #2F7D0A; box-shadow: none; color: #fff; }
+.zdl .swap__n--done .ico { width: 20px; height: 20px; }
+.zdl .swap__list p { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+@media (max-width: 1279px) {
+  .zdl .swap__list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .zdl .swap__list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; }
+  .zdl .swap__list::before { left: 21px; right: auto; top: 22px; bottom: 22px; border-top: 0; border-left: 2px dashed #B9C8DC; }
+  .zdl .swap__list p { margin: 0; }
+}
+@media (max-width: 640px) {
+  .zdl .swap__card { padding: 20px 16px; }
+  .zdl .swap__list { gap: 12px; }
+  .zdl .swap__list li { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
+  .zdl .swap__list::before { left: 17px; top: 18px; bottom: 18px; }
+  .zdl .swap__n { width: 36px; height: 36px; font-size: 16px; }
+  .zdl .swap__n--done .ico { width: 16px; height: 16px; }
+}
+
+/* 7. precautions: four tiles with icons, the closing line in italics as on the product card */
+.zdl .pc__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.zdl .pc { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 24px; }
+.zdl .pc__ico { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: var(--r-inner); background: #DCE8FB; color: var(--navy-2); --cat-fill: #DCE8FB; }
+.zdl .pc__ico svg { width: 32px; height: 32px; }
+.zdl .pc__ico--cat svg { width: 44px; height: 32px; }
+.zdl .pc p { margin: 0; font: 700 16px/1.4 var(--display); color: var(--navy); }
+.zdl .pc__note { max-width: 34em; margin: 24px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 1100px) {
+  .zdl .pc__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 640px) {
+  .zdl .pc__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .zdl .pc { flex-direction: row; align-items: center; gap: 16px; padding: 12px 16px; }
+  .zdl .pc__ico { width: 44px; height: 44px; border-radius: 12px; }
+  .zdl .pc__ico svg { width: 24px; height: 24px; }
+  .zdl .pc__ico--cat svg { width: 32px; height: 24px; }
+  .zdl .pc p { font-size: 15px; }
+  .zdl .pc__note { margin-top: 20px; }
+}
