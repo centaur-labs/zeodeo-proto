@@ -177,7 +177,7 @@
 
 <!-- 2. ENJOY A CLEAN HOME: the tray's #problems cards, each with one point of the product card section word for word -->
 <section class="sec problems aur-bl-wave" id="problems" aria-labelledby="prob-title">
-  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел карточки «Enjoy a clean home»: в каждой карточке один пункт. Заголовки 01, 03, 04 с лотка, заголовок 02 «Fresh Every 30 Days» наш. Лиды, тексты и плашки лотка сняты, подписи на фото оставлены. В 02 видео лотка стоит временно: нужно видео гранул от Ильи.</p></div>
+  <div class="wrap nd-wrap" lang="ru"><p class="nd-note"><span class="nd-st nd-st--up">Дословно</span> Раздел карточки «Enjoy a clean home»: в каждой карточке один пункт. Заголовки 01, 03, 04 с лотка, заголовок 02 «Fresh Every 30 Days» наш. Лиды, тексты и плашки лотка сняты, подписи на фото оставлены. v8: наши ролики Gemini в 01-04 (в 03 и 04 ролик во второй плитке, фото традиционного наполнителя осталось); в 02 версия с календарём временно, кот в лотке будет после правки.</p></div>
   <div class="wrap">
     <h2 id="prob-title" class="h2">Enjoy <span class="accent">a clean home</span></h2>
 
@@ -188,8 +188,11 @@
           <h3 class="prob__title prob__title--y">Goodbye, Litter Tray Odours!</h3>
           <p class="prob__body">The pellets provide effective odour control by absorbing emissions from urine and faeces.</p>
         </div>
-        <div class="prob__media">
-          <img data-src="img/hi/prob-odor-700.webp" data-srcset="img/hi/prob-odor-700.webp 700w, img/hi/prob-odor-1300.webp 1300w" sizes="(max-width: 640px) 100vw, 340px" width="1300" height="1054" loading="lazy" decoding="async" data-lz alt="Zeolite pellets in cross-section trapping ammonia and odour molecules in their pores">
+        <div class="prob__media prob__media--video prob__media--odour" data-pvideo>
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="img/video/odour-poster.webp" data-lz width="540" height="960" aria-label="Short silent video: odour is drawn into the zeolite pellets">
+            <source src="img/video/odour.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vplay" data-vplay aria-label="Pause video" aria-pressed="false"><svg class="ico ico-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
       </article>
 
@@ -199,13 +202,12 @@
           <h3 class="prob__title prob__title--b">Fresh Every 30 Days</h3>
           <p class="prob__body">We recommend changing the unscented <a href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/">cat litter</a> every 30&nbsp;days to maintain the best hygiene standards.</p>
         </div>
-        <div class="prob__media prob__media--video" data-pvideo>
-          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="img/video/how-it-works-poster.webp" data-lz width="720" height="1280" aria-label="Short silent video: liquid passes through the pellets to the pad in the drawer">
-            <source src="img/video/how-it-works.webm" type="video/webm">
-            <source src="img/video/how-it-works.mp4" type="video/mp4">
+        <div class="prob__media prob__media--video prob__media--cal" data-pvideo>
+          <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="img/video/fresh-30-days-poster.webp" data-lz width="540" height="960" aria-label="Short silent time-lapse: a month passes, day 1 to day 30, and the pellets in the tray stay clean">
+            <source src="img/video/fresh-30-days.mp4" type="video/mp4">
           </video>
-          <span class="vtag vtag--1" data-vtag="1.5-3">The pellets handle odour.</span>
-          <span class="vtag vtag--2" data-vtag="4.5-7">The pad handles liquid.</span>
+          <span class="vtag vtag--1" data-vtag="1.5-4.5">The pellets handle odour.</span>
+          <span class="vtag vtag--2" data-vtag="4.5-7.5">The pad handles liquid.</span>
           <button type="button" class="vplay" data-vplay aria-label="Pause video" aria-pressed="false"><svg class="ico ico-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg></button>
         </div>
       </article>
@@ -221,9 +223,12 @@
             <img data-src="img/hi/tile-silica-paw-450.webp" data-srcset="img/hi/tile-silica-paw-450.webp 450w, img/hi/tile-silica-paw-900.webp 900w" sizes="(max-width: 640px) 50vw, 170px" width="900" height="1200" loading="lazy" decoding="async" data-lz alt="Cat paw scattering small silica crystals on a wooden floor">
             <figcaption class="tile__cap"><b>Traditional Litter</b>Tracks Everywhere</figcaption>
           </figure>
-          <figure class="tile">
-            <img data-src="img/hi/tile-clean-paw-450.webp" data-srcset="img/hi/tile-clean-paw-450.webp 450w, img/hi/tile-clean-paw-900.webp 900w" sizes="(max-width: 640px) 50vw, 170px" width="900" height="1200" loading="lazy" decoding="async" data-lz alt="Clean cat paw on a clean wooden floor">
+          <figure class="tile tile--video tile--paws" data-pvideo>
+            <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="img/video/clean-paws-poster.webp" data-lz width="540" height="960" aria-label="Short silent video: a cat walks out of the tray on clean paws, the floor stays clean">
+              <source src="img/video/clean-paws.mp4" type="video/mp4">
+            </video>
             <figcaption class="tile__cap"><b>ZeoDeo Pellets </b>Stay in the Tray</figcaption>
+            <button type="button" class="vplay" data-vplay aria-label="Pause video" aria-pressed="false"><svg class="ico ico-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg></button>
           </figure>
         </div>
       </article>
@@ -239,9 +244,12 @@
             <img data-src="img/hi/tile-dust-cloud-450.webp" data-srcset="img/hi/tile-dust-cloud-450.webp 450w, img/hi/tile-dust-cloud-900.webp 900w" sizes="(max-width: 640px) 50vw, 170px" width="900" height="822" loading="lazy" decoding="async" data-lz alt="Silica litter pouring with a visible dust cloud">
             <figcaption class="tile__cap"><b>Traditional Litter </b>(Dust Clouds)</figcaption>
           </figure>
-          <figure class="tile">
-            <img data-src="img/hi/tile-pellets-clean-450.webp" data-srcset="img/hi/tile-pellets-clean-450.webp 450w, img/hi/tile-pellets-clean-900.webp 900w" sizes="(max-width: 640px) 50vw, 170px" width="900" height="822" loading="lazy" decoding="async" data-lz alt="Large ZeoDeo pellets in a white tray, no dust">
+          <figure class="tile tile--video tile--dust" data-pvideo>
+            <video muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback data-poster="img/video/less-dust-poster.webp" data-lz width="540" height="960" aria-label="Short silent video: ZeoDeo pellets are poured onto the grate of the tray without any dust">
+              <source src="img/video/less-dust.mp4" type="video/mp4">
+            </video>
             <figcaption class="tile__cap"><b>ZeoDeo Litter </b>(No Dust Clouds)</figcaption>
+            <button type="button" class="vplay" data-vplay aria-label="Pause video" aria-pressed="false"><svg class="ico ico-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg><svg class="ico ico-play" aria-hidden="true"><use href="#i-play"/></svg></button>
           </figure>
         </div>
       </article>

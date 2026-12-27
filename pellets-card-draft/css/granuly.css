@@ -174,6 +174,17 @@ body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 
   .zdl .prob { min-height: 0; }
   .zdl .prob__text { justify-content: center; }
 }
+/* v8: our videos in the cards. 02 keeps the day calendar and the tray in the crop; its captions sit at the bottom
+   so they never cover the calendar. 03 and 04: the video replaces the ZeoDeo tile, the play button sits under the caption */
+.zdl .prob__media--odour video { object-position: 50% 50%; }
+.zdl .prob__media--cal video { object-position: 50% 55%; }
+.zdl .prob__media--cal .vtag { top: auto; right: auto; left: 12px; bottom: 12px; }
+.zdl .prob__media--video.prob__media--cal.is-still .vtag--2 { top: auto; bottom: 56px; }
+.zdl .tile--video { background: #E9EEF3; }
+.zdl .tile--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+.zdl .tile--dust video { object-position: 50% 70%; }
+.zdl .tile .vplay { top: auto; bottom: 6px; left: 6px; }
+.zdl .tile--video.is-still .vplay { display: none; }
 
 /* 3. usage instructions: photo with two markers, steps 1-2 next to it, care rules as a short list */
 .zdl .use__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
