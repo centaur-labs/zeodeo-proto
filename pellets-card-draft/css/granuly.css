@@ -67,6 +67,11 @@ html, body { margin: 0; background: #F2F6FD; overflow-x: clip; }
 .zdl .opt--pack .opt__per--save { font-weight: 800; opacity: 1; color: var(--green-text); }
 .zdl .opt--pack.is-on .opt__per--save { color: var(--lime-a); }
 .zdl .pdp__sum { flex: 1 0 100%; margin: 8px 0 0; font-size: 14px; line-height: 20px; color: var(--navy-2); }
+/* v9 (Nadya 27.12): desktop, the four pack pills in one row (from 1260 px; narrower the info column keeps them two by two) */
+@media (min-width: 1260px) {
+  .zdl .pdp__pack .packs { grid-template-columns: repeat(4, 1fr); max-width: none; }
+  .zdl .opt--pack { padding: 8px 6px; }
+}
 @media (max-width: 640px) {
   .zdl .pdp__pack .packs { max-width: none; gap: 6px; }
   .zdl .opt--pack { min-height: 48px; padding: 6px 8px; gap: 3px; }
@@ -236,6 +241,19 @@ body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 
   .zdl .use__mark { font-size: 12px; gap: 4px; padding-right: 8px; translate: -14px -50%; }
   .zdl .use__mark b { width: 28px; height: 28px; font-size: 14px; }
 }
+
+/* v9: the usage video in place of the anatomy photo (16:9, whole frame); the step it shows is highlighted in the list,
+   a click on a step plays the video from it. Desktop: the video stays in view while the steps are read */
+.zdl .use__photo--video { aspect-ratio: 16 / 9; }
+.zdl .use__photo--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 961px) { .zdl .use__photo--video { position: sticky; top: 24px; } }
+@media (max-width: 960px) { .zdl .use__photo.use__photo--video { aspect-ratio: 16 / 9; max-width: none; } }
+.zdl .use__photo--video.is-still .vplay { display: none; }
+.zdl [data-vtag-of] { cursor: pointer; border-radius: var(--r-inner); transition: background-color .25s ease, box-shadow .25s ease; }
+.zdl .use__setup > li[data-vtag-of] { margin: -8px; padding: 8px; }
+.zdl .use__care > li[data-vtag-of] { margin: -4px -8px; padding: 4px 8px; }
+.zdl [data-vtag-of].is-on { background: #fff; box-shadow: inset 3px 0 0 #1588F4, var(--shadow-sm); }
+@media (prefers-reduced-motion: reduce) { .zdl [data-vtag-of] { transition: none; } }
 
 /* 4. how often: one card per household, a figure, the card text, a pack hint */
 .zdl .often__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 32px 0 0; padding: 0; list-style: none; }

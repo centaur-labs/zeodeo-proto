@@ -93,10 +93,10 @@
   /* ---------- gallery: big photo, thumbs, dots, swipe; one set for every pack ---------- */
   var GAL = [
     { f: 'g1', w: 1200, s: 600, alt: PRODUCT },
-    { f: 'g2', w: 1050, s: 450, alt: PRODUCT },
-    { f: 'g3', w: 1400, s: 600, alt: PRODUCT },
-    { f: 'g4', w: 1050, s: 450, alt: PRODUCT },
-    { f: 'g5', w: 1200, s: 600, alt: '1 pack of zeodeo zeolite pellets' }
+    { f: 'g2', w: 1200, s: 600, alt: 'Litter scoop' },
+    { f: 'g3', w: 1200, s: 600, alt: '1 pack of zeodeo zeolite pellets' },
+    { f: 'g4', w: 1200, s: 600, alt: 'Dual-layer litter tray with zeolite pellets' },
+    { f: 'g5', w: 1200, s: 600, alt: PRODUCT }
   ];
   var gMain = $('[data-gal-main]'), gImg = $('[data-gal-img]'), gN = $('[data-gal-n]');
   var thumbs = $$('[data-gal-thumbs] .thumb');
@@ -526,7 +526,10 @@
     $$('[data-pvideo]').forEach(function (box) {
       var v = $('video', box), btn = $('[data-vplay]', box);
       if (!v || !btn || typeof v.pause !== 'function') { box.classList.add('is-still'); return; }
-      var tags = $$('[data-vtag]', box).map(function (t) { var r = t.getAttribute('data-vtag').split('-'); return { el: t, a: +r[0], b: +r[1] }; });
+      var tagEls = $$('[data-vtag]', box);
+      /* v9: steps outside the video box follow its time too (data-vtag-of = the box id); a click on a step plays from it */
+      if (box.id) tagEls = tagEls.concat($$('[data-vtag-of="' + box.id + '"]'));
+      var tags = tagEls.map(function (t) { var r = t.getAttribute('data-vtag').split('-'); return { el: t, a: +r[0], b: +r[1] }; });
       if (reduce || !('IntersectionObserver' in window)) { box.classList.add('is-still'); return; }
       var userPaused = false, inView = false;
       function sync() {
@@ -538,6 +541,16 @@
       new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(box);
       document.addEventListener('visibilitychange', sync);
       btn.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+      tags.forEach(function (x) {
+        if (!x.el.hasAttribute('data-vtag-of')) return;
+        x.el.addEventListener('click', function (ev) {
+          if (ev.target.closest('a')) return;
+          try { v.currentTime = x.a + 0.05; } catch (er) {}
+          var r = box.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > window.innerHeight) box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          userPaused = false; sync();
+        });
+      });
       v.addEventListener('timeupdate', function () {
         var t = v.currentTime;
         tags.forEach(function (x) { x.el.classList.toggle('is-on', t >= x.a && t < x.b); });
