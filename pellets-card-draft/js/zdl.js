@@ -95,6 +95,7 @@
     { f: 'p1', w: 1200, s: 600, alt: PRODUCT },
     { f: 'p2', w: 1200, s: 600, alt: '1 pack of zeodeo zeolite pellets' },
     { f: 'p3', w: 1200, s: 600, alt: 'Dual-layer litter tray with zeolite pellets' },
+    { f: 'life1', w: 1200, s: 600, alt: 'A woman with a cup of tea in the living room, the cat at her feet and the litter tray beside them' },
     { f: 'p4', w: 1200, s: 600, alt: 'Litter scoop' }
   ];
   var gMain = $('[data-gal-main]'), gImg = $('[data-gal-img]'), gN = $('[data-gal-n]');
