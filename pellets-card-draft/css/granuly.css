@@ -337,13 +337,24 @@ body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 
 .zdl .swap__n--done { background: #2F7D0A; box-shadow: none; color: #fff; }
 .zdl .swap__n--done .ico { width: 20px; height: 20px; }
 .zdl .swap__list p { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+/* v9 (Nadya 29.12): a photo for every step, 4:3, between the number and the text */
+.zdl .swap__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 16px; border-radius: var(--r-inner); box-shadow: var(--shadow-sm); background: #E9EEF3; }
+.zdl .swap__body p { margin-top: 12px; }
 @media (max-width: 1279px) {
   .zdl .swap__list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .zdl .swap__list li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; }
   .zdl .swap__list::before { left: 21px; right: auto; top: 22px; bottom: 22px; border-top: 0; border-left: 2px dashed #B9C8DC; }
   .zdl .swap__list p { margin: 0; }
+  /* v9: photo left of the text, the number on the dashed line */
+  .zdl .swap__body { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: center; }
+  .zdl .swap__img { margin-top: 0; }
+  .zdl .swap__body p { margin-top: 0; }
 }
 @media (max-width: 640px) {
+  /* phones: the photo over the text, the column next to the number */
+  .zdl .swap__list li { align-items: start; }
+  .zdl .swap__body { display: block; }
+  .zdl .swap__body p { margin-top: 8px; }
   .zdl .swap__card { padding: 20px 16px; }
   .zdl .swap__list { gap: 12px; }
   .zdl .swap__list li { grid-template-columns: 36px minmax(0, 1fr); gap: 12px; }
