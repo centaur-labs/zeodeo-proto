@@ -8,7 +8,7 @@
 <link rel="preload" href="fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/gallery/p1.webp" imagesrcset="img/gallery/600/p1.webp 600w, img/gallery/p1.webp 1200w" imagesizes="(max-width: 960px) calc(100vw - 40px), 584px" fetchpriority="high">
 <link rel="stylesheet" href="css/zdl.1.0.7.css">
-<link rel="stylesheet" href="css/granuly.css?v=9g">
+<link rel="stylesheet" href="css/granuly.css?v=9i">
 </head>
 <body class="zdl-landing">
 <div class="zdl" id="zdl">
@@ -406,40 +406,29 @@
   </div>
 </section>
 
-<!-- Product card blocks without a place in the tray design system: text cards for Nadya -->
-<section class="sec nd-sec" id="related" aria-labelledby="nd-rel-t" lang="ru">
+<!-- 10. RELATED PRODUCTS (v9, Nadya 29.12): the product card's own block, two cards in the page style; prices and links from the live co.uk store -->
+<section class="sec rel" id="related" aria-labelledby="rel-title">
   <div class="wrap">
-    <div class="glass nd-card">
-      <p class="nd-card__st"><span class="nd-st nd-st--text">Текстом</span> Блок карточки гранул «Related products»</p>
-      <h2 class="nd-card__t" id="nd-rel-t">Сопутствующие товары</h2>
-      <dl class="nd-card__rows">
-        <div><dt>На карточке</dt><dd>Блок «Related products»: гранулы 3,6 кг + 10 Extra Pads, Starter Kit.</dd></div>
-        <div><dt>Почему не встаёт</dt><dd>В дизайн-системе лотка такого блока нет.</dd></div>
-        <div><dt>Что нужно, чтобы встал</dt><dd>Решение, нужен ли блок на странице гранул; если нужен, карточка товара в стиле страницы.</dd></div>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section class="sec nd-sec" id="slides" aria-labelledby="nd-sl-t" lang="ru">
-  <div class="wrap">
-    <div class="glass nd-card">
-      <p class="nd-card__st"><span class="nd-st nd-st--text">Текстом</span> Галерея карточки гранул</p>
-      <h2 class="nd-card__t" id="nd-sl-t">6 слайдов-инфографик</h2>
-      <dl class="nd-card__rows">
-        <div><dt>На карточке</dt><dd>После пакшота ещё 6 слайдов «how it works» (шаги 2-7) с надписями в самой картинке.</dd></div>
-        <div><dt>Почему не в галерее</dt><dd>Надписи в картинке, в галерею первого экрана не ставил.</dd></div>
-        <div><dt>Что нужно</dt><dd>Твоё решение, какие слайды брать и куда.</dd></div>
-      </dl>
-      <ul class="nd-slides">
-        <li><img data-src="img/slides/step-2.webp" width="240" height="240" loading="lazy" decoding="async" data-lz alt="Слайд шаг 2"></li>
-        <li><img data-src="img/slides/step-3.webp" width="240" height="240" loading="lazy" decoding="async" data-lz alt="Слайд шаг 3"></li>
-        <li><img data-src="img/slides/step-4.webp" width="240" height="240" loading="lazy" decoding="async" data-lz alt="Слайд шаг 4"></li>
-        <li><img data-src="img/slides/step-5.webp" width="240" height="240" loading="lazy" decoding="async" data-lz alt="Слайд шаг 5"></li>
-        <li><img data-src="img/slides/step-6.webp" width="240" height="240" loading="lazy" decoding="async" data-lz alt="Слайд шаг 6"></li>
-        <li><img data-src="img/slides/step-7.webp" width="240" height="240" loading="lazy" decoding="async" data-lz alt="Слайд шаг 7"></li>
-      </ul>
-    </div>
+    <h2 id="rel-title" class="h2">Related <span class="accent">products</span></h2>
+    <ul class="rel__grid">
+      <li class="glass rel__card">
+        <a class="rel__img" href="https://zeodeo.co.uk/pellet-cat-litter-trays/classic-cat-litter-tray-kit/"><img data-src="img/rel-kit.webp" width="600" height="600" loading="lazy" decoding="async" data-lz alt="Classic Cat Litter Tray: Starter Kit"></a>
+        <div class="rel__body">
+          <h3 class="rel__name"><a href="https://zeodeo.co.uk/pellet-cat-litter-trays/classic-cat-litter-tray-kit/">Classic Cat Litter Tray: Starter Kit</a></h3>
+          <p class="rel__price">£48.99</p>
+          <a class="btn btn--outline rel__btn" href="https://zeodeo.co.uk/pellet-cat-litter-trays/classic-cat-litter-tray-kit/">View product</a>
+        </div>
+      </li>
+      <li class="glass rel__card">
+        <a class="rel__img" href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/zeolite-3-6-kg-10-extra-pads/"><img data-src="img/rel-refill.webp" width="600" height="600" loading="lazy" decoding="async" data-lz alt="Zeolite Litter Pellets 3.6 kg + 10 Extra Pads (Refill Pack)"></a>
+        <div class="rel__body">
+          <h3 class="rel__name"><a href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/zeolite-3-6-kg-10-extra-pads/">Zeolite Litter Pellets 3.6&nbsp;kg + 10 Extra Pads (Refill Pack)</a></h3>
+          <ul class="rel__opts"><li>Starter Kit: 3.6&nbsp;kg + 10 Pads</li><li>Family Kit: 10.9&nbsp;kg + 30 Pads</li></ul>
+          <p class="rel__price">£33.50 – £79.00</p>
+          <a class="btn btn--outline rel__btn" href="https://zeodeo.co.uk/zeolite-cat-litter-pellets/zeolite-3-6-kg-10-extra-pads/">View product</a>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 

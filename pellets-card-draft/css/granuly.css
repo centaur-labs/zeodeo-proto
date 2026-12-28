@@ -337,6 +337,26 @@ body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 
 .zdl .swap__n--done { background: #2F7D0A; box-shadow: none; color: #fff; }
 .zdl .swap__n--done .ico { width: 20px; height: 20px; }
 .zdl .swap__list p { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+/* v9 (Nadya 29.12): related products, two glass cards after the Ready block; photo left, name, options, price, button */
+.zdl .rel__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; padding: 0; list-style: none; }
+.zdl .rel__card { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px; }
+.zdl .rel__img { display: block; border-radius: var(--r-inner); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); }
+.zdl .rel__img img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.zdl .rel__name { margin: 0; font: 800 18px/1.3 var(--display); color: var(--navy); }
+.zdl .rel__name a { color: inherit; text-decoration: none; }
+.zdl .rel__name a:hover { color: var(--royal); }
+.zdl .rel__opts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.zdl .rel__opts li { padding: 4px 10px; border-radius: 999px; background: #EAF2FF; font: 600 13px/1.4 var(--body, inherit); color: var(--navy-2); }
+.zdl .rel__price { margin: 12px 0 0; font: 800 22px/1.2 var(--display); color: var(--navy); }
+.zdl .rel__btn { margin-top: 16px; min-height: 44px; }
+@media (max-width: 1100px) { .zdl .rel__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .zdl .rel__grid { gap: 16px; margin-top: 24px; }
+  .zdl .rel__card { grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 16px; align-items: start; }
+  .zdl .rel__name { font-size: 16px; }
+  .zdl .rel__price { font-size: 19px; }
+  .zdl .rel__opts li { border-radius: 10px; font-size: 12px; }
+}
 /* v9 (Nadya 29.12): under the heading, how often: a calendar badge in the page's royal blue, the rest as a quiet line */
 .zdl .swap__freq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 24px; font: 500 17px/1.4 var(--display); color: var(--ink-soft); }
 .zdl .swap__badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--royal); color: #fff; font-weight: 800; box-shadow: 0 6px 16px -8px rgba(10, 92, 254, .7); }
