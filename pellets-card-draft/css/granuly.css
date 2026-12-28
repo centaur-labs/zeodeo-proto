@@ -337,6 +337,11 @@ body.nd-off .zdl .site-footer { padding-bottom: calc(32px + var(--bar-h, 0px) + 
 .zdl .swap__n--done { background: #2F7D0A; box-shadow: none; color: #fff; }
 .zdl .swap__n--done .ico { width: 20px; height: 20px; }
 .zdl .swap__list p { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+/* v9 (Nadya 29.12): under the heading, how often: a calendar badge in the page's royal blue, the rest as a quiet line */
+.zdl .swap__freq { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 24px; font: 500 17px/1.4 var(--display); color: var(--ink-soft); }
+.zdl .swap__badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--royal); color: #fff; font-weight: 800; box-shadow: 0 6px 16px -8px rgba(10, 92, 254, .7); }
+.zdl .swap__badge .ico { width: 22px; height: 22px; }
+@media (max-width: 640px) { .zdl .swap__freq { font-size: 15px; margin: 12px 0 16px; } .zdl .swap__badge { padding: 6px 14px 6px 10px; } }
 /* v9 (Nadya 29.12): a photo for every step, 4:3, between the number and the text */
 .zdl .swap__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 16px; border-radius: var(--r-inner); box-shadow: var(--shadow-sm); background: #E9EEF3; }
 .zdl .swap__body p { margin-top: 12px; }
