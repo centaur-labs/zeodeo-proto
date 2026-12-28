@@ -94,9 +94,8 @@
   var GAL = [
     { f: 'g1', w: 1200, s: 600, alt: PRODUCT },
     { f: 'g2', w: 1200, s: 600, alt: '1 pack of zeodeo zeolite pellets' },
-    { f: 'g3', w: 1200, s: 600, alt: PRODUCT },
-    { f: 'g4', w: 1200, s: 600, alt: 'Litter scoop' },
-    { f: 'g5', w: 1200, s: 600, alt: 'Dual-layer litter tray with zeolite pellets' }
+    { f: 'g3', w: 1200, s: 600, alt: 'Dual-layer litter tray with zeolite pellets' },
+    { f: 'g4', w: 1200, s: 600, alt: 'Litter scoop' }
   ];
   var gMain = $('[data-gal-main]'), gImg = $('[data-gal-img]'), gN = $('[data-gal-n]');
   var thumbs = $$('[data-gal-thumbs] .thumb');
